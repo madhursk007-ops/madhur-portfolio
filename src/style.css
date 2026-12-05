@@ -7,3 +7,11 @@
 @keyframes blink{to{visibility:hidden}}
 @media(max-width:600px){.terminal-card{margin-top:23px}.contact-actions{display:grid;grid-template-columns:1fr}.contact-action{width:100%}}
 @media(prefers-reduced-motion:reduce){.terminal-cursor{animation:none}}
+
+
+/* Project-specific visual previews */
+.project-preview-wrap{background:#0b1b29;overflow:hidden;}
+.project-preview{display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .55s ease;}
+.project:hover .project-preview{transform:scale(1.035);filter:saturate(1.08);}
+.project-preview-wrap:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #8ab3c51c;}
+@media (prefers-reduced-motion:reduce){.project-preview{transition:none}.project:hover .project-preview{transform:none}}
