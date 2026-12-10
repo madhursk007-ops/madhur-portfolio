@@ -35,7 +35,8 @@ jobs:
       - name: Verify production output
         shell: bash
         run: |
-          test -s dist/index.html\n          test -s dist/CV.html\n          test -s dist/projects/applytrack/index.html\n          test -s dist/projects/serviceflow/index.html\n          test -s dist/projects/opsboard/index.html\n          test -s dist/projects/worksuite/index.html
+          test -s dist/index.html
+          test -s dist/CV.html
           if grep -q '/src/main.jsx' dist/index.html; then
             echo "Build output still points to the uncompiled React source."
             exit 1
@@ -45,6 +46,10 @@ jobs:
           if [ -d projects ]; then cp -R projects dist/projects; fi
           # Publish standalone demos stored under public/projects as well.
           if [ -d public/projects ]; then mkdir -p dist/projects; cp -R public/projects/. dist/projects/; fi
+          # Fail the deployment if any linked standalone demo is missing.
+          for demo in applytrack serviceflow opsboard worksuite; do
+            test -s "dist/projects/$demo/index.html"
+          done
           touch dist/.nojekyll
 
       - name: Upload compiled site
