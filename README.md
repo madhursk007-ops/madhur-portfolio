@@ -23,10 +23,10 @@ GitHub Actions builds the site and deploys the `dist` folder to GitHub Pages on 
 - **Industrial Diagnostics Assistant — Explainable Sensor API:** [API docs](https://industrial-diagnostics-assistant.onrender.com/docs) · [Source code](https://github.com/madhursk007-ops/madhur-portfolio/tree/ai-engineering-projects-2026/projects/industrial-diagnostics-assistant)
 - **Vehicle Value Intelligence — ML Regression Demo:** [Live app](https://vehicle-value-intelligence.onrender.com) · [Source code](https://github.com/madhursk007-ops/madhur-portfolio/tree/ai-engineering-projects-2026/projects/vehicle-value-intelligence)
 - **MADHURPLAY — Movie Discovery Platform:** [Live application](https://madhurplay-live.onrender.com) · [Source code](https://github.com/madhursk007-ops/MADHURPLAY)
-- **ApplyTrack:** [Live prototype](https://madhursk007-ops.github.io/madhur-portfolio/projects/applytrack/)
+- **ApplyTrack:** [Live prototype](https://madhursk007-ops.github.io/madhur-portfolio/projects/applytrack/) · [Source code](https://github.com/madhursk007-ops/madhur-portfolio/tree/main/projects/applytrack)
 - **ServiceFlow — IT Service Desk Workflow:** [Live demo](https://madhursk007-ops.github.io/madhur-portfolio/projects/serviceflow/) · [Source code](https://github.com/madhursk007-ops/madhur-portfolio/tree/main/projects/serviceflow)
 - **OpsBoard — Digital Operations Dashboard:** [Live demo](https://madhursk007-ops.github.io/madhur-portfolio/projects/opsboard/) · [Source code](https://github.com/madhursk007-ops/madhur-portfolio/tree/main/projects/opsboard)
-- **WorkSuite — Enterprise Digital Workspace:** [Live demo](https://madhursk007-ops.github.io/madhur-portfolio/projects/worksuite/) · [Source code](https://github.com/madhursk007-ops/madhur-portfolio/tree/main/projects/worksuite)
+- **ApexDrive — Mobility Dashboard Concept:** [Jira project tracking](https://madhursk007.atlassian.net/browse/ADP-1) · *No public source repository is available yet.*\n- **WorkSuite — Enterprise Digital Workspace:** [Live demo](https://madhursk007-ops.github.io/madhur-portfolio/projects/worksuite/) · [Source code](https://github.com/madhursk007-ops/madhur-portfolio/tree/main/projects/worksuite)
 
 ## CV and profiles
 
