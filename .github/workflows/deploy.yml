@@ -35,7 +35,7 @@ jobs:
       - name: Verify production output
         shell: bash
         run: |
-          test -s dist/index.html
+          test -s dist/index.html\n          test -s dist/CV.html\n          test -s dist/projects/applytrack/index.html\n          test -s dist/projects/serviceflow/index.html\n          test -s dist/projects/opsboard/index.html\n          test -s dist/projects/worksuite/index.html
           if grep -q '/src/main.jsx' dist/index.html; then
             echo "Build output still points to the uncompiled React source."
             exit 1
