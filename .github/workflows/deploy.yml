@@ -44,7 +44,7 @@ jobs:
           fi
           test -n "$(find dist/assets -maxdepth 1 -type f -name '*.js' -print -quit)"
           # Publish standalone HTML demos alongside the Vite-built React app.
-          if [ -d projects ]; then cp -R projects dist/projects; fi
+          if [ -d projects ]; then mkdir -p dist/projects; cp -R projects/. dist/projects/; fi
           # Publish standalone demos stored under public/projects as well.
           if [ -d public/projects ]; then mkdir -p dist/projects; cp -R public/projects/. dist/projects/; fi
           # Fail the deployment if any linked standalone demo is missing.
