@@ -1,0 +1,6 @@
+{
+  "targets": [
+    {"name": "Example Homepage", "url": "https://example.com"},
+    {"name": "Python Package Index", "url": "https://pypi.org"}
+  ]
+}
