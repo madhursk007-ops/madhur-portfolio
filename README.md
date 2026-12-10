@@ -27,6 +27,8 @@ GitHub Actions builds the site and deploys the `dist` folder to GitHub Pages on 
 - **ServiceFlow — IT Service Desk Workflow:** [Live demo](https://madhursk007-ops.github.io/madhur-portfolio/projects/serviceflow/) · [Source code](https://github.com/madhursk007-ops/madhur-portfolio/tree/main/projects/serviceflow)
 - **OpsBoard — Digital Operations Dashboard:** [Live demo](https://madhursk007-ops.github.io/madhur-portfolio/projects/opsboard/) · [Source code](https://github.com/madhursk007-ops/madhur-portfolio/tree/main/projects/opsboard)
 - **ApexDrive — Mobility Dashboard Concept:** [Jira project tracking](https://madhursk007.atlassian.net/browse/ADP-1) · *No public source repository is available yet.*\n- **WorkSuite — Enterprise Digital Workspace:** [Live demo](https://madhursk007-ops.github.io/madhur-portfolio/projects/worksuite/) · [Source code](https://github.com/madhursk007-ops/madhur-portfolio/tree/main/projects/worksuite)
+- **API Pulse — Python Endpoint Health Monitor:** [Source code](https://github.com/madhursk007-ops/madhur-portfolio/tree/main/projects/python-api-pulse)
+- **Campus Placement Tracker — Java CLI Application:** [Source code](https://github.com/madhursk007-ops/madhur-portfolio/tree/main/projects/java-placement-tracker)
 
 ## CV and profiles
 
