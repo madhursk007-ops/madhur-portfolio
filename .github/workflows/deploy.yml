@@ -35,6 +35,7 @@ jobs:
       - name: Verify production output
         shell: bash
         run: |
+          set -euxo pipefail
           test -s dist/index.html
           test -s dist/CV.html
           if grep -q '/src/main.jsx' dist/index.html; then
@@ -48,7 +49,11 @@ jobs:
           if [ -d public/projects ]; then mkdir -p dist/projects; cp -R public/projects/. dist/projects/; fi
           # Fail the deployment if any linked standalone demo is missing.
           for demo in applytrack serviceflow opsboard worksuite; do
-            test -s "dist/projects/$demo/index.html"
+            if [ ! -s "dist/projects/$demo/index.html" ]; then
+              echo "Missing published demo: dist/projects/$demo/index.html"
+              find dist/projects -maxdepth 3 -type f -name index.html -print || true
+              exit 1
+            fi
           done
           touch dist/.nojekyll
 
