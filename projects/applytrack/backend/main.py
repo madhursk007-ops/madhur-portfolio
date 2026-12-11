@@ -1,7 +1,7 @@
-import os, json, base64, hashlib, re
+import os, json, base64, hashlib, re, hmac
 from datetime import datetime, timezone
 from urllib.parse import urlencode
-from fastapi import FastAPI, Request, HTTPException
+from fastapi import FastAPI, Request, HTTPException, Depends, Header
 from fastapi.responses import RedirectResponse, JSONResponse
 from starlette.middleware.sessions import SessionMiddleware
 from fastapi.middleware.cors import CORSMiddleware
@@ -37,8 +37,16 @@ class MailEvent(Base):
 
 Base.metadata.create_all(engine)
 app = FastAPI(title="ApplyTrack Gmail Sync", version="1.0.0")
-app.add_middleware(CORSMiddleware, allow_origins=["https://madhursk007-ops.github.io"], allow_credentials=True, allow_methods=["GET","POST"], allow_headers=["*"])
+app.add_middleware(CORSMiddleware, allow_origins=["https://madhursk007-ops.github.io"], allow_credentials=True, allow_methods=["GET","POST"], allow_headers=["*","X-ApplyTrack-Key"])
 app.add_middleware(SessionMiddleware, secret_key=os.getenv("SESSION_SECRET", "development-only-change-before-oauth"), https_only=True, same_site="lax")
+
+def verify_api_key(api_key: str = Header(default="", alias="X-ApplyTrack-Key")):
+    expected = os.getenv("API_ACCESS_TOKEN", "")
+    if not expected:
+        raise HTTPException(503, "API access key is not configured.")
+    if not hmac.compare_digest(api_key, expected):
+        raise HTTPException(401, "Invalid ApplyTrack sync key.")
+    return True
 
 def cipher():
     key = os.getenv("TOKEN_ENCRYPTION_KEY")
@@ -102,7 +110,7 @@ def oauth_callback(request: Request, state: str, code: str):
     return RedirectResponse(os.getenv("APPLYTRACK_RETURN_URL", "https://madhursk007-ops.github.io/madhur-portfolio/projects/applytrack/") + "?gmail=connected")
 
 @app.get("/api/status")
-def status():
+def status(_: bool = Depends(verify_api_key)):
     with SessionLocal() as db:
         connected = db.get(OAuthCredential, APP_EMAIL) is not None
         count = db.query(MailEvent).count()
@@ -110,7 +118,7 @@ def status():
     return {"connected":connected,"account":APP_EMAIL,"events":count,"last_sync":latest.created_at.isoformat() if latest else None}
 
 @app.get("/api/events")
-def events():
+def events(_: bool = Depends(verify_api_key)):
     with SessionLocal() as db:
         rows = db.query(MailEvent).order_by(MailEvent.email_date.desc()).limit(300).all()
         return [{"id":r.id,"message_id":r.message_id,"subject":r.subject,"snippet":r.snippet,
@@ -118,12 +126,12 @@ def events():
                 for r in rows]
 
 @app.post("/api/sync")
-def sync_now():
+def sync_now(_: bool = Depends(verify_api_key)):
     from sync_gmail import sync_account
     return sync_account()
 
 @app.post("/api/disconnect")
-def disconnect():
+def disconnect(_: bool = Depends(verify_api_key)):
     with SessionLocal() as db:
         row = db.get(OAuthCredential, APP_EMAIL)
         if row:
