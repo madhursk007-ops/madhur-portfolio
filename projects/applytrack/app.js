@@ -160,7 +160,7 @@ async function runGmailSync(){
  finally{gmailSync.disabled=false;gmailSync.textContent='Sync now'}
 }
 gmailSaveKey.onclick=()=>{const v=gmailApiKey.value.trim();if(v){localStorage.setItem(API_KEY_STORAGE,v);gmailStatus.textContent='Private sync key saved in this browser.';refreshGmailStatus()}else{localStorage.removeItem(API_KEY_STORAGE);gmailStatus.textContent='Private sync key cleared.'}};
-gmailConnect.onclick=()=>{window.location.href=GMAIL_API+'/auth/google'};
+gmailConnect.onclick=()=>{if(!localStorage.getItem(API_KEY_STORAGE)){gmailStatus.textContent='Enter and save the private sync key before connecting Gmail.';return}window.location.href=GMAIL_API+'/auth/google'};
 gmailSync.onclick=runGmailSync;
 
 syncEmailRecords();save();refreshGmailStatus();importGmailEvents().then(refreshGmailStatus).catch(()=>{});window.setInterval(()=>importGmailEvents().catch(()=>{}),300000);
