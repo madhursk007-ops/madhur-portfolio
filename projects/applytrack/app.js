@@ -143,9 +143,9 @@ async function importGmailEvents(){
   });
   if(matches.length!==1)continue;
   const a=matches[0],eventDate=String(ev.email_date||'');
-  if(eventDate&&a.emailDate&&eventDate<String(a.emailDate))continue;
+  if(eventDate&&a.lastEmailDate&&eventDate<String(a.lastEmailDate))continue;
   if((stageRank[ev.stage]||0)<(stageRank[a.stage]||0)&&a.stage!=='Applied'&&a.stage!=='Under Review')continue;
-  if(a.stage!==ev.stage){a.stage=ev.stage;a.emailDate=eventDate||a.emailDate;a.emailSynced=true;a.notes=[a.notes,'Gmail update: '+(ev.subject||ev.stage)+' ('+eventDate+')'].filter(Boolean).join(' · ');changed++}
+  if(a.stage!==ev.stage){a.stage=ev.stage;a.lastEmailDate=eventDate||a.lastEmailDate;a.emailSynced=true;a.notes=[a.notes,'Gmail update: '+(ev.subject||ev.stage)+' ('+eventDate+')'].filter(Boolean).join(' · ');changed++}
  }
  if(changed)save();
  return changed;
@@ -159,4 +159,4 @@ async function runGmailSync(){
 gmailConnect.onclick=()=>{window.location.href=GMAIL_API+'/auth/google'};
 gmailSync.onclick=runGmailSync;
 
-syncEmailRecords();save();refreshGmailStatus();
+syncEmailRecords();save();refreshGmailStatus();importGmailEvents().then(refreshGmailStatus).catch(()=>{});window.setInterval(()=>importGmailEvents().catch(()=>{}),300000);
