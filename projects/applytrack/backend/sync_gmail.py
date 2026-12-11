@@ -60,10 +60,14 @@ def sync_account():
                 date = parsedate_to_datetime(raw_date).astimezone(timezone.utc).date().isoformat()
             except Exception:
                 date = datetime.now(timezone.utc).date().isoformat()
-            # Extract a conservative company hint from common recruitment sender formats.
-            company = ""
-            match = re.search(r"([\w&.-]+)\s+(?:talent|careers|recruitment|people|hr)", sender, re.I)
-            if match: company = match.group(1).replace("."," ").strip()
+            # Derive a lightweight employer hint from the sender display name or employer domain.
+            from email.utils import parseaddr
+            display_name, sender_addr = parseaddr(sender)
+            company = display_name.strip() if display_name and not re.search(r"no.?reply|notification|careers|recruitment|talent", display_name, re.I) else ""
+            if not company and "@" in sender_addr:
+                domain = sender_addr.rsplit("@",1)[1].lower().split(".")
+                if len(domain) > 1 and domain[0] not in {"gmail","outlook","hotmail","yahoo","greenhouse","lever","workday","smartrecruiters","ashby","linkedin","indeed"}:
+                    company = domain[0].replace("-"," ")
             role = ""
             m = re.search(r"(?:position|role|job title)\s*[:\-]\s*([^.;]{3,100})", snippet, re.I)
             if m: role = m.group(1).strip()
