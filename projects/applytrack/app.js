@@ -123,15 +123,18 @@ form.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(for
 const handleListClick=e=>{const del=e.target.dataset.delete,edit=e.target.dataset.edit;if(del){apps=apps.filter(a=>a.id!==del);save()}if(edit){const a=apps.find(a=>a.id===edit);editing=edit;Object.keys(a).forEach(k=>{if(form.elements[k])form.elements[k].value=a[k]});$('#formTitle').textContent='Edit application';modal.showModal()}};$('#list').onclick=handleListClick;$('#rejectedList').onclick=handleListClick;
 $('#search').oninput=render;$('#filter').onchange=render;
 const GMAIL_API='https://applytrack-gmail-sync.onrender.com';
-const gmailStatus=$('#gmailStatus'),gmailConnect=$('#gmailConnect'),gmailSync=$('#gmailSync');
+const gmailStatus=$('#gmailStatus'),gmailConnect=$('#gmailConnect'),gmailSync=$('#gmailSync'),gmailApiKey=$('#gmailApiKey'),gmailSaveKey=$('#gmailSaveKey');
+const API_KEY_STORAGE='applytrack-gmail-api-key-v1';
+gmailApiKey.value=localStorage.getItem(API_KEY_STORAGE)||'';
+function apiHeaders(){return {'X-ApplyTrack-Key':localStorage.getItem(API_KEY_STORAGE)||''}}
 const stageRank={'Applied':1,'Under Review':2,'Assessment':3,'Shortlisted':4,'Interview':5,'Offer':6,'Rejected':7,'Not Eligible':7,'Closed':7};
 function normText(v){return String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
 async function refreshGmailStatus(){
- try{const r=await fetch(GMAIL_API+'/api/status');if(!r.ok)throw Error('API unavailable');const d=await r.json();gmailStatus.textContent=d.connected?'Connected: '+d.account+' · '+d.events+' detected emails'+(d.last_sync?' · Last sync '+new Date(d.last_sync).toLocaleString():''):'Not connected. Connect your Gmail account to enable automatic detection.';gmailConnect.textContent=d.connected?'Gmail connected':'Connect Gmail';gmailConnect.dataset.connected=String(d.connected)}
+ try{const r=await fetch(GMAIL_API+'/api/status',{headers:apiHeaders()});if(!r.ok)throw Error('API unavailable');const d=await r.json();gmailStatus.textContent=d.connected?'Connected: '+d.account+' · '+d.events+' detected emails'+(d.last_sync?' · Last sync '+new Date(d.last_sync).toLocaleString():''):'Not connected. Connect your Gmail account to enable automatic detection.';gmailConnect.textContent=d.connected?'Gmail connected':'Connect Gmail';gmailConnect.dataset.connected=String(d.connected)}
  catch{gmailStatus.textContent='Gmail sync service is not deployed yet. Connection will be available after setup.'}
 }
 async function importGmailEvents(){
- const r=await fetch(GMAIL_API+'/api/events');if(!r.ok)return 0;const events=await r.json();let changed=0;
+ const r=await fetch(GMAIL_API+'/api/events',{headers:apiHeaders()});if(!r.ok)return 0;const events=await r.json();let changed=0;
  for(const ev of events){
   const hay=normText((ev.subject||'')+' '+(ev.snippet||'')+' '+(ev.company||'')+' '+(ev.role||''));
   if(!hay)continue;
@@ -152,10 +155,11 @@ async function importGmailEvents(){
 }
 async function runGmailSync(){
  gmailSync.disabled=true;gmailSync.textContent='Syncing…';
- try{const r=await fetch(GMAIL_API+'/api/sync',{method:'POST'});const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'Sync failed');const n=await importGmailEvents();gmailStatus.textContent='Sync complete · '+d.checked+' emails checked · '+d.new_events+' new events · '+n+' application records updated.';await refreshGmailStatus()}
+ try{const r=await fetch(GMAIL_API+'/api/sync',{method:'POST',headers:apiHeaders()});const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'Sync failed');const n=await importGmailEvents();gmailStatus.textContent='Sync complete · '+d.checked+' emails checked · '+d.new_events+' new events · '+n+' application records updated.';await refreshGmailStatus()}
  catch(e){gmailStatus.textContent='Sync unavailable: '+e.message}
  finally{gmailSync.disabled=false;gmailSync.textContent='Sync now'}
 }
+gmailSaveKey.onclick=()=>{const v=gmailApiKey.value.trim();if(v){localStorage.setItem(API_KEY_STORAGE,v);gmailStatus.textContent='Private sync key saved in this browser.';refreshGmailStatus()}else{localStorage.removeItem(API_KEY_STORAGE);gmailStatus.textContent='Private sync key cleared.'}};
 gmailConnect.onclick=()=>{window.location.href=GMAIL_API+'/auth/google'};
 gmailSync.onclick=runGmailSync;
 
