@@ -72,6 +72,31 @@ seedRows.push(
 ["indeed-uiuxdesigner","Indeed – employer not shown","UI/UX Designer – Internship / Fresher","Under Review","2026-08-31","Indeed confirmed submission; employer name is not included in the receipt."],
 ["indeed-front-end-swe","Indeed – employer not shown","Front End Software Engineering Intern","Under Review","2026-08-30","Indeed confirmed submission; employer name is not included in the receipt."]
 );
+seedRows.push(
+["ha idrix","Haidrix Technologies","AI & Software Engineering Intern","Under Review","2026-11-06","LinkedIn confirmed application sent to employer; no outcome found."],
+["webenoid","Webenoid Inc","Software Development Internship","Under Review","2026-10-27","LinkedIn confirmed application sent to employer; no outcome found."],
+["rmz","RMZ","Associate – Land Acquisition","Under Review","2026-10-02","LinkedIn confirmed application sent; non-software role."],
+["binated","Binated","Full Stack Developer","Under Review","2026-11-06","LinkedIn confirmed application sent to employer; no outcome found."],
+["ivoyant","iVoyant","Internship Hiring – Multiple Domains","Under Review","2026-10-19","LinkedIn confirmed application sent; specific track not stated."],
+["joveo","Joveo","Frontend Developer","Under Review","2026-10-04","LinkedIn confirmed application sent to employer; no outcome found."],
+["greedygame1","GreedyGame","Fullstack Developer – Intern (posting 4472153913)","Under Review","2026-10-04","LinkedIn confirmed application; separate posting from the other GreedyGame internship."],
+["greedygame2","GreedyGame","Fullstack Developer – Internship (posting 4473724223)","Under Review","2026-10-03","LinkedIn confirmed application; separate posting from the other GreedyGame internship."],
+["drdesign","DR. DESIGN PVT. LTD.","IT Intern","Under Review","2026-10-04","LinkedIn confirmed application sent to employer; no outcome found."],
+["townmanor","Townmanor Technologies P-Ltd","Software Engineer Intern","Under Review","2026-10-04","LinkedIn confirmed application sent to employer; no outcome found."],
+["oswar","OSWAR teck","Software & AI Engineering Intern","Under Review","2026-10-04","LinkedIn confirmed application; later application-view notification received."],
+["nirmata","Nirmata","Software Engineering Intern – AI & Security","Under Review","2026-09-30","LinkedIn confirmed application sent to employer; no outcome found."],
+["repowise","Repowise","SDE Intern (Founding Team) – AI x Developer Tools","Under Review","2026-09-30","LinkedIn confirmed application sent to employer; no outcome found."],
+["humanemotion","Human and Emotion Learning","Cloud Internship (2/3/4/6 months)","Under Review","2026-09-28","LinkedIn confirmed application; later application-view notification received."],
+["codemonk","Codemonk","Software Engineering Intern – Frontend (React.js)","Under Review","2026-09-27","LinkedIn confirmed application sent to employer; no outcome found."],
+["vivre","Vivre Panels","UI-UX Designer Intern","Under Review","2026-09-27","LinkedIn confirmed application; later application-view notification received."],
+["linde","Linde","Artificial Intelligence Intern","Under Review","2026-09-27","LinkedIn confirmed application sent to employer; no outcome found."],
+["venxr","Venxr","FullStack Developer Intern","Under Review","2026-09-27","LinkedIn confirmed application sent to employer; no outcome found."],
+["codexaon","Codexaon","Web Development Intern","Under Review","2026-09-26","LinkedIn confirmed application sent to employer; no outcome found."],
+["flam","Flam","Software Engineering Intern","Under Review","2026-09-22","LinkedIn confirmed application sent to employer; no outcome found."],
+["weekday","Weekday (YC W21)","Software Engineer Intern","Under Review","2026-09-09","LinkedIn confirmed application sent to employer; no outcome found."],
+["crossinghurdles","Crossing Hurdles","Video Editor – Remote","Under Review","2026-03-16","LinkedIn confirmed application sent; non-software role."],
+["tholons","Tholons Inc.","Social Media Content Creator","Under Review","2026-03-01","LinkedIn confirmed application; later application-view notification received."]
+);
 const seedApps=seedRows.map(([key,company,role,stage,emailDate,notes])=>({id:'mail-'+key,company,role,stage,emailDate,notes,emailSynced:true}));
 let apps=[];try{const parsed=JSON.parse(localStorage.getItem(KEY)||'[]');apps=Array.isArray(parsed)?parsed:[]}catch{apps=[]}
 const $=s=>document.querySelector(s),modal=$('#modal'),form=$('#appForm');let editing=null;
