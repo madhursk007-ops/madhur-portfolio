@@ -12,8 +12,8 @@ from google_auth_oauthlib.flow import Flow
 
 APP_EMAIL = os.getenv("GMAIL_ACCOUNT_EMAIL", "madhursk007@gmail.com").lower()
 SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"]
-DATABASE_URL = os.environ["DATABASE_URL"].replace("postgres://", "postgresql+psycopg://", 1)
-engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./applytrack-local.db").replace("postgres://", "postgresql+psycopg://", 1)
+engine = create_engine(DATABASE_URL, pool_pre_ping=True, connect_args={"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {})
 SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
 Base = declarative_base()
 
@@ -38,12 +38,17 @@ class MailEvent(Base):
 Base.metadata.create_all(engine)
 app = FastAPI(title="ApplyTrack Gmail Sync", version="1.0.0")
 app.add_middleware(CORSMiddleware, allow_origins=["https://madhursk007-ops.github.io"], allow_credentials=True, allow_methods=["GET","POST"], allow_headers=["*"])
-app.add_middleware(SessionMiddleware, secret_key=os.environ["SESSION_SECRET"], https_only=True, same_site="lax")
+app.add_middleware(SessionMiddleware, secret_key=os.getenv("SESSION_SECRET", "development-only-change-before-oauth"), https_only=True, same_site="lax")
 
 def cipher():
-    return Fernet(os.environ["TOKEN_ENCRYPTION_KEY"].encode())
+    key = os.getenv("TOKEN_ENCRYPTION_KEY")
+    if not key:
+        raise HTTPException(503, "Backend encryption key is not configured.")
+    return Fernet(key.encode())
 
 def flow_for(request: Request, state=None):
+    if not all(os.getenv(k) for k in ["GOOGLE_CLIENT_ID","GOOGLE_CLIENT_SECRET","GOOGLE_REDIRECT_URI"]):
+        raise HTTPException(503, "Google OAuth credentials are not configured yet.")
     client = {"web": {
         "client_id": os.environ["GOOGLE_CLIENT_ID"],
         "client_secret": os.environ["GOOGLE_CLIENT_SECRET"],
