@@ -128,3 +128,26 @@ footer{color:#b9aeba}footer a{color:#ffad70}
  .avatar-bubble{font-size:6px}
  .character-stage .canvas-top,.character-stage .canvas-bottom{font-size:5px}
 }
+
+
+/* Layout correction: use the available desktop canvas instead of leaving oversized side gutters */
+@media (min-width: 1200px){
+  .wrap{width:min(1600px,calc(100% - 96px))}
+  .hero{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(32px,4vw,72px)}
+  .hero-copy{min-width:0}
+  .hero-canvas.character-stage{width:100%;min-width:0;justify-self:stretch}
+}
+@media (min-width:1600px){
+  .wrap{width:min(1720px,calc(100% - 120px))}
+  .hero{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:72px}
+  .hero-canvas.character-stage{height:min(760px,78vh)}
+}
+html,body,#root{width:100%;max-width:100%;overflow-x:clip}
+main{width:100%;max-width:100%}
+.wrap{margin-left:auto;margin-right:auto;min-width:0}
+.hero,.about-layout,.section-intro,.contact-inner,.projects{min-width:0}
+.hero>*{min-width:0}
+@media (min-width:1001px) and (max-width:1199px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
+  .hero-canvas.character-stage{width:100%;min-width:0}
+}
