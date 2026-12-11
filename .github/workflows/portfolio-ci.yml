@@ -31,6 +31,12 @@ jobs:
       - name: Build production site
         run: npm run build
 
+      - name: Copy standalone project demos
+        run: |
+          mkdir -p dist/projects
+          if [ -d projects ]; then cp -R projects/. dist/projects/; fi
+          if [ -d public/projects ]; then cp -R public/projects/. dist/projects/; fi
+
       - name: Verify portfolio output
         shell: bash
         run: |
@@ -39,8 +45,8 @@ jobs:
           test -s dist/CV.html
           test -n "$(find dist/assets -maxdepth 1 -type f -name '*.js' -print -quit)"
           for preview in clip-connect madhurplay industrial-diagnostics knowledgedesk vehicle-value applytrack serviceflow opsboard apexdrive worksuite api-pulse placement-tracker; do
-            test -s "dist/project-previews/$preview.svg"
+            if [ ! -s "dist/project-previews/$preview.svg" ]; then echo "Missing project preview: $preview.svg"; exit 1; fi
           done
           for demo in applytrack serviceflow opsboard worksuite; do
-            test -s "dist/projects/$demo/index.html"
+            if [ ! -s "dist/projects/$demo/index.html" ]; then echo "Missing project demo: $demo/index.html"; exit 1; fi
           done
