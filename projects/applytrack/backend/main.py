@@ -55,7 +55,7 @@ def cipher():
     return Fernet(key.encode())
 
 def flow_for(request: Request, state=None):
-    if not all(os.getenv(k) for k in ["GOOGLE_CLIENT_ID","GOOGLE_CLIENT_SECRET","GOOGLE_REDIRECT_URI"]):
+    if not all(os.getenv(k) for k in ["GOOGLE_CLIENT_ID","GOOGLE_CLIENT_SECRET","GOOGLE_REDIRECT_URI","DATABASE_URL","TOKEN_ENCRYPTION_KEY"]):
         raise HTTPException(503, "Google OAuth credentials are not configured yet.")
     client = {"web": {
         "client_id": os.environ["GOOGLE_CLIENT_ID"],
