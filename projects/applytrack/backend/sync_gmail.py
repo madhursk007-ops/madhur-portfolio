@@ -70,7 +70,7 @@ def sync_account():
             event_id = hashlib.sha256(item["id"].encode()).hexdigest()
             if db.query(MailEvent).filter_by(message_id=item["id"]).first():
                 continue
-            db.add(MailEvent(id=event_id,message_id=item["id"],subject=subject[:500],snippet=snippet[:1000],
+            db.add(MailEvent(id=event_id,message_id=item["id"],subject=subject[:500],snippet=(sender+" | "+snippet)[:1000],
                              company_hint=company[:120],role_hint=role[:160],stage=stage,email_date=date))
             added += 1
         db.commit()
