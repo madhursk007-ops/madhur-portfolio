@@ -1,0 +1,24 @@
+name: ApplyTrack Gmail mailbox sync
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r projects/applytrack/backend/requirements.txt
+      - name: Scan Gmail for application updates
+        working-directory: projects/applytrack/backend
+        env:
+          DATABASE_URL: ${{ secrets.APPLYTRACK_DATABASE_URL }}
+          TOKEN_ENCRYPTION_KEY: ${{ secrets.APPLYTRACK_TOKEN_ENCRYPTION_KEY }}
+          SESSION_SECRET: ${{ secrets.APPLYTRACK_SESSION_SECRET }}
+          GMAIL_ACCOUNT_EMAIL: madhursk007@gmail.com
+        run: python sync_gmail.py
