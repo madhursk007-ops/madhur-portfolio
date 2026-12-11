@@ -121,4 +121,42 @@ $('#addBtn').onclick=()=>{editing=null;form.reset();$('#formTitle').textContent=
 $('#close').onclick=()=>modal.close();
 form.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(form));if(editing){apps=apps.map(a=>a.id===editing?{...a,...d}:a)}else apps.unshift({id:crypto.randomUUID(),...d});save();modal.close()};
 const handleListClick=e=>{const del=e.target.dataset.delete,edit=e.target.dataset.edit;if(del){apps=apps.filter(a=>a.id!==del);save()}if(edit){const a=apps.find(a=>a.id===edit);editing=edit;Object.keys(a).forEach(k=>{if(form.elements[k])form.elements[k].value=a[k]});$('#formTitle').textContent='Edit application';modal.showModal()}};$('#list').onclick=handleListClick;$('#rejectedList').onclick=handleListClick;
-$('#search').oninput=render;$('#filter').onchange=render;syncEmailRecords();save();
+$('#search').oninput=render;$('#filter').onchange=render;
+const GMAIL_API='https://applytrack-gmail-sync.onrender.com';
+const gmailStatus=$('#gmailStatus'),gmailConnect=$('#gmailConnect'),gmailSync=$('#gmailSync');
+const stageRank={'Applied':1,'Under Review':2,'Assessment':3,'Shortlisted':4,'Interview':5,'Offer':6,'Rejected':7,'Not Eligible':7,'Closed':7};
+function normText(v){return String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+async function refreshGmailStatus(){
+ try{const r=await fetch(GMAIL_API+'/api/status');if(!r.ok)throw Error('API unavailable');const d=await r.json();gmailStatus.textContent=d.connected?'Connected: '+d.account+' · '+d.events+' detected emails'+(d.last_sync?' · Last sync '+new Date(d.last_sync).toLocaleString():''):'Not connected. Connect your Gmail account to enable automatic detection.';gmailConnect.textContent=d.connected?'Gmail connected':'Connect Gmail';gmailConnect.dataset.connected=String(d.connected)}
+ catch{gmailStatus.textContent='Gmail sync service is not deployed yet. Connection will be available after setup.'}
+}
+async function importGmailEvents(){
+ const r=await fetch(GMAIL_API+'/api/events');if(!r.ok)return 0;const events=await r.json();let changed=0;
+ for(const ev of events){
+  const hay=normText((ev.subject||'')+' '+(ev.snippet||'')+' '+(ev.company||'')+' '+(ev.role||''));
+  if(!hay)continue;
+  const matches=apps.filter(a=>{
+   const company=normText(a.company),role=normText(a.role);
+   if(!company||company.length<3||!hay.includes(company))return false;
+   if(role&&role!=='role not stated in confirmation email'&&!hay.includes(role))return false;
+   return true;
+  });
+  if(matches.length!==1)continue;
+  const a=matches[0],eventDate=String(ev.email_date||'');
+  if(eventDate&&a.emailDate&&eventDate<String(a.emailDate))continue;
+  if((stageRank[ev.stage]||0)<(stageRank[a.stage]||0)&&a.stage!=='Applied'&&a.stage!=='Under Review')continue;
+  if(a.stage!==ev.stage){a.stage=ev.stage;a.emailDate=eventDate||a.emailDate;a.emailSynced=true;a.notes=[a.notes,'Gmail update: '+(ev.subject||ev.stage)+' ('+eventDate+')'].filter(Boolean).join(' · ');changed++}
+ }
+ if(changed)save();
+ return changed;
+}
+async function runGmailSync(){
+ gmailSync.disabled=true;gmailSync.textContent='Syncing…';
+ try{const r=await fetch(GMAIL_API+'/api/sync',{method:'POST'});const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'Sync failed');const n=await importGmailEvents();gmailStatus.textContent='Sync complete · '+d.checked+' emails checked · '+d.new_events+' new events · '+n+' application records updated.';await refreshGmailStatus()}
+ catch(e){gmailStatus.textContent='Sync unavailable: '+e.message}
+ finally{gmailSync.disabled=false;gmailSync.textContent='Sync now'}
+}
+gmailConnect.onclick=()=>{window.location.href=GMAIL_API+'/auth/google'};
+gmailSync.onclick=runGmailSync;
+
+syncEmailRecords();save();refreshGmailStatus();
