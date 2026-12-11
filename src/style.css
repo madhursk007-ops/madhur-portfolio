@@ -151,3 +151,29 @@ main{width:100%;max-width:100%}
   .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
   .hero-canvas.character-stage{width:100%;min-width:0}
 }
+
+
+/* Phone-width correction: many Android browsers report a CSS viewport slightly above 680px */
+@media (max-width: 760px){
+  .wrap{width:calc(100% - 32px);max-width:none}
+  .nav{width:calc(100% - 20px);top:9px;height:58px;padding:0 14px;gap:12px}
+  .availability{font-size:7px;letter-spacing:.5px}
+  #menu{display:block;margin-left:auto}
+  nav{display:none;position:absolute;top:66px;left:0;right:0;padding:18px;background:#17131df5;border:1px solid #ffffff26;border-radius:10px;flex-direction:column;gap:18px}
+  nav.open{display:flex}
+  .hero{grid-template-columns:minmax(0,1fr);min-height:auto;padding-top:125px;padding-bottom:85px;gap:34px}
+  .hero-copy{max-width:none;min-width:0}
+  h1{font-size:clamp(54px,11vw,78px);max-width:100%}
+  .hero-canvas.character-stage{width:100%;max-width:none;min-width:0;height:clamp(390px,68vw,460px);min-height:0;max-height:460px;justify-self:stretch;transform:none;animation:none}
+  .hero-bottom{left:0;right:0}
+  .skills-ticker{width:100%;max-width:100%;padding:16px 16px;gap:14px}
+  .ticker-window{min-width:0}
+  .about-layout,.section-intro{grid-template-columns:minmax(0,1fr);gap:22px}
+  .projects .project,.project:first-child,.project:nth-child(n){grid-column:span 12;margin-top:0}
+  .project-art,.project:first-child .project-art{height:260px}
+  .contact-inner{grid-template-columns:minmax(0,1fr);gap:15px}
+  .section,.contact{overflow:hidden}
+  .section{padding-top:83px;padding-bottom:88px}
+  .contact{padding:85px 0}
+  footer{flex-wrap:wrap}
+}
