@@ -87,7 +87,8 @@ def oauth_callback(request: Request, state: str, code: str):
     token = {
         "token":creds.token, "refresh_token":creds.refresh_token,
         "token_uri":creds.token_uri, "client_id":creds.client_id,
-        "client_secret":creds.client_secret, "scopes":creds.scopes
+        "client_secret":creds.client_secret, "scopes":creds.scopes,
+        "expiry": creds.expiry.strftime("%Y-%m-%dT%H:%M:%S.%fZ") if creds.expiry else None
     }
     with SessionLocal() as db:
         row = db.get(OAuthCredential, APP_EMAIL)
