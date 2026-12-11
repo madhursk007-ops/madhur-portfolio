@@ -19,6 +19,7 @@ This service requests only the Gmail `gmail.readonly` scope. It never sends, mod
 - `DATABASE_URL`: Supabase Postgres connection string (use the Session Pooler connection string if the direct host is not reachable from Render).
 - `SESSION_SECRET`: long random value.
 - `TOKEN_ENCRYPTION_KEY`: Fernet key.
+- `API_ACCESS_TOKEN`: long random bearer key. Enter this same value in the ApplyTrack Gmail panel; it protects the API from public access.
 - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`.
 - `GOOGLE_REDIRECT_URI`: `https://YOUR-RENDER-SERVICE.onrender.com/oauth2callback`.
 - `GMAIL_ACCOUNT_EMAIL`: `madhursk007@gmail.com`.
@@ -36,3 +37,5 @@ Add these under Repository Settings → Secrets and variables → Actions:
 
 ## Run locally
 `pip install -r requirements.txt && uvicorn main:app --host 0.0.0.0 --port 8000`
+
+The ApplyTrack page stores the API access key only in that browser's local storage. Do not commit the key to the repository or share it. If it is exposed, rotate `API_ACCESS_TOKEN` in Render and update the key in ApplyTrack.
