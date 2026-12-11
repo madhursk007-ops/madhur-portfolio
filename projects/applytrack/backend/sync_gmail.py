@@ -36,10 +36,11 @@ def sync_account():
         if creds.expired and creds.refresh_token:
             creds.refresh(GoogleRequest())
             token["token"] = creds.token
+            token["expiry"] = creds.expiry.strftime("%Y-%m-%dT%H:%M:%S.%fZ") if creds.expiry else None
             row.encrypted_token = cipher().encrypt(json.dumps(token).encode()).decode()
             db.commit()
         service = build("gmail","v1",credentials=creds,cache_discovery=False)
-        result = service.users().messages().list(userId="me",q="newer_than:30d -in:sent",maxResults=100).execute()
+        result = service.users().messages().list(userId="me",q="newer_than:365d {application interview assessment rejected offer shortlisted} -in:sent",maxResults=500).execute()
         messages = result.get("messages",[])
         added = 0
         for item in messages:
