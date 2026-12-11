@@ -101,6 +101,14 @@ seedRows.push(
 ["sapphireiq","Sapphire IQ","Business Analytics Internship","Shortlisted","2026-11-30","Repeated shortlist and orientation invitations for the same internship; counted once. No final selection or joining confirmation found."],
 ["labmentix","Labmentix","Internship Program (domain not specified)","Shortlisted","2026-11-04","Invited to internship orientation; stipend up to ₹15,000 subject to performance was stated. Final selection not confirmed."]
 );
+seedRows.push(
+["indeed-dataanalysis","Indeed – employer not shown","Data Analysis Intern","Under Review","2026-10-27","Indeed submission confirmation; employer name is not included in the receipt."],
+["indeed-fullstack-sep6","Indeed – employer not shown","Full Stack Developer Intern (6 Sep 2026)","Under Review","2026-09-06","Indeed submission confirmation; employer name is not included in the receipt."],
+["indeed-webdev-aug31","Indeed – employer not shown","Web Developer Intern (31 Aug 2026)","Under Review","2026-08-31","Indeed submission confirmation; employer name is not included in the receipt."],
+["indeed-frontend-aug31","Indeed – employer not shown","Front End Developer (31 Aug 2026)","Under Review","2026-08-31","Indeed submission confirmation; employer name is not included in the receipt."],
+["indeed-fullstack-aug31","Indeed – employer not shown","Full Stack Developer Intern (31 Aug 2026)","Under Review","2026-08-31","Indeed submission confirmation; employer name is not included in the receipt."],
+["indeed-fullstack-1027-2","Indeed – employer not shown","Full Stack Developer Intern (27 Oct 2026 – second receipt)","Under Review","2026-10-27","Second separate Indeed submission receipt for this title on the same date."]
+);
 const seedApps=seedRows.map(([key,company,role,stage,emailDate,notes])=>({id:'mail-'+key,company,role,stage,emailDate,notes,emailSynced:true}));
 let apps=[];try{const parsed=JSON.parse(localStorage.getItem(KEY)||'[]');apps=Array.isArray(parsed)?parsed:[]}catch{apps=[]}
 const $=s=>document.querySelector(s),modal=$('#modal'),form=$('#appForm');let editing=null;
