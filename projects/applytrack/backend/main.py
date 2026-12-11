@@ -9,6 +9,7 @@ from sqlalchemy import create_engine, Column, String, Text, DateTime, UniqueCons
 from sqlalchemy.orm import declarative_base, sessionmaker
 from cryptography.fernet import Fernet
 from google_auth_oauthlib.flow import Flow
+from googleapiclient.discovery import build
 
 APP_EMAIL = os.getenv("GMAIL_ACCOUNT_EMAIL", "madhursk007@gmail.com").lower()
 SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"]
@@ -90,6 +91,9 @@ def oauth_callback(request: Request, state: str, code: str):
     f = flow_for(request, state=state)
     f.fetch_token(code=code)
     creds = f.credentials
+    profile = build("gmail", "v1", credentials=creds, cache_discovery=False).users().getProfile(userId="me").execute()
+    if profile.get("emailAddress", "").lower() != APP_EMAIL:
+        raise HTTPException(403, "You authorised a different Google account. Connect "+APP_EMAIL+".")
     if not creds.refresh_token:
         raise HTTPException(400, "Google did not return a refresh token. Reconnect and approve offline access.")
     token = {
