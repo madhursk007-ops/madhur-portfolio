@@ -97,6 +97,10 @@ seedRows.push(
 ["crossinghurdles","Crossing Hurdles","Video Editor – Remote","Under Review","2026-03-16","LinkedIn confirmed application sent; non-software role."],
 ["tholons","Tholons Inc.","Social Media Content Creator","Under Review","2026-03-01","LinkedIn confirmed application; later application-view notification received."]
 );
+seedRows.push(
+["sapphireiq","Sapphire IQ","Business Analytics Internship","Shortlisted","2026-11-30","Repeated shortlist and orientation invitations for the same internship; counted once. No final selection or joining confirmation found."],
+["labmentix","Labmentix","Internship Program (domain not specified)","Shortlisted","2026-11-04","Invited to internship orientation; stipend up to ₹15,000 subject to performance was stated. Final selection not confirmed."]
+);
 const seedApps=seedRows.map(([key,company,role,stage,emailDate,notes])=>({id:'mail-'+key,company,role,stage,emailDate,notes,emailSynced:true}));
 let apps=[];try{const parsed=JSON.parse(localStorage.getItem(KEY)||'[]');apps=Array.isArray(parsed)?parsed:[]}catch{apps=[]}
 const $=s=>document.querySelector(s),modal=$('#modal'),form=$('#appForm');let editing=null;
