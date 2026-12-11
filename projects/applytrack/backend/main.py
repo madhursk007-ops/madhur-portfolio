@@ -4,6 +4,7 @@ from urllib.parse import urlencode
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import RedirectResponse, JSONResponse
 from starlette.middleware.sessions import SessionMiddleware
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import create_engine, Column, String, Text, DateTime, UniqueConstraint
 from sqlalchemy.orm import declarative_base, sessionmaker
 from cryptography.fernet import Fernet
@@ -36,6 +37,7 @@ class MailEvent(Base):
 
 Base.metadata.create_all(engine)
 app = FastAPI(title="ApplyTrack Gmail Sync", version="1.0.0")
+app.add_middleware(CORSMiddleware, allow_origins=["https://madhursk007-ops.github.io"], allow_credentials=True, allow_methods=["GET","POST"], allow_headers=["*"])
 app.add_middleware(SessionMiddleware, secret_key=os.environ["SESSION_SECRET"], https_only=True, same_site="lax")
 
 def cipher():
