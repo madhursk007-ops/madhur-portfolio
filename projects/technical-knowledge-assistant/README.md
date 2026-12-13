@@ -78,13 +78,7 @@ Run from this project directory:
 python eval/run_eval.py
 ```
 
-Tune the unanswerable-question abstention threshold (a top result scoring at or above this value is counted as confident-looking):
-
-```bash
-python eval/run_eval.py --abstain-threshold 0.30
-```
-
-The script calls the existing `app.retrieval.retrieve()` and `split_into_chunks()` functions directly. It reports Top-1 and Top-3 passage hit rates over answerable questions, plus false-confidence and abstention rates over unanswerable questions. Results are timestamped and written to `eval/results.json`. Use `--retriever-name` to label comparisons with future retrieval implementations.
+The comparison runner calls the existing `app.retrieval.retrieve()` and `split_into_chunks()` functions directly. Use the keyword-only command for the dependency-free baseline, or see the comparison section below for optional embedding and hybrid evaluation. Results are timestamped and written to `eval/results.json`.
 
 Run the test with:
 
@@ -124,10 +118,10 @@ corpus. It is rebuilt when the process exits.
 
 The keyword retriever keeps its existing 0.25 cutoff. For embedding and hybrid,
 the runner evaluates candidate abstention thresholds on the main question set
-only. It selects the threshold that minimizes the number of main-set
-classification errors (wrongly abstaining on answerable questions plus false
-confidence on unanswerable questions). Ties select the higher, more cautious
-threshold. The selected thresholds are then frozen and applied unchanged to
+only. It selects the threshold that minimizes the sum of the two class-specific
+error rates (wrong-abstention rate plus false-confidence rate), giving the
+answerable and unanswerable classes equal weight despite their different
+sample sizes. Ties select the higher, more cautious threshold. The selected thresholds are then frozen and applied unchanged to
 the stress set.
 
 The report prints Top-1 and Top-3 passage hit counts/rates on answerable
