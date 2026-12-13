@@ -61,7 +61,7 @@ pytest -q
 
 ## Engineering decisions and limitations
 
-The initial retriever uses lexical term overlap. It is intentionally inspectable and provides a baseline for later evaluation against embeddings or hybrid search; it is not semantic vector search. The optional generation step is instructed to use only retrieved excerpts, but LLM output still needs evaluation and can make mistakes.
+The initial retriever uses lexical term overlap. It is intentionally inspectable and provides a baseline for later evaluation against embeddings or hybrid search; it is not semantic vector search. It filters common stop words, requires at least two distinct query terms to match, and returns only chunks with a lexical overlap score strictly above 0.25; queries that produce no qualifying chunks abstain. This fixed cutoff is a simple heuristic, not a calibrated confidence estimate. The optional generation step is instructed to use only retrieved excerpts, but LLM output still needs evaluation and can make mistakes.
 
 Only UTF-8 TXT and Markdown uploads are supported; PDF and DOCX parsing are not implemented. The SQLite database uses the `KNOWLEDGE_DB` environment variable or a local `knowledge.db` file. On a hosting platform with an ephemeral filesystem, indexed documents may be lost when the instance is replaced or restarted; configure a persistent disk and set `KNOWLEDGE_DB` to its mounted path for durable hosted storage.
 
