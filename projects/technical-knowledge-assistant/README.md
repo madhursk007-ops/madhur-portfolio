@@ -93,3 +93,82 @@ pytest -q
 ```
 
 The score threshold is a heuristic, not a calibrated probability. Tune it on a validation set. Top-k retrieval metrics do not measure generated-answer correctness or faithfulness; evaluate those separately before claiming end-to-end RAG accuracy.
+
+## Keyword vs embedding vs hybrid retrieval
+
+The evaluation runner supports three retrievers without replacing the existing
+keyword implementation:
+
+- `keyword`: the existing `app.retrieval.retrieve()` baseline, including its
+  fixed lexical cutoff and stop-word/minimum-term rules.
+- `embedding`: optional local sentence embeddings from
+  `sentence-transformers/all-MiniLM-L6-v2`, ranked by cosine similarity.
+- `hybrid`: reciprocal rank fusion (RRF) of the keyword and embedding rankings,
+  using the standard constant (k=60) and no fitted score weights.
+
+The embedding dependency is deliberately separate from the application
+requirements. Install it only when running the semantic comparison:
+
+```bash
+pip install -r requirements-embeddings.txt
+python eval/run_eval.py --retriever all
+```
+
+The first embedding run downloads the model weights from the model hub; model
+inference and evaluation run locally after that. No paid API or hosted embedding
+service is used. The document-vector cache is in memory and keyed by model name
+and the ordered document text, so documents are embedded once per process and
+corpus. It is rebuilt when the process exits.
+
+### Threshold selection and reporting
+
+The keyword retriever keeps its existing 0.25 cutoff. For embedding and hybrid,
+the runner evaluates candidate abstention thresholds on the main question set
+only. It selects the threshold that minimizes the number of main-set
+classification errors (wrongly abstaining on answerable questions plus false
+confidence on unanswerable questions). Ties select the higher, more cautious
+threshold. The selected thresholds are then frozen and applied unchanged to
+the stress set.
+
+The report prints Top-1 and Top-3 passage hit counts/rates on answerable
+questions, wrongly abstained answerable questions, and false-confidence
+unanswerable questions. The JSON output records counts, rates, thresholds, and
+the threshold-selection policy. Top-k passage hits are ranking metrics;
+abstention is reported separately.
+
+Run only the keyword baseline without installing optional dependencies:
+
+```bash
+python eval/run_eval.py --retriever keyword
+```
+
+Run one alternative independently:
+
+```bash
+python eval/run_eval.py --retriever embedding
+python eval/run_eval.py --retriever hybrid
+```
+
+### Evaluation datasets and limitations
+
+`eval/questions.json` is the original 30-answerable/5-unanswerable main set.
+It was used during keyword-rule development, so it is in-sample for the keyword
+baseline and must not be presented as an unbiased holdout.
+
+`eval/stress_questions.json` contains 16 paraphrased answerable questions and
+16 near-domain unanswerable questions. It was added as a separate, independently
+authored stress set and is not used to select embedding or hybrid thresholds.
+Its labels and passage anchors are hand-authored and should be reviewed; it is
+a small project-specific challenge set, not an externally validated benchmark.
+Both sets use the same five-file corpus, so they do not test generalization to
+new domains or unseen documents.
+
+The embedding model is a general-purpose compact sentence encoder, not a
+domain-fine-tuned model. Cosine similarity and RRF scores are ranking signals,
+not calibrated probabilities. Threshold tuning on a small main set can
+overfit, and choosing a threshold to minimize combined classification errors
+weights each question equally rather than reflecting application-specific
+costs. RRF deliberately avoids score weights but its scores depend on rank
+positions and the candidate lists. These metrics assess passage retrieval and
+abstention only; they do not measure answer correctness, citation faithfulness,
+latency, memory use, or production behaviour.
