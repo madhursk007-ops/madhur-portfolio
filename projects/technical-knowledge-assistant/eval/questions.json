@@ -1,0 +1,251 @@
+{
+  "description": "KnowledgeDesk lexical retrieval evaluation set. Expected phrase is a passage-level anchor, not a generated-answer gold label.",
+  "corpus": "Curated technical reference notes in eval/corpus/",
+  "questions": [
+    {
+      "id": "q01",
+      "question": "What does FastAPI use to declare and validate incoming request bodies?",
+      "expected_doc": "fastapi.md",
+      "expected_passage_keyword": "Pydantic models",
+      "answerable": true
+    },
+    {
+      "id": "q02",
+      "question": "Which HTTP methods commonly carry a request body in FastAPI?",
+      "expected_doc": "fastapi.md",
+      "expected_passage_keyword": "POST, PUT, PATCH",
+      "answerable": true
+    },
+    {
+      "id": "q03",
+      "question": "How does FastAPI interpret a function parameter that is not declared in the route path or as a request body?",
+      "expected_doc": "fastapi.md",
+      "expected_passage_keyword": "query parameters",
+      "answerable": true
+    },
+    {
+      "id": "q04",
+      "question": "What does response_model do with returned API data?",
+      "expected_doc": "fastapi.md",
+      "expected_passage_keyword": "filters returned data",
+      "answerable": true
+    },
+    {
+      "id": "q05",
+      "question": "Which helper declares a FastAPI dependency and injects its result?",
+      "expected_doc": "fastapi.md",
+      "expected_passage_keyword": "Depends",
+      "answerable": true
+    },
+    {
+      "id": "q06",
+      "question": "What should a FastAPI route raise to return an HTTP error response?",
+      "expected_doc": "fastapi.md",
+      "expected_passage_keyword": "HTTPException",
+      "answerable": true
+    },
+    {
+      "id": "q07",
+      "question": "When do FastAPI BackgroundTasks run?",
+      "expected_doc": "fastapi.md",
+      "expected_passage_keyword": "after the response has been sent",
+      "answerable": true
+    },
+    {
+      "id": "q08",
+      "question": "Which base class must a Pydantic model inherit from?",
+      "expected_doc": "pydantic.md",
+      "expected_passage_keyword": "BaseModel",
+      "answerable": true
+    },
+    {
+      "id": "q09",
+      "question": "How are fields declared inside a Pydantic model?",
+      "expected_doc": "pydantic.md",
+      "expected_passage_keyword": "type annotations",
+      "answerable": true
+    },
+    {
+      "id": "q10",
+      "question": "What does Pydantic check when a model instance is created?",
+      "expected_doc": "pydantic.md",
+      "expected_passage_keyword": "validates the provided data",
+      "answerable": true
+    },
+    {
+      "id": "q11",
+      "question": "Does a str | None annotation alone make a Pydantic field optional?",
+      "expected_doc": "pydantic.md",
+      "expected_passage_keyword": "a default is needed",
+      "answerable": true
+    },
+    {
+      "id": "q12",
+      "question": "Which Pydantic helper adds minimum or maximum length constraints to a field?",
+      "expected_doc": "pydantic.md",
+      "expected_passage_keyword": "Field()",
+      "answerable": true
+    },
+    {
+      "id": "q13",
+      "question": "Which method converts a Pydantic model instance into a Python dictionary?",
+      "expected_doc": "pydantic.md",
+      "expected_passage_keyword": "model_dump()",
+      "answerable": true
+    },
+    {
+      "id": "q14",
+      "question": "How does Pydantic validate fields whose type is another model?",
+      "expected_doc": "pydantic.md",
+      "expected_passage_keyword": "validates nested input recursively",
+      "answerable": true
+    },
+    {
+      "id": "q15",
+      "question": "How does a pytest test request a fixture?",
+      "expected_doc": "pytest.md",
+      "expected_passage_keyword": "function arguments",
+      "answerable": true
+    },
+    {
+      "id": "q16",
+      "question": "What is the default scope of a pytest fixture?",
+      "expected_doc": "pytest.md",
+      "expected_passage_keyword": "Function scope is the default",
+      "answerable": true
+    },
+    {
+      "id": "q17",
+      "question": "Which pytest decorator runs one test with multiple argument sets?",
+      "expected_doc": "pytest.md",
+      "expected_passage_keyword": "pytest.mark.parametrize",
+      "answerable": true
+    },
+    {
+      "id": "q18",
+      "question": "What does pytest's tmp_path fixture provide?",
+      "expected_doc": "pytest.md",
+      "expected_passage_keyword": "unique pathlib.Path temporary directory",
+      "answerable": true
+    },
+    {
+      "id": "q19",
+      "question": "What kinds of test state can pytest's monkeypatch fixture change?",
+      "expected_doc": "pytest.md",
+      "expected_passage_keyword": "environment variables",
+      "answerable": true
+    },
+    {
+      "id": "q20",
+      "question": "Which assertion syntax does pytest enhance with introspection?",
+      "expected_doc": "pytest.md",
+      "expected_passage_keyword": "ordinary Python assert statements",
+      "answerable": true
+    },
+    {
+      "id": "q21",
+      "question": "What does SQLAlchemy's Engine provide for database access?",
+      "expected_doc": "sqlalchemy.md",
+      "expected_passage_keyword": "connection pool",
+      "answerable": true
+    },
+    {
+      "id": "q22",
+      "question": "What is the primary ORM interface for persistence operations in SQLAlchemy?",
+      "expected_doc": "sqlalchemy.md",
+      "expected_passage_keyword": "Session",
+      "answerable": true
+    },
+    {
+      "id": "q23",
+      "question": "What does Session.commit() do to pending ORM changes?",
+      "expected_doc": "sqlalchemy.md",
+      "expected_passage_keyword": "commits the current database transaction",
+      "answerable": true
+    },
+    {
+      "id": "q24",
+      "question": "Which Session method rolls back the current database transaction?",
+      "expected_doc": "sqlalchemy.md",
+      "expected_passage_keyword": "Session.rollback()",
+      "answerable": true
+    },
+    {
+      "id": "q25",
+      "question": "Does Session.flush() commit the database transaction?",
+      "expected_doc": "sqlalchemy.md",
+      "expected_passage_keyword": "does not commit the transaction",
+      "answerable": true
+    },
+    {
+      "id": "q26",
+      "question": "What happens to a SQLAlchemy Session when its context manager exits?",
+      "expected_doc": "sqlalchemy.md",
+      "expected_passage_keyword": "it is closed",
+      "answerable": true
+    },
+    {
+      "id": "q27",
+      "question": "What performance benefit does reusing an HTTPX Client provide?",
+      "expected_doc": "httpx.md",
+      "expected_passage_keyword": "connection pooling",
+      "answerable": true
+    },
+    {
+      "id": "q28",
+      "question": "Do top-level HTTPX calls provide the same connection pooling as a reused Client?",
+      "expected_doc": "httpx.md",
+      "expected_passage_keyword": "do not provide the same connection-pooling benefits",
+      "answerable": true
+    },
+    {
+      "id": "q29",
+      "question": "What happens when an HTTPX Client used in a with block exits?",
+      "expected_doc": "httpx.md",
+      "expected_passage_keyword": "closes the client",
+      "answerable": true
+    },
+    {
+      "id": "q30",
+      "question": "Which settings can be configured once on an HTTPX Client and shared across requests?",
+      "expected_doc": "httpx.md",
+      "expected_passage_keyword": "headers, cookies, authentication, and base_url",
+      "answerable": true
+    },
+    {
+      "id": "q31",
+      "question": "Can HTTPX timeouts be overridden for an individual request?",
+      "expected_doc": "httpx.md",
+      "expected_passage_keyword": "overridden for an individual request",
+      "answerable": true
+    },
+    {
+      "id": "q32",
+      "question": "What does HTTPX MockTransport replace during tests?",
+      "expected_doc": "httpx.md",
+      "expected_passage_keyword": "instead of making real network calls",
+      "answerable": false
+    },
+    {
+      "id": "q33",
+      "question": "Which FastAPI feature automatically generates a GraphQL schema from SQLAlchemy models?",
+      "expected_doc": "fastapi.md",
+      "expected_passage_keyword": "",
+      "answerable": false
+    },
+    {
+      "id": "q34",
+      "question": "What is the maximum number of concurrent database writes supported by Pydantic BaseModel?",
+      "expected_doc": "pydantic.md",
+      "expected_passage_keyword": "",
+      "answerable": false
+    },
+    {
+      "id": "q35",
+      "question": "Which pytest command deploys an application to a Kubernetes cluster?",
+      "expected_doc": "pytest.md",
+      "expected_passage_keyword": "",
+      "answerable": false
+    }
+  ]
+}
