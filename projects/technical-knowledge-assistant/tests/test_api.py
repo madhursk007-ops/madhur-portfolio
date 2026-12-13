@@ -45,4 +45,4 @@ def test_upload_rejects_unsupported_file(tmp_path, monkeypatch):
 def test_home_serves_web_app():
     response = TestClient(main.app).get("/")
     assert response.status_code == 200
-    assert "Knowledge Desk" in response.text
+    assert "KnowledgeDesk — Technical Knowledge Assistant" in response.text
