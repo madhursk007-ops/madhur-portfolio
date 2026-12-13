@@ -1,0 +1,230 @@
+{
+  "description": "Independently authored stress set for KnowledgeDesk retrieval comparison. Questions are paraphrased or near-domain; this set is not used to select thresholds. Review labels and anchors before treating it as a benchmark.",
+  "corpus": "Curated reference notes in eval/corpus/",
+  "questions": [
+    {
+      "id": "s01",
+      "question": "How is incoming JSON data converted into a validated object for a FastAPI endpoint?",
+      "expected_doc": "fastapi.md",
+      "expected_passage_keyword": "Pydantic models",
+      "answerable": true
+    },
+    {
+      "id": "s02",
+      "question": "What does FastAPI do with output fields that are not part of the declared response schema?",
+      "expected_doc": "fastapi.md",
+      "expected_passage_keyword": "filters returned data",
+      "answerable": true
+    },
+    {
+      "id": "s03",
+      "question": "How can a route receive a value produced by a reusable dependency?",
+      "expected_doc": "fastapi.md",
+      "expected_passage_keyword": "injects its result",
+      "answerable": true
+    },
+    {
+      "id": "s04",
+      "question": "Which exception mechanism should an endpoint use when it needs to send an HTTP error?",
+      "expected_doc": "fastapi.md",
+      "expected_passage_keyword": "HTTPException",
+      "answerable": true
+    },
+    {
+      "id": "s05",
+      "question": "Can an optional type annotation alone make a Pydantic field non-required during construction?",
+      "expected_doc": "pydantic.md",
+      "expected_passage_keyword": "a default is needed",
+      "answerable": true
+    },
+    {
+      "id": "s06",
+      "question": "How can a Pydantic field specify a maximum text length?",
+      "expected_doc": "pydantic.md",
+      "expected_passage_keyword": "Field()",
+      "answerable": true
+    },
+    {
+      "id": "s07",
+      "question": "What Python representation does model_dump produce from a Pydantic instance?",
+      "expected_doc": "pydantic.md",
+      "expected_passage_keyword": "Python dictionary",
+      "answerable": true
+    },
+    {
+      "id": "s08",
+      "question": "What happens when one Pydantic model is used as the declared type of another model's field?",
+      "expected_doc": "pydantic.md",
+      "expected_passage_keyword": "validates nested input recursively",
+      "answerable": true
+    },
+    {
+      "id": "s09",
+      "question": "How does pytest supply setup data requested by a test?",
+      "expected_doc": "pytest.md",
+      "expected_passage_keyword": "function arguments",
+      "answerable": true
+    },
+    {
+      "id": "s10",
+      "question": "Which fixture lifetime is used when no scope is explicitly specified?",
+      "expected_doc": "pytest.md",
+      "expected_passage_keyword": "Function scope is the default",
+      "answerable": true
+    },
+    {
+      "id": "s11",
+      "question": "How can one test function be executed repeatedly with different input values?",
+      "expected_doc": "pytest.md",
+      "expected_passage_keyword": "pytest.mark.parametrize",
+      "answerable": true
+    },
+    {
+      "id": "s12",
+      "question": "What kind of temporary filesystem location is provided by tmp_path?",
+      "expected_doc": "pytest.md",
+      "expected_passage_keyword": "unique pathlib.Path temporary directory",
+      "answerable": true
+    },
+    {
+      "id": "s13",
+      "question": "Which SQLAlchemy object manages the ORM unit of work and identity map?",
+      "expected_doc": "sqlalchemy.md",
+      "expected_passage_keyword": "primary interface for ORM persistence operations",
+      "answerable": true
+    },
+    {
+      "id": "s14",
+      "question": "Does sending pending SQL statements with flush make the transaction permanent?",
+      "expected_doc": "sqlalchemy.md",
+      "expected_passage_keyword": "A flush does not commit the transaction",
+      "answerable": true
+    },
+    {
+      "id": "s15",
+      "question": "What cleanup occurs when a Session context-manager block finishes?",
+      "expected_doc": "sqlalchemy.md",
+      "expected_passage_keyword": "it is closed",
+      "answerable": true
+    },
+    {
+      "id": "s16",
+      "question": "Why reuse an HTTPX client instead of making every request with a top-level helper?",
+      "expected_doc": "httpx.md",
+      "expected_passage_keyword": "connection pooling",
+      "answerable": true
+    },
+    {
+      "id": "s17",
+      "question": "How do I configure automatic retries with exponential backoff in HTTPX?",
+      "expected_doc": "httpx.md",
+      "expected_passage_keyword": "",
+      "answerable": false
+    },
+    {
+      "id": "s18",
+      "question": "Which FastAPI setting controls the maximum request body size in bytes?",
+      "expected_doc": "fastapi.md",
+      "expected_passage_keyword": "",
+      "answerable": false
+    },
+    {
+      "id": "s19",
+      "question": "How can FastAPI automatically generate GraphQL resolvers from SQLAlchemy relationships?",
+      "expected_doc": "fastapi.md",
+      "expected_passage_keyword": "",
+      "answerable": false
+    },
+    {
+      "id": "s20",
+      "question": "How do I configure Pydantic to read environment variables from a .env file?",
+      "expected_doc": "pydantic.md",
+      "expected_passage_keyword": "",
+      "answerable": false
+    },
+    {
+      "id": "s21",
+      "question": "Can Pydantic enforce uniqueness across rows in a PostgreSQL table?",
+      "expected_doc": "pydantic.md",
+      "expected_passage_keyword": "",
+      "answerable": false
+    },
+    {
+      "id": "s22",
+      "question": "How do I mock an asynchronous database transaction with pytest-asyncio?",
+      "expected_doc": "pytest.md",
+      "expected_passage_keyword": "",
+      "answerable": false
+    },
+    {
+      "id": "s23",
+      "question": "Which pytest plugin automatically provisions a Docker container for every integration test?",
+      "expected_doc": "pytest.md",
+      "expected_passage_keyword": "",
+      "answerable": false
+    },
+    {
+      "id": "s24",
+      "question": "How can pytest measure line and branch coverage without an additional plugin?",
+      "expected_doc": "pytest.md",
+      "expected_passage_keyword": "",
+      "answerable": false
+    },
+    {
+      "id": "s25",
+      "question": "How do I configure SQLAlchemy to shard ORM queries across multiple databases?",
+      "expected_doc": "sqlalchemy.md",
+      "expected_passage_keyword": "",
+      "answerable": false
+    },
+    {
+      "id": "s26",
+      "question": "Which SQLAlchemy option automatically retries a transaction after a serialization failure?",
+      "expected_doc": "sqlalchemy.md",
+      "expected_passage_keyword": "",
+      "answerable": false
+    },
+    {
+      "id": "s27",
+      "question": "How can I run SQLAlchemy ORM operations without blocking an asyncio event loop?",
+      "expected_doc": "sqlalchemy.md",
+      "expected_passage_keyword": "",
+      "answerable": false
+    },
+    {
+      "id": "s28",
+      "question": "Does HTTPX automatically rotate proxy servers when a request fails?",
+      "expected_doc": "httpx.md",
+      "expected_passage_keyword": "",
+      "answerable": false
+    },
+    {
+      "id": "s29",
+      "question": "How can HTTPX validate a server certificate against a custom certificate-pinning policy?",
+      "expected_doc": "httpx.md",
+      "expected_passage_keyword": "",
+      "answerable": false
+    },
+    {
+      "id": "s30",
+      "question": "Which HTTPX API streams a large response directly into a file without buffering it?",
+      "expected_doc": "httpx.md",
+      "expected_passage_keyword": "",
+      "answerable": false
+    },
+    {
+      "id": "s31",
+      "question": "How can FastAPI automatically rate-limit users by their authenticated account ID?",
+      "expected_doc": "fastapi.md",
+      "expected_passage_keyword": "",
+      "answerable": false
+    },
+    {
+      "id": "s32",
+      "question": "What is the maximum number of nested Pydantic model levels supported by default?",
+      "expected_doc": "pydantic.md",
+      "expected_passage_keyword": "",
+      "answerable": false
+    }
+  ]
+}
