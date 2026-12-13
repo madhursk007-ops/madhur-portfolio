@@ -10,6 +10,7 @@ STOP_WORDS = {
 }
 
 MIN_MATCHED_TERMS = 2
+MIN_RELEVANCE_SCORE = 0.25
 
 
 def split_into_chunks(text: str, chunk_size: int = 700, overlap: int = 100) -> list[str]:
@@ -61,7 +62,11 @@ def retrieve(query: str, documents: list[dict], limit: int = 4) -> list[dict]:
             min(count, terms[term])
             for term, count in query_terms.items()
         )
-        if len(matched_terms) >= MIN_MATCHED_TERMS:
-            ranked.append({**doc, "score": round(overlap / sum(query_terms.values()), 4)})
+        score = overlap / sum(query_terms.values())
+        if (
+            len(matched_terms) >= MIN_MATCHED_TERMS
+            and score > MIN_RELEVANCE_SCORE
+        ):
+            ranked.append({**doc, "score": round(score, 4)})
     ranked.sort(key=lambda item: (-item["score"], item["source"], item["chunk_id"]))
     return ranked[:limit]
