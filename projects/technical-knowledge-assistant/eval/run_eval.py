@@ -276,7 +276,7 @@ def main(argv: list[str] | None = None) -> int:
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "threshold_policy": (
             "Keyword uses the existing fixed 0.25 cutoff. Embedding and hybrid "
-            "thresholds minimize main-set abstention classification errors and "
+            "thresholds minimize balanced main-set abstention error and "
             "are frozen before stress-set evaluation."
         ),
         "retrievers": list(names),
