@@ -124,18 +124,27 @@ def _select_threshold(
     candidates.update(unique)
     candidates.update((left + right) / 2 for left, right in zip(unique, unique[1:]))
 
+    n_answerable = sum(bool(question["answerable"]) for question in questions)
+    n_unanswerable = len(questions) - n_answerable
     best_threshold = unique[0]
-    best_errors = len(questions) + 1
+    best_error = float("inf")
     for threshold in candidates:
-        errors = 0
+        wrong_abstentions = 0
+        false_confidences = 0
         for question, score in zip(questions, scores):
             abstained = score < threshold
             if question["answerable"] and abstained:
-                errors += 1
+                wrong_abstentions += 1
             elif not question["answerable"] and not abstained:
-                errors += 1
-        if errors < best_errors or (errors == best_errors and threshold > best_threshold):
-            best_errors = errors
+                false_confidences += 1
+        # Balanced error gives answerable and unanswerable classes equal weight,
+        # even though the main set contains many more answerable questions.
+        error = (
+            (wrong_abstentions / n_answerable if n_answerable else 0.0)
+            + (false_confidences / n_unanswerable if n_unanswerable else 0.0)
+        )
+        if error < best_error or (error == best_error and threshold > best_threshold):
+            best_error = error
             best_threshold = threshold
     return float(best_threshold)
 
