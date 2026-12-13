@@ -301,6 +301,18 @@ def main(argv: list[str] | None = None) -> int:
                 name: values.get(name) for name in ("keyword", "embedding", "hybrid")
             }
 
+    # Preserve the previous single-keyword JSON fields for existing consumers/tests.
+    if names == ("keyword",):
+        legacy = report["sets"]["main"]["keyword"]
+        report["counts"] = {
+            "total_questions": len(main_questions),
+            "answerable": legacy["counts"]["answerable"],
+            "unanswerable": legacy["counts"]["unanswerable"],
+        }
+        report["metrics"] = legacy["metrics"]
+        report["retriever"] = "tf_keyword_overlap"
+        report["threshold"] = KEYWORD_THRESHOLD
+
     print_comparison(report)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
