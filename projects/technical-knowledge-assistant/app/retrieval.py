@@ -2,6 +2,15 @@
 import re
 from collections import Counter
 
+STOP_WORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "by", "for",
+    "from", "how", "i", "in", "is", "it", "of", "on", "or",
+    "that", "the", "this", "to", "was", "what", "when",
+    "where", "which", "who", "why", "with",
+}
+
+MIN_MATCHED_TERMS = 2
+
 
 def split_into_chunks(text: str, chunk_size: int = 700, overlap: int = 100) -> list[str]:
     text = " ".join(text.split())
@@ -34,14 +43,25 @@ def retrieve(query: str, documents: list[dict], limit: int = 4) -> list[dict]:
     This baseline is intentionally simple and inspectable. It can later be
     compared with vector or hybrid retrieval on a labelled evaluation set.
     """
-    query_terms = Counter(_tokens(query))
+    query_terms = Counter(
+        term for term in _tokens(query)
+        if term not in STOP_WORDS
+    )
     if not query_terms:
         return []
+
     ranked = []
     for doc in documents:
         terms = Counter(_tokens(doc["text"]))
-        overlap = sum(min(count, terms[term]) for term, count in query_terms.items())
-        if overlap:
+        matched_terms = {
+            term for term in query_terms
+            if terms[term] > 0
+        }
+        overlap = sum(
+            min(count, terms[term])
+            for term, count in query_terms.items()
+        )
+        if len(matched_terms) >= MIN_MATCHED_TERMS:
             ranked.append({**doc, "score": round(overlap / sum(query_terms.values()), 4)})
     ranked.sort(key=lambda item: (-item["score"], item["source"], item["chunk_id"]))
     return ranked[:limit]
