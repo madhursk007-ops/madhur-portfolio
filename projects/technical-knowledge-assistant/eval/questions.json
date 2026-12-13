@@ -221,9 +221,9 @@
     },
     {
       "id": "q32",
-      "question": "What does HTTPX MockTransport replace during tests?",
+      "question": "Which CSS property defines the named grid areas in a CSS Grid layout?",
       "expected_doc": "httpx.md",
-      "expected_passage_keyword": "instead of making real network calls",
+      "expected_passage_keyword": "",
       "answerable": false
     },
     {
