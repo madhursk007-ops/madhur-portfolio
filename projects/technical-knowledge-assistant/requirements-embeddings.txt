@@ -1,0 +1,2 @@
+# Optional local semantic retrieval; not installed by the base application.
+sentence-transformers>=3.0,<6.0
