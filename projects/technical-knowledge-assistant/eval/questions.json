@@ -214,10 +214,10 @@
     },
     {
       "id": "q31",
-      "question": "Can HTTPX timeouts be overridden for an individual request?",
+      "question": "Which Rust async runtime uses a work-stealing scheduler by default?",
       "expected_doc": "httpx.md",
-      "expected_passage_keyword": "overridden for an individual request",
-      "answerable": true
+      "expected_passage_keyword": "",
+      "answerable": false
     },
     {
       "id": "q32",
