@@ -160,8 +160,8 @@ new domains or unseen documents.
 The embedding model is a general-purpose compact sentence encoder, not a
 domain-fine-tuned model. Cosine similarity and RRF scores are ranking signals,
 not calibrated probabilities. Threshold tuning on a small main set can
-overfit, and choosing a threshold to minimize combined classification errors
-weights each question equally rather than reflecting application-specific
+overfit. The balanced threshold objective weights the answerable and
+unanswerable classes equally, but it still may not reflect application-specific
 costs. RRF deliberately avoids score weights but its scores depend on rank
 positions and the candidate lists. These metrics assess passage retrieval and
 abstention only; they do not measure answer correctness, citation faithfulness,
