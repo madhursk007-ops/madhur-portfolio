@@ -27,3 +27,38 @@ def test_empty_query_returns_no_results():
 def test_invalid_chunk_overlap_is_rejected():
     with pytest.raises(ValueError):
         split_into_chunks("some text", chunk_size=10, overlap=10)
+
+
+def test_stop_word_only_query_does_not_return_confident_results():
+    docs = [
+        {
+            "source": "fastapi",
+            "chunk_id": 1,
+            "text": "FastAPI uses Pydantic models to validate request data.",
+        },
+    ]
+
+    assert retrieve("what is the and to", docs) == []
+    # A lone meaningful word must not qualify just because it occurs in a chunk.
+    assert retrieve("what is the default for the", docs) == []
+
+
+def test_normal_technical_question_retrieves_relevant_chunk():
+    docs = [
+        {
+            "source": "fastapi",
+            "chunk_id": 1,
+            "text": "FastAPI uses Pydantic models to validate request data.",
+        },
+        {
+            "source": "pytest",
+            "chunk_id": 1,
+            "text": "Pytest fixtures provide reusable test dependencies.",
+        },
+    ]
+
+    results = retrieve("How does FastAPI validate request data?", docs)
+
+    assert results
+    assert results[0]["source"] == "fastapi"
+    assert results[0]["score"] > 0
