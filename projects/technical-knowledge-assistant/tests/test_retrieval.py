@@ -62,3 +62,20 @@ def test_normal_technical_question_retrieves_relevant_chunk():
     assert results
     assert results[0]["source"] == "fastapi"
     assert results[0]["score"] > 0
+
+def test_borderline_keyword_overlap_abstains():
+    docs = [
+        {
+            "source": "pydantic",
+            "chunk_id": 1,
+            "text": "The default model uses Pydantic BaseModel for validation.",
+        },
+    ]
+
+    # Only two generic terms overlap; the resulting 0.25 score is the
+    # evaluation cutoff and must not be returned as a confident match.
+    assert retrieve(
+        "Rust async runtime uses work stealing scheduler default",
+        docs,
+    ) == []
+
