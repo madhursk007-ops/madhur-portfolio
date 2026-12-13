@@ -16,6 +16,8 @@ jobs:
     defaults:
       run:
         working-directory: projects/technical-knowledge-assistant
+    env:
+      PYTHONPATH: .
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
