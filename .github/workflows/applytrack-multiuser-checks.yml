@@ -1,0 +1,24 @@
+name: ApplyTrack multi-user validation
+on:
+  push:
+    branches:
+      - feature/applytrack-multiuser-google-login
+  pull_request:
+    paths:
+      - "projects/applytrack/**"
+      - ".github/workflows/applytrack-multiuser-checks.yml"
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Compile Python backend
+        run: python -m py_compile projects/applytrack/backend/main.py projects/applytrack/backend/sync_gmail.py
+      - name: Check frontend JavaScript syntax
+        run: node --check projects/applytrack/app.js
