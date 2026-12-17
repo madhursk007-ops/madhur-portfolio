@@ -98,7 +98,7 @@ def health():
 @app.get("/auth/google")
 def auth_google(request: Request):
     f = flow_for()
-    url, state = f.authorization_url(access_type="offline", include_granted_scopes="true", prompt="consent")
+    url, state = f.authorization_url(access_type="offline", include_granted_scopes="true", prompt="select_account consent")
     request.session["oauth_state"] = state
     return RedirectResponse(url)
 
