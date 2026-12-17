@@ -46,6 +46,7 @@ if "account" not in {c["name"] for c in inspect(engine).get_columns("mail_events
         conn.execute(text("ALTER TABLE mail_events ADD COLUMN account VARCHAR"))
         conn.execute(text("UPDATE mail_events SET account = :account WHERE account IS NULL"), {"account": DEFAULT_ACCOUNT})
 with engine.begin() as conn:
+    conn.execute(text("UPDATE mail_events SET message_id = account || ':' || message_id WHERE account IS NOT NULL AND message_id NOT LIKE account || ':%'"))
     conn.execute(text("CREATE INDEX IF NOT EXISTS ix_mail_events_account ON mail_events (account)"))
 
 app = FastAPI(title="ApplyTrack Gmail Sync", version="2.0.0")
