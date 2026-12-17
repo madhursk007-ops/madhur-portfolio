@@ -8,13 +8,13 @@ from main import OAuthCredential, MailEvent, SessionLocal, cipher
 
 SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"]
 STAGES = [
-    ("Rejected", r"\\b(rejected|unsuccessful|not selected|will not be moving forward|regret to inform)\\b"),
-    ("Offer", r"\\b(offer letter|employment offer|job offer|congratulations.*offer)\\b"),
-    ("Interview", r"\\b(interview|technical round|hiring manager round|schedule.*discussion)\\b"),
-    ("Assessment", r"\\b(assessment|coding test|hackerrank|online test|technical test|take.?home)\\b"),
-    ("Shortlisted", r"\\b(shortlisted|short.?listed|selected for the next round)\\b"),
-    ("Under Review", r"\\b(under review|reviewing your application|application received|application confirmation|thank you for applying)\\b"),
-    ("Closed", r"\\b(position has been filled|job requisition.*closed|role is now closed|application withdrawn)\\b")
+    ("Rejected", r"\b(rejected|unsuccessful|not selected|will not be moving forward|regret to inform)\b"),
+    ("Offer", r"\b(offer letter|employment offer|job offer|congratulations.*offer)\b"),
+    ("Interview", r"\b(interview|technical round|hiring manager round|schedule.*discussion)\b"),
+    ("Assessment", r"\b(assessment|coding test|hackerrank|online test|technical test|take.?home)\b"),
+    ("Shortlisted", r"\b(shortlisted|short.?listed|selected for the next round)\b"),
+    ("Under Review", r"\b(under review|reviewing your application|application received|application confirmation|thank you for applying)\b"),
+    ("Closed", r"\b(position has been filled|job requisition.*closed|role is now closed|application withdrawn)\b")
 ]
 
 def parse_stage(value):
@@ -63,7 +63,7 @@ def sync_account(account):
                 if len(domain) > 1 and domain[0] not in {"gmail", "outlook", "hotmail", "yahoo", "greenhouse", "lever", "workday", "smartrecruiters", "ashby", "linkedin", "indeed"}:
                     company = domain[0].replace("-", " ")
             role = ""
-            match = re.search(r"(?:position|role|job title)\\s*[:\\-]\\s*([^.;]{3,100})", snippet, re.I)
+            match = re.search(r"(?:position|role|job title)\s*[:\-]\s*([^.;]{3,100})", snippet, re.I)
             if match:
                 role = match.group(1).strip()
             scoped_message_id = account + ":" + item["id"]
