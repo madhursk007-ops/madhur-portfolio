@@ -1,4 +1,4 @@
-const KEY='applytrack-applications-v1';
+let KEY='applytrack-applications-v1';
 const seedRows=[["sierra","Sierra","Software Engineer, Agent (New Grad 2027)","Under Review","2026-12-14","Application submitted; receipt confirmed by Sierra Recruiting on 14 Dec 2026."],["resonance","Resonance","Graduate Applied AI Engineer","Under Review","2026-12-14","Application submitted; receipt confirmed by Resonance Hiring Team on 14 Dec 2026."],["rolls-royce","Rolls-Royce","Intern – Software Testing & Diagnostics (2027)","Under Review","2026-12-04","Receipt confirmed by Rolls-Royce Asia Pacific Recruitment; screening in progress."],["imc","IMC Trading","Graduate Software Engineer (2027)","Rejected","2026-12-03","Application rejected on 4 Dec 2026 after initial review."],["seb","SEB","Tech Trainee Programme 2027–28 – Junior Cloud Platform Engineer (Stockholm)","Under Review","2026-12-06","Application receipt confirmed; awaiting review."],["cambridge-consultants","Cambridge Consultants","Graduate AI Engineer (2027 start)","Under Review","2026-12-14","Application submitted; receipt confirmed by Cambridge Consultants on 14 Dec 2026."],["intuit","Intuit","Graduate Software Engineer 1","Under Review","2026-12-08","Application received; talent acquisition review pending."],["brainlab","Brainlab","Quality Assurance Engineer","Rejected","2026-12-02","Passed to department on 2 Dec; rejection received 7 Dec 2026."],["revolut-java","Revolut","Graduate Programme 2027 – Software Engineer (Java)","Under Review","2026-12-04","Application confirmation received."],["revolut-android","Revolut","Graduate Programme 2027 – Software Engineer (Android)","Under Review","2026-12-03","Application confirmation received."],["revolut-ios","Revolut","Internship Programme 2027 – Software Engineer (iOS)","Under Review","2026-12-01","Application confirmation received."],["arista","Arista Networks","Role not stated in confirmation email","Under Review","2026-12-10","Application received; role title needs matching against the original application."],["palantir","Palantir","Software Engineer, New Grad","Under Review","2026-12-10","Application received; team reviewing."],["infomedics","Infomedics","Junior Software Engineer","Rejected","2026-12-11","Rejected: employer requires candidates to reside in the Netherlands; applicant is currently based in India."],["odoo","Odoo","Software Developer","Rejected","2026-12-10","Rejected after shortlisting; recruiter noted strong competition and recommended a concise, role-tailored one-page CV."],["hackerrank","HackerRank","Software Development Engineer Intern","Rejected","2026-12-06","Application receipt received; rejection received 6 Dec 2026."],["snowflake","Snowflake","Software Engineer Intern – Berlin (2027)","Rejected","2026-12-11","Rejected after review of HackerRank score and background/skillset."],["drw","DRW","Role not stated in confirmation email","Rejected","2026-12-12","Software Engineer (Commodities Data Engineering) rejected after application review; company advised reapplying in the next campus recruiting cycle in 2027 if eligibility requirements are met."],["scalable","Scalable Capital","Junior Kotlin / Java Software Engineer – Clearing & Settlement","Rejected","2026-12-03","Rejection received 3 Dec 2026."],["jane-street","Jane Street","Role not stated in confirmation email","Rejected","2026-12-11","Rejected: recruiting team said it could not find a match for current skills and credentials."],["stripe","Stripe","Software Engineer, New Grad","Under Review","2026-12-06","Application received by University Recruiting."],["databricks","Databricks","Software Engineer – New Grad (2027 Start), London","Under Review","2026-12-05","Application received; awaiting review."],["gemini","Gemini","Software Engineering Intern – Winter 2027","Under Review","2026-12-01","Application received; awaiting review."],["marshall-wace","Marshall Wace","Role not stated in confirmation email","Rejected","2026-12-12","Software/Infrastructure Graduate – 2027 (Hong Kong) rejected after team review; feedback cited other candidates as a closer match based on prior experience."],["susquehanna","Susquehanna International Group","Role not stated in assessment invitation","Assessment","2026-12-11","Invited to complete a proctored CodeSignal General Coding Assessment; deadline 25 Dec 2026 at 1:54 AM PST."],["bosch","Bosch","Internship – Software Development & Data Analysis","Under Review","2026-11-30","Application receipt confirmed; application review pending."],["sentry","Sentry","Software Engineer, Intern – Summer 2027","Under Review","2026-11-29","Application received; under review."],["g-p","G-P","Software Engineering Intern – 6-Month Placement (Jan–Jun 2027)","Under Review","2026-11-29","Application received; awaiting review."],["redbull","Red Bull Media House","Internship – AI Product","Rejected","2026-11-29","Application received 29 Nov; rejection received 4 Dec 2026."],["natixis","Natixis","Trainee Programme 2027 – Season 1 (Portugal)","Not Eligible","2026-11-29","Feedback on 1 Dec said eligibility requirements were not met, including work-authorisation/timing criteria."],["cloudflare","Cloudflare","Software Engineer Intern (2027) – London","Rejected","2026-11-29","Rejection received 1 Dec 2026."],["freiheit","freiheit.com","Role not stated in confirmation email","Under Review","2026-12-03","Application receipt confirmed; role title needs matching against the original application."],["zalando","Zalando","Algorithmic Software Engineer – Junior/Mid-Level","Under Review","2026-12-02","Application received; awaiting review."],["hennge","HENNGE","Global Internship Programme","Rejected","2026-11-22","Coding challenge and documents reviewed; rejection received 2 Dec 2026."],["quantco-fullstack","QuantCo","Full-Stack Engineer","Under Review","2026-11-24","Application history indicates submission; confirmation email is generic and does not name the role."],["quantco-software","QuantCo","Software Engineer","Under Review","2026-11-24","Application history indicates submission; confirmation email is generic and does not name the role."],["quantco-ai","QuantCo","AI Engineer","Under Review","2026-11-24","Application history indicates submission; confirmation email is generic and does not name the role."],["arm","Arm","Graduate GPU Software Applications Engineer (Job ID 2026-19572)","Under Review","2026-12-04","Application received; currently under review."],["thales","Thales","Software Intern (R0347867)","Under Review","2026-11-14","Application received 14 Nov; status email on 5 Dec confirms it remains under review."],["mongodb","MongoDB","Software Engineer Intern – Dublin (6-Month Internship, 2027)","Rejected","2026-11-23","Rejection received 23 Nov 2026."],["porsche","Porsche Engineering","Intern – Digitalisation & Information Systems","Rejected","2026-11-19","Application received 19 Nov; rejection received 24 Nov 2026."],["sap","SAP","SAP Labs iXp Intern – Software Developer (REF3698U)","Under Review","2026-11-20","Application received; no final outcome found in the reviewed mail."],["honeywell","Honeywell","Intern – Bachelors Software Engineering (161639)","Closed","2026-11-30","Receipt confirmed; subsequent application opportunity was reported unavailable."],["nvidia","NVIDIA","Software Engineering Intern (JR2029967)","Rejected","2026-11-29","Application received 29 Nov; rejection reported 4 Dec 2026."],["analog-devices","Analog Devices","FY27 Software Engineering Graduate Opportunities (Ireland)","Applied","2026-12-10","Application submitted 10 Dec 2026; confirmation received."],["microsoft","Microsoft","Software Engineering, CoreAI (Job 200070000)","Under Review","2026-12-08","Application completed 8 Dec 2026; role title needs matching against the original application."],["nasdaq","Nasdaq","2027 Software Development Intern – Bengaluru","Applied","2026-12-01","User-reported submission on 1 Dec 2026; no status email located in this review."],
 ["stryker","Stryker","Role not specified – application closed","Closed","2026-11-20","Stryker confirmed the application was closed and could not be reopened."],["bmw","BMW Group","Intern Agentic AI and Industrial Foundation Models (f/m/x) – 199541","Under Review","2026-11-16","Previously confirmed as applied; current status not established from the reviewed email set."],["dynatrace","Dynatrace","Role not specified in available application history","Applied","2026-11-20","Previously reported as submitted; no current status established in this email review."],["sap-other","SAP","Other SAP application (role not specified)","Applied","2026-11-20","Previously reported as applied; kept separate from the confirmed SAP Labs iXp role pending reconciliation."]];
 seedRows.push(
@@ -117,7 +117,7 @@ seedRows.push(
 ["insiderone-ai","InsiderOne AI","AI / Python Engineering Internship (exact track unconfirmed)","Assessment","2026-12-17","Application reported completed; assessment action due 19 Dec 2026. Exact role/track needs reconciliation."]
 );
 const seedApps=seedRows.map(([key,company,role,stage,emailDate,notes])=>({id:'mail-'+key,company,role,stage,emailDate,notes,emailSynced:true}));
-let apps=[];try{const parsed=JSON.parse(localStorage.getItem(KEY)||'[]');apps=Array.isArray(parsed)?parsed:[]}catch{apps=[]}
+let apps=[];
 const $=s=>document.querySelector(s),modal=$('#modal'),form=$('#appForm');let editing=null;
 function syncEmailRecords(){for(const incoming of seedApps){const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();const found=apps.find(a=>norm(a.company)===norm(incoming.company)&&norm(a.role)===norm(incoming.role));if(!found){apps.push(incoming);continue}const previousDate=String(found.lastEmailDate||found.emailDate||'');if(!found.manualEdited&&String(incoming.emailDate||'')>=previousDate){found.stage=incoming.stage;found.emailDate=incoming.emailDate;found.lastEmailDate=incoming.emailDate;found.emailSynced=true;found.notes=[found.notes,incoming.notes].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(' · ')}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(apps));render()}
@@ -130,18 +130,43 @@ form.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(for
 const handleListClick=e=>{const del=e.target.dataset.delete,edit=e.target.dataset.edit;if(del){apps=apps.filter(a=>a.id!==del);save()}if(edit){const a=apps.find(a=>a.id===edit);editing=edit;Object.keys(a).forEach(k=>{if(form.elements[k])form.elements[k].value=a[k]});$('#formTitle').textContent='Edit application';modal.showModal()}};$('#list').onclick=handleListClick;$('#rejectedList').onclick=handleListClick;
 $('#search').oninput=render;$('#filter').onchange=render;
 const GMAIL_API='https://applytrack-gmail-sync.onrender.com';
-const gmailStatus=$('#gmailStatus'),gmailConnect=$('#gmailConnect'),gmailSync=$('#gmailSync'),gmailApiKey=$('#gmailApiKey'),gmailSaveKey=$('#gmailSaveKey');
-const API_KEY_STORAGE='applytrack-gmail-api-key-v1';
-gmailApiKey.value=localStorage.getItem(API_KEY_STORAGE)||'';
-function apiHeaders(){return {'X-ApplyTrack-Key':localStorage.getItem(API_KEY_STORAGE)||''}}
+const DEFAULT_ACCOUNT='madhursk007@gmail.com';
+const gmailStatus=$('#gmailStatus'),signinStatus=$('#signinStatus'),gmailAccount=$('#gmailAccount');
+const signin=$('#signin'),dashboard=$('#dashboard'),gmailConnect=$('#gmailConnect'),gmailSync=$('#gmailSync'),gmailLogout=$('#gmailLogout');
+let activeAccount=null;
 const stageRank={'Applied':1,'Under Review':2,'Assessment':3,'Shortlisted':4,'Interview':5,'Offer':6,'Rejected':7,'Not Eligible':7,'Closed':7};
 function normText(v){return String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+async function api(path,options={}){return fetch(GMAIL_API+path,{...options,credentials:'include',headers:{...(options.headers||{})}})}
+function loadAccount(email){
+ activeAccount=email;
+ const scopedKey='applytrack-applications-v1:'+email;
+ const previous=localStorage.getItem(KEY);
+ if(!localStorage.getItem(scopedKey)&&email===DEFAULT_ACCOUNT&&previous){localStorage.setItem(scopedKey,previous);localStorage.removeItem(KEY)}
+ KEY=scopedKey;
+ try{const parsed=JSON.parse(localStorage.getItem(KEY)||'[]');apps=Array.isArray(parsed)?parsed:[]}catch{apps=[]}
+ if(email===DEFAULT_ACCOUNT){syncEmailRecords();save()}else render();
+ signin.hidden=true;dashboard.hidden=false;
+ gmailAccount.textContent='Signed in as '+email;
+ gmailStatus.textContent='Mailbox connected. Application updates are private to this Google account.';
+}
+function signedOut(message='Sign in with Google to load your applications.'){
+ activeAccount=null;apps=[];signin.hidden=false;dashboard.hidden=true;
+ if(signinStatus)signinStatus.textContent=message;
+ if(gmailStatus)gmailStatus.textContent='';
+}
 async function refreshGmailStatus(){
- try{const r=await fetch(GMAIL_API+'/api/status',{headers:apiHeaders()});if(!r.ok)throw Error('API unavailable');const d=await r.json();gmailStatus.textContent=d.connected?'Connected: '+d.account+' · '+d.events+' detected emails'+(d.last_sync?' · Last sync '+new Date(d.last_sync).toLocaleString():''):'Not connected. Connect your Gmail account to enable automatic detection.';gmailConnect.textContent=d.connected?'Gmail connected':'Connect Gmail';gmailConnect.dataset.connected=String(d.connected)}
- catch{gmailStatus.textContent='Enter the private sync key and finish backend setup to enable Gmail sync.'}
+ try{
+  const r=await api('/api/status');
+  if(r.status===401){signedOut();return false}
+  if(!r.ok)throw Error('Mailbox service unavailable');
+  const d=await r.json();loadAccount(d.account);
+  gmailStatus.textContent=d.events+' detected email updates'+(d.last_sync?' · Last sync '+new Date(d.last_sync).toLocaleString():'');
+  return true;
+ }catch(e){signedOut('Could not verify your Google session. Try signing in again.');return false}
 }
 async function importGmailEvents(){
- const r=await fetch(GMAIL_API+'/api/events',{headers:apiHeaders()});if(!r.ok)return 0;const events=await r.json();let changed=0;
+ const r=await api('/api/events');if(!r.ok)return 0;
+ const events=await r.json();let changed=0;
  for(const ev of events){
   const hay=normText((ev.subject||'')+' '+(ev.snippet||'')+' '+(ev.company||'')+' '+(ev.role||''));
   if(!hay)continue;
@@ -151,23 +176,41 @@ async function importGmailEvents(){
    if(role&&role!=='role not stated in confirmation email'&&!hay.includes(role))return false;
    return true;
   });
-  if(matches.length!==1)continue;
-  const a=matches[0],eventDate=String(ev.email_date||'');
-  if(eventDate&&a.lastEmailDate&&eventDate<String(a.lastEmailDate))continue;
-  if((stageRank[ev.stage]||0)<(stageRank[a.stage]||0)&&a.stage!=='Applied'&&a.stage!=='Under Review')continue;
-  if(a.stage!==ev.stage){a.stage=ev.stage;a.lastEmailDate=eventDate||a.lastEmailDate;a.emailSynced=true;a.notes=[a.notes,'Gmail update: '+(ev.subject||ev.stage)+' ('+eventDate+')'].filter(Boolean).join(' · ');changed++}
+  if(matches.length===1){
+   const a=matches[0],eventDate=String(ev.email_date||'');
+   if(eventDate&&a.lastEmailDate&&eventDate<String(a.lastEmailDate))continue;
+   if((stageRank[ev.stage]||0)<(stageRank[a.stage]||0)&&a.stage!=='Applied'&&a.stage!=='Under Review')continue;
+   if(a.stage!==ev.stage){a.stage=ev.stage;a.lastEmailDate=eventDate||a.lastEmailDate;a.emailSynced=true;a.notes=[a.notes,'Gmail update: '+(ev.subject||ev.stage)+' ('+eventDate+')'].filter(Boolean).join(' · ');changed++}
+  }else if(matches.length===0&&ev.company){
+   apps.push({id:'gmail-'+ev.id,company:ev.company,role:ev.role||'Role not identified from email',stage:ev.stage,emailDate:ev.email_date||'',notes:'Detected from Gmail: '+(ev.subject||'Application-related email'),emailSynced:true});
+   changed++;
+  }
  }
  if(changed)save();
  return changed;
 }
 async function runGmailSync(){
  gmailSync.disabled=true;gmailSync.textContent='Syncing…';
- try{const r=await fetch(GMAIL_API+'/api/sync',{method:'POST',headers:apiHeaders()});const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'Sync failed');const n=await importGmailEvents();gmailStatus.textContent='Sync complete · '+d.checked+' emails checked · '+d.new_events+' new events · '+n+' application records updated.';await refreshGmailStatus()}
- catch(e){gmailStatus.textContent='Sync unavailable: '+e.message}
+ try{
+  const r=await api('/api/sync',{method:'POST'});const d=await r.json();
+  if(!r.ok||!d.ok)throw Error(d.error||d.detail||'Sync failed');
+  const n=await importGmailEvents();
+  gmailStatus.textContent='Sync complete · '+d.checked+' emails checked · '+d.new_events+' new events · '+n+' application records updated.';
+  await refreshGmailStatus();
+ }catch(e){gmailStatus.textContent='Sync unavailable: '+e.message}
  finally{gmailSync.disabled=false;gmailSync.textContent='Sync now'}
 }
-gmailSaveKey.onclick=()=>{const v=gmailApiKey.value.trim();if(v){localStorage.setItem(API_KEY_STORAGE,v);gmailStatus.textContent='Private sync key saved in this browser.';refreshGmailStatus()}else{localStorage.removeItem(API_KEY_STORAGE);gmailStatus.textContent='Private sync key cleared.'}};
-gmailConnect.onclick=()=>{if(!localStorage.getItem(API_KEY_STORAGE)){gmailStatus.textContent='Enter and save the private sync key before connecting Gmail.';return}window.location.href=GMAIL_API+'/auth/google'};
+gmailConnect.onclick=()=>{window.location.href=GMAIL_API+'/auth/google'};
 gmailSync.onclick=runGmailSync;
-
-syncEmailRecords();save();refreshGmailStatus();importGmailEvents().then(refreshGmailStatus).catch(()=>{});window.setInterval(()=>importGmailEvents().catch(()=>{}),300000);
+gmailLogout.onclick=async()=>{
+ try{await api('/api/logout',{method:'POST'})}catch{}
+ signedOut('Signed out. Connect another Google account to open a separate tracker.');
+};
+async function initAuth(){
+ const params=new URLSearchParams(window.location.search);
+ if(params.get('gmail')==='connected')history.replaceState({},'',window.location.pathname);
+ const ok=await refreshGmailStatus();
+ if(ok){await importGmailEvents();render();refreshGmailStatus()}
+}
+initAuth();
+window.setInterval(()=>{if(activeAccount)importGmailEvents().catch(()=>{})},300000);
