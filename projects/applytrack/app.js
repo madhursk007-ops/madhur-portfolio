@@ -64,8 +64,8 @@ async function importGmailEvents(){
    if(eventDate&&a.lastEmailDate&&eventDate<String(a.lastEmailDate))continue;
    if((stageRank[ev.stage]||0)<(stageRank[a.stage]||0)&&a.stage!=='Applied'&&a.stage!=='Under Review')continue;
    if(a.stage!==ev.stage){a.stage=ev.stage;a.lastEmailDate=eventDate||a.lastEmailDate;a.emailSynced=true;a.notes=[a.notes,'Gmail update: '+(ev.subject||ev.stage)+' ('+eventDate+')'].filter(Boolean).join(' · ');changed++}
-  }else if(matches.length===0&&ev.company){
-   apps.push({id:'gmail-'+ev.id,company:ev.company,role:ev.role||'Role not identified from email',stage:ev.stage,emailDate:ev.email_date||'',notes:'Detected from Gmail: '+(ev.subject||'Application-related email'),emailSynced:true});
+  }else if(matches.length===0){
+   apps.push({id:'gmail-'+ev.id,company:ev.company||'Employer not identified',role:ev.role||'Role not identified from email',stage:ev.stage,emailDate:ev.email_date||'',notes:'Detected from Gmail: '+(ev.subject||'Application-related email'),emailSynced:true});
    changed++;
   }
  }
