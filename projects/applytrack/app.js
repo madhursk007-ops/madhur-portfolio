@@ -109,6 +109,13 @@ seedRows.push(
 ["indeed-fullstack-aug31","Indeed – employer not shown","Full Stack Developer Intern (31 Aug 2026)","Under Review","2026-08-31","Indeed submission confirmation; employer name is not included in the receipt."],
 ["indeed-fullstack-1027-2","Indeed – employer not shown","Full Stack Developer Intern (27 Oct 2026 – second receipt)","Under Review","2026-10-27","Second separate Indeed submission receipt for this title on the same date."]
 );
+seedRows.push(
+["callabri","Callabri","Software Developer Trainee","Applied","2026-12-17","Submitted 17 Dec 2026. Application tracking code: 719C645F39."],
+["dataclap","DATACLAP DIGITAL","AI Engineering Intern – AI Agents and Computer Vision","Applied","2026-12-17","User-confirmed application submitted 17 Dec 2026."],
+["alehar","Alehar","AI & Software Engineering Intern","Applied","2026-12-17","User-reported application submitted 17 Dec 2026."],
+["goaly","Goaly","Applied AI Engineer – Early Career","Applied","2026-12-16","User-confirmed application submitted 16 Dec 2026; posting stated visa sponsorship, not guaranteed."],
+["insiderone-ai","InsiderOne AI","AI / Python Engineering Internship (exact track unconfirmed)","Assessment","2026-12-17","Application reported completed; assessment action due 19 Dec 2026. Exact role/track needs reconciliation."]
+);
 const seedApps=seedRows.map(([key,company,role,stage,emailDate,notes])=>({id:'mail-'+key,company,role,stage,emailDate,notes,emailSynced:true}));
 let apps=[];try{const parsed=JSON.parse(localStorage.getItem(KEY)||'[]');apps=Array.isArray(parsed)?parsed:[]}catch{apps=[]}
 const $=s=>document.querySelector(s),modal=$('#modal'),form=$('#appForm');let editing=null;
