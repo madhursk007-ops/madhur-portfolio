@@ -116,6 +116,21 @@ seedRows.push(
 ["goaly","Goaly","Applied AI Engineer – Early Career","Applied","2026-12-16","User-confirmed application submitted 16 Dec 2026; posting stated visa sponsorship, not guaranteed."],
 ["insiderone-ai","InsiderOne AI","AI / Python Engineering Internship (exact track unconfirmed)","Assessment","2026-12-18","Reminder received 18 Dec: complete seven skill-verification tasks (Prompt design, Git, SQL, FastAPI, TypeScript, REST APIs, API integration) by 19 Dec 2026."]
 );
+seedRows.push(
+["bmw-202156","BMW Group","Intern AI-Based Context Engineering and Intelligent Mobility (f/m/x) – 202156","Under Review","2026-12-17","Application receipt confirmed by BMW Group Recruiting on 17 Dec 2026; separate from BMW role 199541, which was rejected."],
+["akira-advisors","AKIRA Advisors LLP","Software Engineer – Python, AWS & Applied AI (2–3 years)","Applied","2026-12-18","LinkedIn confirmed application sent on 18 Dec 2026; role asks for 2–3 years' experience."],
+["cast","CAST","Role not stated in LinkedIn confirmation","Applied","2026-12-17","LinkedIn confirmed application sent on 17 Dec 2026; exact role title not present in the email."],
+["tecnod8","Tecnod8.AI","Role not stated in LinkedIn confirmation","Applied","2026-12-16","LinkedIn confirmed application sent on 16 Dec 2026; exact role title not present in the email."],
+["adhoc-softwares","Adhoc Softwares","Python Full Stack Developer – Fresher","Applied","2026-12-17","Application email sent to the hiring team on 17 Dec 2026; employer receipt not confirmed."],
+["techneutron","TechNeutron","Python & AI/LLM Developer Intern","Applied","2026-12-17","Application email sent to the hiring team on 17 Dec 2026; employer receipt not confirmed."],
+["fueint","FUEiNT","Trainee Developer","Applied","2026-12-17","Application email sent to the hiring team on 17 Dec 2026; employer receipt not confirmed."],
+["livingai","LivingAI Solutions","Applied AI Intern","Applied","2026-12-16","Application email sent to the hiring team on 16 Dec 2026; employer receipt not confirmed."],
+["wayam-ai","Wayam AI","AI Engineering Intern","Applied","2026-12-16","Application email sent to the hiring team on 16 Dec 2026; employer receipt not confirmed."],
+["convin-ai","Convin.AI","Backend Intern","Under Review","2026-12-16","Convin.AI confirmed application receipt on 16 Dec 2026."],
+["sdtc-digital","SDTC Digital","Intern","Under Review","2026-12-16","SDTC Digital confirmed application receipt on 16 Dec 2026."],
+["generation-ai","Generation AI","Full-stack Developer Intern","Under Review","2026-12-16","Generation AI confirmed application receipt on 16 Dec 2026."],
+["isomorph-ai","Isomorph AI","Software Engineering Intern","Under Review","2026-12-16","Wellfound confirmed application submission on 16 Dec 2026."]
+);
 const seedApps=seedRows.map(([key,company,role,stage,emailDate,notes])=>({id:'mail-'+key,company,role,stage,emailDate,notes,emailSynced:true}));
 let apps=[];try{const parsed=JSON.parse(localStorage.getItem(KEY)||'[]');apps=Array.isArray(parsed)?parsed:[]}catch{apps=[]}
 const $=s=>document.querySelector(s),modal=$('#modal'),form=$('#appForm');let editing=null;
