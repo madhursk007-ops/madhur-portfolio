@@ -131,6 +131,7 @@ seedRows.push(
 ["generation-ai","Generation AI","Full-stack Developer Intern","Under Review","2026-12-16","Generation AI confirmed application receipt on 16 Dec 2026."],
 ["isomorph-ai","Isomorph AI","Software Engineering Intern","Under Review","2026-12-16","Wellfound confirmed application submission on 16 Dec 2026."]
 );
+seedRows.push(["curriculum-associates","Curriculum Associates","Software Engineer Intern (JR05884-1)","Applied","2026-12-19","User-confirmed application submission on 19 Dec 2026; employer confirmation/status email not yet established."]);
 const seedApps=seedRows.map(([key,company,role,stage,emailDate,notes])=>({id:'mail-'+key,company,role,stage,emailDate,notes,emailSynced:true}));
 let apps=[];try{const parsed=JSON.parse(localStorage.getItem(KEY)||'[]');apps=Array.isArray(parsed)?parsed:[]}catch{apps=[]}
 const $=s=>document.querySelector(s),modal=$('#modal'),form=$('#appForm');let editing=null;
