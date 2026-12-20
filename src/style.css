@@ -370,3 +370,7 @@ footer{color:#8f877e}footer a{color:#e8b88a}
  .portrait-stage:before,.portrait-glint{animation:none!important}
  .portrait-frame,.portrait-model,.project-preview{transition:none!important}
 }
+
+/* GSAP owns these transforms; disable competing CSS keyframes/transitions. */
+.portrait-frame{animation:none;transition:none}
+.ticker-track{animation:none;will-change:transform}
