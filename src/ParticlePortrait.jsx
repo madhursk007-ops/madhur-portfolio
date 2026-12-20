@@ -9,8 +9,7 @@ export default function ParticlePortrait() {
   useEffect(() => {
     const canvas = canvasRef.current;
     const host = canvas?.parentElement;
-    const svg = host?.querySelector('.avatar-character');
-    if (!canvas || !host || !svg) return undefined;
+    if (!canvas || !host) return undefined;
 
     const context = canvas.getContext('2d', { alpha: true });
     const sampleCanvas = document.createElement('canvas');
@@ -123,11 +122,7 @@ export default function ParticlePortrait() {
       else animationFrame = window.requestAnimationFrame(render);
     };
 
-    const svgSnapshot = svg.cloneNode(true);
-    svgSnapshot.setAttribute('width', String(SOURCE_WIDTH));
-    svgSnapshot.setAttribute('height', String(SOURCE_HEIGHT));
-    const serialized = new XMLSerializer().serializeToString(svgSnapshot);
-    image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(serialized);
+    image.src = `${import.meta.env.BASE_URL}madhur-portrait.jpg`;
 
     return () => {
       disposed = true;
