@@ -9,8 +9,7 @@ export default function ParticlePortrait() {
   useEffect(() => {
     const canvas = canvasRef.current;
     const host = canvas?.parentElement;
-    const svg = host?.querySelector('.avatar-character');
-    if (!canvas || !host || !svg) return undefined;
+    if (!canvas || !host) return undefined;
 
     const context = canvas.getContext('2d', { alpha: true });
     const sampleCanvas = document.createElement('canvas');
@@ -101,8 +100,8 @@ export default function ParticlePortrait() {
         for (let x = 0; x < SOURCE_WIDTH; x += step) {
           const index = (y * SOURCE_WIDTH + x) * 4;
           const alpha = pixels[index + 3];
-          if (alpha < 90) continue;
           const brightness = (pixels[index] + pixels[index + 1] + pixels[index + 2]) / 3;
+          if (alpha < 90 || brightness < 18) continue;
           const palette = brightness > 175
             ? ['#fff0df', '#f6c49f', '#f5e7df']
             : ['#e8d9d8', '#d6b4a8', '#c9bce5'];
@@ -123,11 +122,7 @@ export default function ParticlePortrait() {
       else animationFrame = window.requestAnimationFrame(render);
     };
 
-    const svgSnapshot = svg.cloneNode(true);
-    svgSnapshot.setAttribute('width', String(SOURCE_WIDTH));
-    svgSnapshot.setAttribute('height', String(SOURCE_HEIGHT));
-    const serialized = new XMLSerializer().serializeToString(svgSnapshot);
-    image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(serialized);
+    image.src = `${import.meta.env.BASE_URL}madhur-portrait.jpg`;
 
     return () => {
       disposed = true;
