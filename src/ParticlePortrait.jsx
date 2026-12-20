@@ -100,8 +100,8 @@ export default function ParticlePortrait() {
         for (let x = 0; x < SOURCE_WIDTH; x += step) {
           const index = (y * SOURCE_WIDTH + x) * 4;
           const alpha = pixels[index + 3];
-          if (alpha < 90) continue;
           const brightness = (pixels[index] + pixels[index + 1] + pixels[index + 2]) / 3;
+          if (alpha < 90 || brightness < 18) continue;
           const palette = brightness > 175
             ? ['#fff0df', '#f6c49f', '#f5e7df']
             : ['#e8d9d8', '#d6b4a8', '#c9bce5'];

@@ -311,3 +311,7 @@ footer{color:#8f877e}footer a{color:#e8b88a}
  .avatar-scene.particles-ready .avatar-character{opacity:1}
  .hero-wordmark{opacity:.85}
 }
+
+
+/* Keep the reduced-motion particle portrait visible as a static composition. */
+@media(prefers-reduced-motion:reduce){.particle-canvas{display:block}}
