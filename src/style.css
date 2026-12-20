@@ -336,3 +336,37 @@ footer{color:#8f877e}footer a{color:#e8b88a}
 @keyframes portraitHover{0%,100%{transform:rotateY(-9deg) rotateX(3deg) translate3d(0,0,35px)}50%{transform:rotateY(-5deg) rotateX(1deg) translate3d(0,-9px,45px)}}
 @media(max-width:760px){.portrait-stage{min-height:420px;height:64vh;max-height:570px}.portrait-frame{width:min(86%,390px);height:86%;transform:rotateY(-5deg) rotateX(2deg) translateZ(20px)}}
 @media(prefers-reduced-motion:reduce){.portrait-frame{animation:none;transition:none}}
+
+
+/* CINEMATIC MOTION PASS — GSAP + ScrollTrigger */
+.portrait-stage{overflow:hidden;perspective:1800px;border:0;border-radius:0;background:radial-gradient(ellipse at 50% 45%,#5c493b55 0%,#171310 40%,#080808 76%);isolation:isolate}
+.portrait-stage:before{width:95%;height:90%;background:radial-gradient(ellipse,#d7a77b35 0%,#a17b5c1a 38%,transparent 72%);filter:blur(48px);animation:portraitAura 8s ease-in-out infinite}
+.portrait-stage:after{inset:0;background:linear-gradient(115deg,transparent 15%,#fff1 48%,transparent 68%),linear-gradient(180deg,#0000 60%,#0009)}
+.portrait-frame{width:min(74%,470px);height:92%;padding:8px;border-radius:2px;background:linear-gradient(135deg,#f3d7b455,#ffffff08 34%,#0009);border:1px solid #e9c9a455;box-shadow:0 50px 120px #000d,0 0 70px #d7a77b12;transform-style:preserve-3d;will-change:transform}
+.portrait-frame:before{inset:8px;border-radius:0;border-color:#e8c6a533}
+.portrait-photo-wrap{position:relative;border-radius:0;background:#16120f;overflow:hidden}
+.portrait-model{object-fit:cover;object-position:center 32%;filter:saturate(.82) contrast(1.06);will-change:transform}
+.portrait-reveal{position:absolute;z-index:5;inset:0;background:linear-gradient(145deg,#e4c09a 0%,#94745a 42%,#171310 100%);transform-origin:bottom;will-change:transform}
+.portrait-glint{position:absolute;z-index:4;inset:-40% -70%;width:42%;background:linear-gradient(90deg,transparent,#fff5,#e8c49a55,transparent);transform:translateX(-250%) skewX(-18deg);animation:portraitGlint 4.8s 1.5s ease-in-out infinite;pointer-events:none}
+.portrait-stage{min-height:580px}
+.hero-copy .eyebrow,.cinematic-name,.hero-text,.hero .actions,.hero-proof,.hero-bottom{will-change:transform,opacity}
+.cinematic-name{transform-origin:50% 100%;text-shadow:0 20px 65px #000}
+.section-label,.section-intro h2,.section-intro>p,.about-layout,.facts,.stack-grid article,.project-toolbar,.project,.timeline article,.contact-inner{will-change:transform,opacity}
+.project{transition:transform .65s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .5s}
+.project:hover{transform:translateY(-10px)}
+.project-art{overflow:hidden}
+.project-preview{transition:transform 1s cubic-bezier(.2,.8,.2,1),filter 1s}
+.project:hover .project-preview{transform:scale(1.055);filter:saturate(1.12)}
+.skills-ticker{overflow:hidden}
+@keyframes portraitAura{0%,100%{transform:scale(.92);opacity:.65}50%{transform:scale(1.08);opacity:1}}
+@keyframes portraitGlint{0%,58%{transform:translateX(-250%) skewX(-18deg)}82%,100%{transform:translateX(430%) skewX(-18deg)}}
+@media(max-width:760px){
+ .portrait-stage{min-height:440px;height:68vh;max-height:590px}
+ .portrait-frame{width:min(84%,390px);height:91%;padding:6px}
+ .portrait-model{object-position:center 30%}
+ .hero{overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){
+ .portrait-stage:before,.portrait-glint{animation:none!important}
+ .portrait-frame,.portrait-model,.project-preview{transition:none!important}
+}
