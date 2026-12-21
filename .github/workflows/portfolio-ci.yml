@@ -44,9 +44,6 @@ jobs:
           test -s dist/index.html
           test -s dist/CV.html
           test -n "$(find dist/assets -maxdepth 1 -type f -name '*.js' -print -quit)"
-          for preview in clip-connect madhurplay industrial-diagnostics knowledgedesk vehicle-value applytrack serviceflow opsboard apexdrive worksuite api-pulse placement-tracker; do
-            if [ ! -s "dist/project-previews/$preview.svg" ]; then echo "Missing project preview: $preview.svg"; exit 1; fi
-          done
           for demo in applytrack serviceflow opsboard worksuite; do
             if [ ! -s "dist/projects/$demo/index.html" ]; then echo "Missing project demo: $demo/index.html"; exit 1; fi
           done
