@@ -147,3 +147,10 @@ footer{padding-top:25px;padding-bottom:25px;color:#77736a;font:8px var(--mono);l
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
  .reveal{opacity:1;transform:none}
 }
+
+
+/* The hero portrait is the direct grid child in the React markup. */
+.hero>.portrait-stage{width:100%;height:min(650px,68vh);min-height:500px;align-self:center}
+@media(max-width:1000px){.hero>.portrait-stage{height:56vh;min-height:440px}}
+@media(max-width:760px){.hero>.portrait-stage{height:clamp(410px,115vw,550px);min-height:410px;max-height:550px}}
+@media(max-width:390px){.hero>.portrait-stage{height:410px;min-height:410px}}
