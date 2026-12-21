@@ -55,17 +55,7 @@ function App(){useEffect(()=>{const els=document.querySelectorAll('.project,.tim
    intro.fromTo('.hero-copy .eyebrow',{y:24,opacity:0},{y:0,opacity:1,duration:.8})
      .fromTo('.cinematic-name',{y:90,opacity:0,filter:'blur(16px)'},{y:0,opacity:1,filter:'blur(0px)',duration:1.25},'-=.45')
      .fromTo('.hero-text,.hero .actions,.hero-proof',{y:28,opacity:0},{y:0,opacity:1,duration:.8,stagger:.12},'-=.6')
-     .fromTo('.portrait-frame',{y:130,scale:.78,rotateY:-24,rotateX:12,opacity:0,filter:'blur(12px)'},{y:0,scale:1,rotateY:-7,rotateX:2,opacity:1,filter:'blur(0px)',duration:1.55,ease:'power3.out'},'-=1.05')
-     .to('.portrait-reveal',{scaleY:0,duration:1.2,ease:'power4.inOut'},'-=1.2')
      .fromTo('.hero-bottom',{y:15,opacity:0},{y:0,opacity:1,duration:.5},'-=.4');
-   gsap.to('.portrait-frame',{
-     y:95,scale:.82,rotateY:9,rotateX:-3,
-     scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1.1}
-   });
-   gsap.to('.portrait-model',{
-     scale:1.13,yPercent:-3,
-     scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1.2}
-   });
    gsap.utils.toArray('.section-label,.section-intro h2,.section-intro>p,.about-layout,.facts,.stack-grid article,.project-toolbar,.project,.timeline article,.contact-inner').forEach((el,i)=>{
      gsap.fromTo(el,{y:48,opacity:0,filter:'blur(7px)'},{y:0,opacity:1,filter:'blur(0px)',duration:.95,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true},delay:el.classList.contains('project')?(i%3)*.08:0});
    });
