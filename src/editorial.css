@@ -162,3 +162,71 @@ footer{padding-top:25px;padding-bottom:25px;color:#77736a;font:8px var(--mono);l
 .cinematic-name{font-size:clamp(76px,12vw,164px)}
 .hero-text{max-width:650px}
 @media(max-width:760px){.hero{min-height:0;padding-top:125px;padding-bottom:90px}.cinematic-name{font-size:clamp(56px,14vw,96px)}}
+
+
+/* Pratham Periwal direction: monochrome editorial, cinematic motion, no portrait. */
+:root{
+ --bg:#090909;--paper:#111111;--ink:#f2f2ef;--muted:#92928d;--line:#30302e;
+ --accent:#f2f2ef;color-scheme:dark;
+}
+html,body{background:#090909!important;color:#f2f2ef!important}
+body:before{opacity:.11;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px)}
+::selection{background:#f2f2ef;color:#090909}
+.nav{background:#0d0d0ded;border-color:#ffffff22;color:#f2f2ef}
+.brand,.brand span,.brand i,#menu{color:#f2f2ef}
+.availability,nav a,.socials a{color:#b5b5af}
+nav a:hover,.socials a:hover,footer a{color:#fff}
+.scroll-progress{background:#ffffff18}.scroll-progress span{background:#f2f2ef}
+.hero{background:#090909;min-height:820px}
+.hero-copy .eyebrow,.hero-bottom,.hero-proof,.hero-proof b{color:#a5a59f}
+.cinematic-name,.cinematic-name span{color:#f2f2ef;-webkit-text-fill-color:#f2f2ef}
+.cinematic-name i{color:#777;-webkit-text-fill-color:#777}
+.hero-text{color:#b4b4ae}
+.hero .primary{background:#f2f2ef;color:#090909;border-color:#f2f2ef}
+.hero .primary:hover{background:#bdbdb8;border-color:#bdbdb8;color:#090909}
+.hero .under-link{color:#d0d0ca;border-color:#777}
+.hero .under-link:hover{color:#fff;border-color:#fff}
+.hero-proof i{background:#444}
+.skills-ticker{background:#111;border-color:#30302e;color:#f2f2ef}
+.ticker-label,.ticker-track i{color:#aaa}.ticker-track span{color:#ddd}
+.section{border-color:#30302e}
+.section-label,.section-label i{color:#aaa;background:#777}
+.about-layout>h2,.section-intro h2{color:#f2f2ef}
+.about-layout>h2 em,.section-intro h2 em,.contact h2 em{color:#aaa}
+.about-copy,.section-intro>p,.stack-grid article p,.project-info p,.timeline small{color:#aaa}
+.about-copy .lead{color:#eee}
+.facts,.facts>div,.stack-grid,.stack-grid article,.timeline,.timeline article{border-color:#383838}
+.facts b,.stack-grid article h3,.timeline h3,.timeline p{color:#eee}
+.facts b span,.facts small,.stack-grid article>span,.timeline article>span{color:#aaa}
+.stack-grid article:hover{background:#171717}
+.work-section{background:#0e0e0e;border-color:#303030}
+.project-toolbar{border-color:#383838}
+.project-filters button{color:#aaa;border-color:#555}
+.project-filters button.active,.project-filters button:hover{background:#eee;color:#090909;border-color:#eee}
+.project-filters button span,.project-count{color:#aaa}
+.project,.project:first-child,.project:nth-child(n){background:#141414;border-color:#343434;box-shadow:0 20px 55px #0008}
+.project-head,.project-head span:first-child{color:#aaa}
+.project-art,.project:first-child .project-art{background:#1d1d1d;border-color:#393939}
+.project-info h3{color:#f2f2ef}
+.project-foot{border-color:#393939;color:#aaa}
+.project-mark,.project-cta{color:#eee;border-color:#666}
+.project-cta:hover{background:#eee;color:#090909;border-color:#eee}
+.timeline article>span{color:#aaa}
+.contact{background:#050505;color:#f2f2ef}
+.contact:before{background:radial-gradient(circle,#ffffff0a,transparent 68%)}
+.contact .section-label{color:#aaa}
+.contact h2{color:#f2f2ef}
+.contact-copy>p,.contact-action span,.socials a{color:#aaa}
+.contact .email,.contact-action b{color:#f2f2ef}
+.contact-action{border-color:#444;background:#ffffff05}
+.contact-action:hover{border-color:#aaa}
+.portal-ring,.portal-ring:before,.portal-ring:after{border-color:#777}
+.portal-core span{color:#ddd}
+footer{color:#888;border-color:#303030}
+footer a{color:#eee}
+@media(max-width:760px){
+ .hero{min-height:0;padding-top:125px;padding-bottom:90px}
+ .nav{background:#0d0d0ded}
+ nav{background:#111;border-color:#444}
+ .skills-ticker{padding-inline:18px}
+}
