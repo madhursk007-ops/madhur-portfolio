@@ -154,3 +154,11 @@ footer{padding-top:25px;padding-bottom:25px;color:#77736a;font:8px var(--mono);l
 @media(max-width:1000px){.hero>.portrait-stage{height:56vh;min-height:440px}}
 @media(max-width:760px){.hero>.portrait-stage{height:clamp(410px,115vw,550px);min-height:410px;max-height:550px}}
 @media(max-width:390px){.hero>.portrait-stage{height:410px;min-height:410px}}
+
+
+/* Text-led hero: no personal portrait or empty image column. */
+.hero{grid-template-columns:minmax(0,1fr);min-height:760px;max-width:1320px}
+.hero-copy{max-width:1040px}
+.cinematic-name{font-size:clamp(76px,12vw,164px)}
+.hero-text{max-width:650px}
+@media(max-width:760px){.hero{min-height:0;padding-top:125px;padding-bottom:90px}.cinematic-name{font-size:clamp(56px,14vw,96px)}}
