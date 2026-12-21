@@ -289,3 +289,9 @@ footer{padding-top:28px;padding-bottom:28px}
  .project-info h3{font-size:29px}.timeline article{padding:24px 16px}.timeline article>span{font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){.project,.project-preview,.ticker-track{transition:none!important}.project{position:relative!important;top:auto!important}}
+
+/* Keep the project stack visibly layered instead of collapsing later cards onto one edge. */
+.project:nth-child(5){top:149px}.project:nth-child(6){top:160px}
+.project:nth-child(7){top:171px}.project:nth-child(8){top:182px}
+.project:nth-child(9){top:193px}.project:nth-child(10){top:204px}
+.project:nth-child(11){top:215px}.project:nth-child(12){top:226px}
