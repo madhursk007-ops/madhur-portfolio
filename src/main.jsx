@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
+import './editorial.css';
 
 const skills = [
   ['A / 01','PROGRAMMING',['Python · Intermediate','C++ · Java · JavaScript','SQL · Intermediate','Data structures & algorithms']],
