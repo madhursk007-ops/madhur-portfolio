@@ -61,8 +61,16 @@ function App(){useEffect(()=>{const els=document.querySelectorAll('.project,.tim
      gsap.fromTo(el,{y:48,opacity:0,filter:'blur(7px)'},{y:0,opacity:1,filter:'blur(0px)',duration:.95,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true},delay:el.classList.contains('project')?(i%3)*.08:0});
    });
    gsap.to('.ticker-track',{xPercent:-25,ease:'none',scrollTrigger:{trigger:'.skills-ticker',start:'top bottom',end:'bottom top',scrub:1}});
+   horizontalExperience.add('(min-width: 900px)',()=>{
+     const viewport=document.querySelector('.timeline-viewport');
+     const track=viewport?.querySelector('.timeline');
+     if(!viewport||!track)return;
+     const distance=()=>Math.max(0,track.scrollWidth-viewport.clientWidth);
+     const tween=gsap.to(track,{x:()=>-distance(),ease:'none',scrollTrigger:{trigger:viewport,start:'top top+=105',end:()=>'+='+Math.max(650,distance()),pin:true,scrub:1,invalidateOnRefresh:true}});
+     return()=>{tween.scrollTrigger?.kill();tween.kill()};
+   });
    gsap.utils.toArray('.project-art').forEach((el)=>gsap.fromTo(el,{clipPath:'inset(12% 8% 12% 8%)',scale:.94},{clipPath:'inset(0% 0% 0% 0%)',scale:1,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
  },document.body);
- return()=>ctx.revert();
+ return()=>{horizontalExperience.revert();ctx.revert()};
 },[]);return <><div className="grain"/><ScrollProgress/><Navbar/><main><Hero/><SkillsTicker/><About/><Stack/><Projects/><Experience/><Contact/></main><Footer/></>}
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
