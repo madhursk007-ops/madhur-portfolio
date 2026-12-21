@@ -413,3 +413,11 @@ body{background:#000;color:#f5f5f5}
  .project-info p{font-size:12px;line-height:1.75}
  .project-foot{font-size:8px}
 }
+
+.project:nth-child(2){top:118px}.project:nth-child(3){top:131px}
+.project:nth-child(4){top:144px}.project:nth-child(5){top:157px}
+.project:nth-child(6){top:170px}.project:nth-child(7){top:183px}
+.project:nth-child(8){top:196px}.project:nth-child(9){top:209px}
+.project:nth-child(10){top:222px}.project:nth-child(11){top:235px}
+.project:nth-child(12){top:248px}
+@media(max-width:900px){.project:nth-child(n){top:auto}}
