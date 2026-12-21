@@ -44,30 +44,5 @@ function Experience(){const rows=[['JUN–AUG 2023 · 2 MONTHS · 200 HOURS','Fu
 function Contact(){return <section id="contact" className="contact"><div className="wrap contact-inner"><div className="contact-portal"><div className="portal-ring"/><div className="portal-core">LET'S<br/>BUILD<span>_</span></div></div><div className="contact-copy"><SectionLabel>05 / YOUR TURN</SectionLabel><h2>Have a good<br/>problem? <em>Let's build.</em></h2><p>Open to paid software engineering internships and entry-level roles. Based in Karnataka, India; available for onsite or hybrid opportunities and open to relocation. International roles require appropriate work authorisation.</p><a className="email" href="mailto:madhursk007@gmail.com">madhursk007@gmail.com ↗</a><div className="socials"><a href="https://www.linkedin.com/in/madhur-khadabadi-81b9a63a8" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="https://github.com/madhursk007-ops" target="_blank" rel="noreferrer">GITHUB ↗</a></div><div className="contact-actions"><a className="contact-action whatsapp" href="https://wa.me/918660070838" target="_blank" rel="noreferrer"><span>WHATSAPP</span><b>8660070838</b><i>↗</i></a><a className="contact-action call" href="tel:+918050030464"><span>CALL ME</span><b>8050030464</b><i>↗</i></a></div></div></div></section>}
 function Footer(){return <footer className="wrap"><span>MK_ / MADHUR KHADABADI</span><span>BUILT WITH CURIOSITY & INTENT</span><a href="#home">BACK TO TOP ↑</a></footer>}
 function ScrollProgress(){const [progress,setProgress]=useState(0);useEffect(()=>{const update=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;setProgress(max>0?(window.scrollY/max)*100:0)};update();window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);return()=>{window.removeEventListener('scroll',update);window.removeEventListener('resize',update)}},[]);return <div className="scroll-progress" aria-hidden="true"><span style={{width:progress+'%'}}/></div>}
-function App(){useEffect(()=>{const els=document.querySelectorAll('.project,.timeline article,.contact-inner,.stack-grid article');if(!('IntersectionObserver'in window)){els.forEach(e=>e.classList.add('visible'));return}const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.05,rootMargin:'0px 0px -20px 0px'});els.forEach(e=>{e.classList.add('reveal');obs.observe(e)});return()=>obs.disconnect()},[]);useEffect(()=>{
- const gsap=window.gsap, ScrollTrigger=window.ScrollTrigger;
- if(!gsap||!ScrollTrigger||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- gsap.registerPlugin(ScrollTrigger);
- const horizontalExperience=gsap.matchMedia();
- const ctx=gsap.context(()=>{
-   const intro=gsap.timeline({defaults:{ease:'power4.out'}});
-   intro.fromTo('.hero-copy .eyebrow',{y:24,opacity:0},{y:0,opacity:1,duration:.8})
-     .fromTo('.cinematic-name',{y:90,opacity:0,filter:'blur(16px)'},{y:0,opacity:1,filter:'blur(0px)',duration:1.25},'-=.45')
-     .fromTo('.hero-text,.hero .actions,.hero-proof',{y:28,opacity:0},{y:0,opacity:1,duration:.8,stagger:.12},'-=.6')
-     .fromTo('.hero-bottom',{y:15,opacity:0},{y:0,opacity:1,duration:.5},'-=.4');
-   gsap.utils.toArray('.section-label,.section-intro h2,.section-intro>p,.about-layout,.facts,.stack-grid article,.project-toolbar,.project,.timeline article,.contact-inner').forEach((el,i)=>{
-     gsap.fromTo(el,{y:48,opacity:0,filter:'blur(7px)'},{y:0,opacity:1,filter:'blur(0px)',duration:.95,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true},delay:el.classList.contains('project')?(i%3)*.08:0});
-   });
-   gsap.to('.ticker-track',{xPercent:-25,ease:'none',scrollTrigger:{trigger:'.skills-ticker',start:'top bottom',end:'bottom top',scrub:1}});
-   horizontalExperience.add('(min-width: 900px)',()=>{
-     const viewport=document.querySelector('.timeline-viewport');
-     const track=viewport?.querySelector('.timeline');
-     if(!viewport||!track)return;
-     const distance=()=>Math.max(0,track.scrollWidth-viewport.clientWidth);
-     const tween=gsap.to(track,{x:()=>-distance(),ease:'none',scrollTrigger:{trigger:viewport,start:'top top+=105',end:()=>'+='+Math.max(650,distance()),pin:true,scrub:1,invalidateOnRefresh:true}});
-     return()=>{tween.scrollTrigger?.kill();tween.kill()};
-   });
- },document.body);
- return()=>{horizontalExperience.revert();ctx.revert()};
-},[]);return <><div className="grain"/><ScrollProgress/><Navbar/><main><Hero/><SkillsTicker/><About/><Stack/><Projects/><Experience/><Contact/></main><Footer/></>}
+function App(){return <><div className="grain"/><ScrollProgress/><Navbar/><main><Hero/><SkillsTicker/><About/><Stack/><Projects/><Experience/><Contact/></main><Footer/></>}
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
