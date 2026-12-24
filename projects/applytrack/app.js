@@ -132,6 +132,14 @@ seedRows.push(
 ["isomorph-ai","Isomorph AI","Software Engineering Intern","Under Review","2026-12-16","Wellfound confirmed application submission on 16 Dec 2026."]
 );
 seedRows.push(["curriculum-associates","Curriculum Associates","Software Engineer Intern (JR05884-1)","Applied","2026-12-19","User-confirmed application submission on 19 Dec 2026; employer confirmation/status email not yet established."]);
+seedRows.push(
+["trafigura-fde-india","Trafigura","Associate Forward Deployed Engineer – India","Rejected","2026-12-22","Rejection received 23 Dec 2026; employer will not progress this application."],
+["stripe-swe-intern-us","Stripe","Software Engineer, Intern – US offices","Rejected","2026-12-22","Rejection received 23 Dec 2026; Stripe is filling its US intern class."],
+["phoenix-paspl","Phoenix Advanced Softwares Pvt Ltd","Software Developer – Online Assessment (PASPL-SW)","Assessment","2026-12-24","Assessment link supplied 23 Dec 2026; no fee; three attempts available through 31 Dec 2026. Completion not confirmed."],
+["oracle-coreinfra-354715","Oracle","Core Infrastructure Engineer 2 (354715)","Under Review","2026-12-23","Application receipt received 23 Dec 2026; exact location and sponsorship not verified."],
+["webai-jrdev","webAI","Jr Software Developer","Under Review","2026-12-23","Application receipt received 23 Dec 2026; location and sponsorship not verified."],
+["dfx5-aws-entry","DFX5","AWS Developer – Entry Level","Under Review","2026-12-22","Application receipt received 22 Dec 2026; Toronto location was previously indicated, but role-specific sponsorship is unconfirmed."]
+);
 const seedApps=seedRows.map(([key,company,role,stage,emailDate,notes])=>({id:'mail-'+key,company,role,stage,emailDate,notes,emailSynced:true}));
 let apps=[];try{const parsed=JSON.parse(localStorage.getItem(KEY)||'[]');apps=Array.isArray(parsed)?parsed:[]}catch{apps=[]}
 const $=s=>document.querySelector(s),modal=$('#modal'),form=$('#appForm');let editing=null;
