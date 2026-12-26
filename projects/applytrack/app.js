@@ -140,6 +140,7 @@ seedRows.push(
 ["webai-jrdev","webAI","Jr Software Developer","Rejected","2026-12-23","Rejection received 24 Dec 2026; employer moved forward with another candidate."],
 ["dfx5-aws-entry","DFX5","AWS Developer – Entry Level","Under Review","2026-12-22","Application receipt received 22 Dec 2026; Toronto location was previously indicated, but role-specific sponsorship is unconfirmed."]
 );
+seedRows.push(["prabodh","Prabodh","Full-stack Developer Intern","Under Review","2026-12-25","Application receipt received from Prabodh on 25 Dec 2026; Pune, India. Internship, not an overseas full-time role."]);
 const seedApps=seedRows.map(([key,company,role,stage,emailDate,notes])=>({id:'mail-'+key,company,role,stage,emailDate,notes,emailSynced:true}));
 let apps=[];try{const parsed=JSON.parse(localStorage.getItem(KEY)||'[]');apps=Array.isArray(parsed)?parsed:[]}catch{apps=[]}
 const $=s=>document.querySelector(s),modal=$('#modal'),form=$('#appForm');let editing=null;
