@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import * as THREE from 'three';
-import './style.css';
+import './editorial.css';
 
 const projects = [
   {n:'01',type:'FULL-STACK WEB APPLICATION',tag:'MOVIE DISCOVERY',name:'MADHURPLAY',desc:'A movie discovery platform with search, genre browsing, details, trailers, authentication and personal watchlists. React/Vite frontend with a FastAPI backend.',stack:'REACT · VITE · PYTHON · FASTAPI · TMDB',live:'https://madhurplay-live.onrender.com',source:'https://github.com/madhursk007-ops/MADHURPLAY'},
