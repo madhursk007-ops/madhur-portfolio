@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
+import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './request-journey.css';
@@ -52,8 +53,8 @@ function ParticleField({ phase, travel, reduced, count }) {
   useFrame(({ clock }) => {
     if (!particles.current) return;
     const time = clock.getElapsedTime();
-    const p = phase.current;
-    const journey = travel.current;
+    const p = phase.current.value;
+    const journey = travel.current.value;
     for (let i = 0; i < count; i++) {
       let x = 0, y = 0, z = 0, size = 0.018;
       if (p < 1) {
@@ -132,8 +133,6 @@ function ParticleField({ phase, travel, reduced, count }) {
 function JourneyScene({ phase, travel, reduced, count }) {
   return (
     <>
-      <color attach="background" args={['#05080d']} />
-      <fog attach="fog" args={['#05080d', 9, 22]} />
       <ParticleField phase={phase} travel={travel} reduced={reduced} count={count} />
     </>
   );
