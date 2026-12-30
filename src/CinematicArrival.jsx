@@ -215,12 +215,7 @@ export default function CinematicArrival() {
         if(beam)beam.material.opacity=reduced?.095:.085+(Math.sin(t*1.25)+1)*.018;
         if(beamLight)beamLight.intensity=reduced?14:14+(Math.sin(t*1.25)+1)*3.2;
         if(cloudField){cloudLayers.forEach((bank,i)=>{bank.position.x=bank.userData.baseX+(!reduced?Math.sin(t*.045+i)*1.8:0);bank.children.forEach(p=>p.material.uniforms.uTime.value=reduced?0:t)})}
-        ships.forEach((ship) => {
-          const u = ship.userData;
-          ship.position.x = reduced ? u.baseX : ((u.baseX + t * u.speed + 8) % 16) - 8;
-          ship.position.y = u.baseY + (reduced ? 0 : Math.sin(t * 0.7 + u.phase) * 0.48);
-          ship.rotation.z = reduced ? 0 : Math.sin(t * 0.4 + u.phase) * 0.035;
-        });
+
         if (name.current) {
           name.current.style.setProperty('--tilt-x', `${pointer.y * -8}deg`);
           name.current.style.setProperty('--tilt-y', `${pointer.x * 11}deg`);
