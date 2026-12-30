@@ -91,13 +91,14 @@ export default function CinematicArrival() {
         }
         setLoadProgress(100);
       });
-      // A tall spiked tower is the skyline's central silhouette and beam source.
+      // A tall spiked crown rises above the imported central GLB tower.
+      const spikeMat = new THREE.MeshStandardMaterial({ color: 0x6b4029, roughness: 0.34, metalness: 0.72, emissive: 0x4a1d08, emissiveIntensity: 0.75 });
       const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.32, 9, 8), new THREE.MeshStandardMaterial({ color: 0xffa64c, emissive: 0xff6a1a, emissiveIntensity: 2.1, metalness: 0.55 }));
       spire.position.set(0, 31.5, -42);
       scene.add(spire);
       for (let i = 0; i < 10; i++) {
         const angle = (i / 10) * Math.PI * 2;
-        const spike = new THREE.Mesh(new THREE.ConeGeometry(0.34, 3.2, 5), buildingMat);
+        const spike = new THREE.Mesh(new THREE.ConeGeometry(0.34, 3.2, 5), spikeMat);
         spike.position.set(Math.cos(angle) * 1.75, 27.5, -42 + Math.sin(angle) * 1.65);
         spike.rotation.z = Math.cos(angle) * -0.18;
         spike.rotation.x = Math.sin(angle) * 0.18;
