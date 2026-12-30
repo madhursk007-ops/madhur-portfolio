@@ -1,0 +1,33 @@
+name: Cinematic arrival phone preview
+on:
+  push:
+    branches:
+      - arrival/cinematic-dystopian-3d
+  workflow_dispatch:
+jobs:
+  phone-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Build portfolio
+        run: npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Capture 390px phone preview
+        run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/vite-preview.log 2>&1 &
+          echo $! > /tmp/vite-preview.pid
+          npx playwright screenshot --device="iPhone 13" --viewport-size="390,844" --wait-for-timeout=5000 http://127.0.0.1:4173 /tmp/cinematic-arrival-phone.png
+      - name: Upload phone preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: cinematic-arrival-phone-preview
+          path: /tmp/cinematic-arrival-phone.png
+          if-no-files-found: error
