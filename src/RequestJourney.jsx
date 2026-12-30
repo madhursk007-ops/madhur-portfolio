@@ -3,7 +3,6 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import './request-journey.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -204,7 +203,7 @@ export default function RequestJourney() {
     smallQuery.addEventListener?.('change', syncPreferences);
 
     if (motionQuery.matches) {
-      phase.current.value = 1;
+      phase.current.value = 1.36;
       setReady(true);
     } else {
       introTimeline.current = gsap.timeline({
@@ -242,7 +241,7 @@ export default function RequestJourney() {
 
   const skip = () => {
     introTimeline.current?.kill();
-    phase.current.value = 1;
+    phase.current.value = 1.36;
     setReady(true);
   };
 
