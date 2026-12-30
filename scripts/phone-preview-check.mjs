@@ -15,7 +15,7 @@ await page.waitForTimeout(1200);
 await page.screenshot({ path: '/tmp/cinematic-arrival-phone.png', fullPage: false });
 const liftSamples = [];
 for (let i = 1; i <= 5; i++) { await page.evaluate((n) => window.scrollTo({ top: (document.querySelector('.arrival').offsetHeight - innerHeight) * n / 5, behavior: 'smooth' }), i); await page.waitForTimeout(1100); liftSamples.push(await page.evaluate(() => window.__arrivalLiftProgress || 0)); }
-await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
+await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
 await page.waitForTimeout(1800);
 const finalLiftProgress = await page.evaluate(() => window.__arrivalLiftProgress || 0);
 const state = await page.evaluate(() => {
@@ -41,7 +41,10 @@ await fs.writeFile('/tmp/cinematic-arrival-browser-check.json', JSON.stringify({
 const video = page.video();
 await context.close();
 await browser.close();
-if (video) await fs.copyFile(await video.path(), '/tmp/cinematic-arrival-scroll.mp4');
+if (!video) throw new Error('Playwright did not create a mobile screen recording');
+await fs.copyFile(await video.path(), '/tmp/cinematic-arrival-scroll.mp4');
+const videoInfo = await fs.stat('/tmp/cinematic-arrival-scroll.mp4');
+if (videoInfo.size < 10000) throw new Error('Mobile screen recording is unexpectedly small: ' + videoInfo.size);
 if (!state.canvasPresent || !state.canvasSize?.width || !state.canvasSize?.height) throw new Error('3D canvas did not mount: ' + JSON.stringify(state));
 if (!state.webgl) throw new Error('WebGL unavailable in Chromium: ' + JSON.stringify(state));
 if (!state.modelsLoaded || state.modelCount !== 3) throw new Error('All three CC0 GLB building models did not load: ' + JSON.stringify(state));
