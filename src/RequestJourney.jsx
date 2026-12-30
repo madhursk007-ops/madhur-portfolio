@@ -149,12 +149,12 @@ function ParticleField({ phase, travel, pointer, reduced, count }) {
         <sphereGeometry args={[1, 16, 16]} />
         <meshBasicMaterial color="#35dfff" transparent opacity={0.2} depthWrite={false} />
       </mesh>
-      <mesh position={[7.2 * xScale, 0.53, -0.3]} rotation={[0.35, 0.55, 0]}>
-        <boxGeometry args={[0.9, 0.9, 0.9]} />
+      <mesh position={[6.1 * xScale, 0.53, -0.3]} rotation={[0.35, 0.55, 0]}>
+        <boxGeometry args={[0.65, 0.65, 0.65]} />
         <meshBasicMaterial color="#37dfff" wireframe transparent opacity={0.34} />
       </mesh>
       <mesh position={[5.72 * xScale, 0.53, -0.3]}>
-        <torusGeometry args={[0.78, 0.009, 6, 72]} />
+        <torusGeometry args={[0.45, 0.009, 6, 72]} />
         <meshBasicMaterial color="#37dfff" transparent opacity={0.55} />
       </mesh>
     </>
