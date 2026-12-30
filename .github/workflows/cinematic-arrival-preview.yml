@@ -23,7 +23,7 @@ jobs:
         run: |
           npm run preview -- --host 127.0.0.1 > /tmp/vite-preview.log 2>&1 &
           echo $! > /tmp/vite-preview.pid
-          npx playwright screenshot --device="iPhone 13" --viewport-size="390,844" --wait-for-timeout=5000 http://127.0.0.1:4173 /tmp/cinematic-arrival-phone.png
+          npx playwright screenshot --device="Pixel 7" --viewport-size="390,844" --wait-for-timeout=5000 http://127.0.0.1:4173 /tmp/cinematic-arrival-phone.png
       - name: Upload phone preview
         uses: actions/upload-artifact@v4
         with:
