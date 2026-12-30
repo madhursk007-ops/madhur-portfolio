@@ -210,7 +210,7 @@ export default function CinematicArrival() {
         const t = clock.getElapsedTime();
         pointer.x+=(pointer.tx-pointer.x)*.045;pointer.y+=(pointer.ty-pointer.y)*.045;
         liftProgress+=(scrollTarget-liftProgress)*(reduced?.14:.055);const lift=liftProgress*liftProgress*(3-2*liftProgress);root.style.setProperty('--lift-progress',lift.toFixed(3));window.__arrivalLiftProgress=lift;
-        camera.position.set(pointer.x*.2,3.8+lift*48,27-lift*5);camera.lookAt(0,5.8+lift*46,-20-lift*7);camera.rotation.z=pointer.x*.035;
+        camera.position.set(pointer.x*.2,3.8+lift*48,27-lift*5);camera.lookAt(0,5.8+lift*25,-20-lift*7);camera.rotation.z=pointer.x*.035;
         setFloorLevel('LEVEL '+String(Math.round(lift*12)).padStart(2,'0'));
         if(beam)beam.material.opacity=reduced?.095:.085+(Math.sin(t*1.25)+1)*.018;
         if(beamLight)beamLight.intensity=reduced?14:14+(Math.sin(t*1.25)+1)*3.2;
