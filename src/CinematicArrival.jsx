@@ -64,6 +64,7 @@ export default function CinematicArrival() {
       // A compact, low-poly skyline: repeated box geometry, varied heights and warm window strips.
       const buildingMat = new THREE.MeshStandardMaterial({ color: 0x654027, roughness: 0.78, metalness: 0.22, emissive: 0x351507, emissiveIntensity: 0.38 });
       const darkMat = new THREE.MeshStandardMaterial({ color: 0x382116, roughness: 0.86, metalness: 0.16, emissive: 0x1b0903, emissiveIntensity: 0.3 });
+      const windowMat = new THREE.MeshBasicMaterial({ color: 0xffa45a, transparent: true, opacity: 0.92 });
       const windowMatrices = [];
       const skyline = new THREE.Group();
       scene.add(skyline);
