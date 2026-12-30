@@ -257,6 +257,7 @@ export default function CinematicArrival() {
         renderer?.domElement.remove();
       };
     } catch (error) {
+      window.__arrivalInitError = error?.stack || error?.message || String(error);
       console.error('Arrival 3D scene failed to initialize:', error);
       envTexture?.dispose();
       renderer?.dispose();
