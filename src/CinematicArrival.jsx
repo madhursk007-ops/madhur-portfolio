@@ -22,6 +22,7 @@ export default function CinematicArrival() {
     let scrollTarget = 0, liftProgress = 0;
     const ships = [], cloudLayers = [];
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobile = window.matchMedia('(max-width: 760px)').matches;
     const pointer = { x: 0, y: 0, tx: 0, ty: 0, pressed: false };
     const clock = new THREE.Clock();
 
@@ -35,10 +36,10 @@ export default function CinematicArrival() {
 
       renderer = new THREE.WebGLRenderer({
         alpha: true,
-        antialias: window.devicePixelRatio < 2,
+        antialias: !isMobile && window.devicePixelRatio < 2,
         powerPreference: 'low-power'
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.25));
       renderer.setSize(host.clientWidth, host.clientHeight);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -78,7 +79,7 @@ export default function CinematicArrival() {
         const centralBounds=new THREE.Box3().setFromObject(central),centralSize=new THREE.Vector3();centralBounds.getSize(centralSize);
         central.scale.setScalar(25/Math.max(centralSize.y,.001));
         const centralScaled=new THREE.Box3().setFromObject(central);central.position.set(0,-centralScaled.min.y,-42);skyline.add(central);
-        for(let i=0;i<30;i++){
+        for(let i=0;i<(isMobile?18:30);i++){
           const side=i%2?1:-1, model=valid[i%valid.length].clone(true);
           model.traverse(o=>{if(!o.isMesh)return;o.castShadow=false;o.receiveShadow=false;const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if(!m)return;if('metalness'in m){m.metalness=Math.max(m.metalness||0,.42);m.roughness=Math.min(m.roughness??.8,.48)}if('emissive'in m){m.emissive=new THREE.Color(0x54230e);m.emissiveIntensity=Math.max(m.emissiveIntensity||0,.35)}m.needsUpdate=true})});
           const bounds=new THREE.Box3().setFromObject(model),size=new THREE.Vector3();bounds.getSize(size);
@@ -147,7 +148,15 @@ export default function CinematicArrival() {
       // Layered soft cloud volumes: shader-based density, not square billboards.
       cloudField=new THREE.Group();scene.add(cloudField);
       const cloudShader=()=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uTime:{value:0},uTint:{value:new THREE.Color(0xa97661)},uOpacity:{value:.34}},vertexShader:`varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float uTime;uniform vec3 uTint;uniform float uOpacity;varying vec2 vUv;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.)),f.x),f.y);}void main(){vec2 p=vUv*5.+vec2(uTime*.018,uTime*.006);float d=n(p)*.55+n(p*2.1)*.3+n(p*4.2)*.15;float edge=1.-smoothstep(.12,.52,length((vUv-.5)*vec2(1.,1.35)));float a=smoothstep(.37,.74,d)*edge*uOpacity;if(a<.012)discard;gl_FragColor=vec4(uTint*(.72+d*.48),a);}`});
-      for(let i=0;i<5;i++){const bank=new THREE.Group();for(let k=0;k<7;k++){const puff=new THREE.Mesh(new THREE.SphereGeometry(1,18,12),cloudShader());puff.material.uniforms.uTint.value.set(i<2?0x986452:0xc18d72);puff.scale.set(5+(k%3)*2,1.5+(k%2)*.8,3.5+(k%4));puff.position.set((k-3)*3.2,Math.sin(k*2.1)*.5,(k%2)*2.5);bank.add(puff)}bank.position.set(i%2?2:-2,12+i*6.5,-32-(i%3)*5);bank.userData.baseX=bank.position.x;cloudField.add(bank);cloudLayers.push(bank)}
+      const cloudGeometry=new THREE.SphereGeometry(1,24,16);
+      for(let i=0;i<(isMobile?3:5);i++){
+        const bank=new THREE.Group();
+        const puff=new THREE.Mesh(cloudGeometry,cloudShader());
+        puff.material.uniforms.uTint.value.set(i<2?0x986452:0xc18d72);
+        puff.material.uniforms.uOpacity.value=reduced?.2:.34;
+        puff.scale.set(20,3.6,10);
+        bank.add(puff);bank.position.set(i%2?2:-2,12+i*7.5,-32-(i%3)*5);bank.userData.baseX=bank.position.x;cloudField.add(bank);cloudLayers.push(bank);
+      }
       // Three simple silhouettes read as flying craft without expensive models.
       shipGroup = new THREE.Group();
       scene.add(shipGroup);
