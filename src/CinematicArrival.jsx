@@ -57,15 +57,15 @@ export default function CinematicArrival() {
       scene.add(ground);
 
       // A compact, low-poly skyline: repeated box geometry, varied heights and warm window strips.
-      const buildingMat = new THREE.MeshStandardMaterial({ color: 0x211b16, roughness: 0.82, metalness: 0.28 });
-      const darkMat = new THREE.MeshStandardMaterial({ color: 0x151311, roughness: 0.9, metalness: 0.12 });
+      const buildingMat = new THREE.MeshStandardMaterial({ color: 0x3a2b20, roughness: 0.82, metalness: 0.28 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: 0x211810, roughness: 0.9, metalness: 0.12 });
       const windowMat = new THREE.MeshBasicMaterial({ color: 0xb66d36, transparent: true, opacity: 0.72 });
       const skyline = new THREE.Group();
       scene.add(skyline);
       for (let side = 0; side < 2; side++) {
         for (let i = 0; i < 27; i++) {
           const z = -50 + i * 1.6;
-          const x = (side ? 1 : -1) * (7.8 + (i % 5) * 1.45);
+          const x = (side ? 1 : -1) * (2.5 + (i % 5) * 0.78);
           const h = 3.5 + ((i * 17) % 11) * 1.12;
           const w = 1.2 + (i % 3) * 0.42;
           const d = 1.25 + (i % 4) * 0.3;
@@ -87,17 +87,17 @@ export default function CinematicArrival() {
 
       // Central distant tower anchors the beam and creates the first focal point.
       const tower = new THREE.Mesh(new THREE.BoxGeometry(4.1, 19, 3.8), darkMat);
-      tower.position.set(0, 9.4, -38);
+      tower.position.set(0, 9.4, -42);
       scene.add(tower);
       const crown = new THREE.Mesh(new THREE.BoxGeometry(2.1, 2.2, 2.1), buildingMat);
-      crown.position.set(0, 19.7, -38);
+      crown.position.set(0, 19.7, -42);
       scene.add(crown);
 
       beam = new THREE.Mesh(
         new THREE.CylinderGeometry(0.16, 3.1, 23, 24, 1, true),
         new THREE.MeshBasicMaterial({ color: 0xffb45d, transparent: true, opacity: 0.105, side: THREE.DoubleSide, depthWrite: false })
       );
-      beam.position.set(0, 12.8, -38);
+      beam.position.set(0, 12.8, -36);
       scene.add(beam);
       const beamCore = new THREE.Mesh(
         new THREE.CylinderGeometry(0.045, 0.42, 22.8, 12, 1, true),
@@ -106,7 +106,7 @@ export default function CinematicArrival() {
       beamCore.position.copy(beam.position);
       scene.add(beamCore);
       beamLight = new THREE.PointLight(0xffa34d, 18, 38, 2);
-      beamLight.position.set(0, 13, -36);
+      beamLight.position.set(0, 13, -35);
       scene.add(beamLight);
 
       // Fog is a small point cloud, not a texture or backdrop image.
@@ -143,7 +143,7 @@ export default function CinematicArrival() {
         const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 5), glowMat);
         lamp.position.x = 0.76;
         ship.add(lamp);
-        ship.position.set((i % 2 ? 1 : -1) * (4 + i * 1.6), 7 + (i % 3) * 2.2, -22 - i * 7);
+        ship.position.set((i % 2 ? 1 : -1) * (2.4 + i * 0.55), 7 + (i % 3) * 2.2, -22 - i * 7);
         ship.userData = { baseX: ship.position.x, baseY: ship.position.y, phase: i * 1.7, speed: 0.34 + i * 0.055 };
         shipGroup.add(ship);
         ships.push(ship);
