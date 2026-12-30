@@ -44,5 +44,5 @@
 @media(prefers-reduced-motion:reduce){.arrival-name,.arrival-primary{transition:none!important}}
 
 .arrival-content,.arrival-topline,.arrival-bottom{transition:opacity .16s linear,transform .16s linear}
-.arrival-content{opacity:calc(1 - var(--lift-progress,0)*1.5);transform:translateY(calc(var(--lift-progress,0)*-42px))}
+.arrival-content{opacity:calc(1 - var(--lift-progress,0))}
 .arrival-topline,.arrival-bottom{opacity:calc(1 - var(--lift-progress,0)*1.3)}
