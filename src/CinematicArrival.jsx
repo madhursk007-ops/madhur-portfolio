@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import './CinematicArrival.css';
 
 export default function CinematicArrival() {
@@ -16,7 +17,7 @@ export default function CinematicArrival() {
     const root = section.current;
     if (!host || !root) return undefined;
 
-    let renderer, scene, camera, raf, resizeObserver;
+    let renderer, scene, camera, raf, resizeObserver, pmremGenerator;
     let disposed = false;
     let beam, beamLight, shipGroup, cloudField;
     let scrollTarget = 0, liftProgress = 0;
@@ -46,6 +47,8 @@ export default function CinematicArrival() {
       renderer.toneMappingExposure = 1.42;
       renderer.setClearColor(0x000000, 0);
       host.appendChild(renderer.domElement);
+      pmremGenerator = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
 
       scene.add(new THREE.HemisphereLight(0xffd2a1, 0x241008, 1.65));
       const amber = new THREE.PointLight(0xff8b36, 145, 82, 1.45);
@@ -82,7 +85,7 @@ export default function CinematicArrival() {
         window.__arrivalModelsLoaded=true;window.__arrivalModelCount=valid.length;
         for(let i=0;i<(isMobile?18:30);i++){
           const side=i%2?1:-1, model=valid[i%valid.length].clone(true);
-          model.traverse(o=>{if(!o.isMesh)return;o.castShadow=false;o.receiveShadow=false;const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if(!m)return;if('metalness'in m){m.metalness=Math.max(m.metalness||0,.42);m.roughness=Math.min(m.roughness??.8,.48)}if('emissive'in m){m.emissive=new THREE.Color(0x54230e);m.emissiveIntensity=Math.max(m.emissiveIntensity||0,.35)}m.needsUpdate=true})});
+          model.traverse(o=>{if(!o.isMesh)return;o.castShadow=false;o.receiveShadow=false;const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if(!m)return;const materialName=(m.name||o.name||'').toLowerCase();if(m.isMeshStandardMaterial&&!m.isMeshPhysicalMaterial){const physical=new THREE.MeshPhysicalMaterial();physical.copy(m);physical.clearcoat=.72;physical.clearcoatRoughness=.18;physical.envMapIntensity=1.25;physical.metalness=Math.max(m.metalness||0,.38);physical.roughness=Math.min(m.roughness??.8,.42);if(materialName.includes('glass')||materialName.includes('window')){physical.transmission=.22;physical.ior=1.46;physical.thickness=.12;physical.roughness=.16;physical.emissive=new THREE.Color(0xff8b38);physical.emissiveIntensity=.7}o.material=physical}else if('metalness'in m){m.metalness=Math.max(m.metalness||0,.38);m.roughness=Math.min(m.roughness??.8,.42);m.envMapIntensity=1.2}m.needsUpdate=true})});
           const bounds=new THREE.Box3().setFromObject(model),size=new THREE.Vector3();bounds.getSize(size);
           model.scale.setScalar((8+(i%3)*3)/Math.max(size.y,.001));
           const scaled=new THREE.Box3().setFromObject(model);
@@ -248,11 +251,13 @@ export default function CinematicArrival() {
           if (Array.isArray(object.material)) object.material.forEach((m) => m.dispose());
           else object.material?.dispose();
         });
+        pmremGenerator?.dispose();
         renderer?.dispose();
         renderer?.domElement.remove();
       };
     } catch (error) {
       console.error('Arrival 3D scene failed to initialize:', error);
+      pmremGenerator?.dispose();
       renderer?.dispose();
       renderer?.domElement.remove();
     }
