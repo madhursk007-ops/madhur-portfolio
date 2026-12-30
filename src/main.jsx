@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import './editorial.css';
+import './style.css';
 import './request-journey.css';
 
 const RequestJourney = lazy(() => import('./RequestJourney.jsx'));
