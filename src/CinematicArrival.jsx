@@ -209,7 +209,8 @@ export default function CinematicArrival() {
         const portLamp = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), glowMat);
         portLamp.position.x = -1.05;
         ship.add(portLamp);
-        ship.position.set(-12 + i * 7.8, 11 + (i % 3) * 2.7, -20 - i * 6);
+        ship.scale.setScalar(1.45);
+        ship.position.set(-7 + i * 4.65, 18 + (i % 2) * 2.4, -11 - i * 1.5);
         ship.userData = { baseX: ship.position.x, baseY: ship.position.y, phase: i * 1.7, speed: 1.6 + i * 0.22 };
         shipGroup.add(ship);
         ships.push(ship);
@@ -260,7 +261,7 @@ export default function CinematicArrival() {
         if (fogPoints && !reduced) fogPoints.position.x = Math.sin(t * 0.055) * 1.25;
         ships.forEach((ship) => {
           const u = ship.userData;
-          ship.position.x = reduced ? u.baseX : ((u.baseX + t * u.speed + 12) % 24) - 12;
+          ship.position.x = reduced ? u.baseX : ((u.baseX + t * u.speed + 8) % 16) - 8;
           ship.position.y = u.baseY + (reduced ? 0 : Math.sin(t * 0.7 + u.phase) * 0.48);
           ship.rotation.z = reduced ? 0 : Math.sin(t * 0.4 + u.phase) * 0.035;
         });
