@@ -13,3 +13,21 @@
 @keyframes heartbeat{0%,100%{transform:scale(.75);opacity:.72}45%{transform:scale(1.8);opacity:1}}
 @media(max-width:700px){.request-loading button{font-size:8px;padding:10px 12px}.journey-noise{opacity:.1}}
 @media(prefers-reduced-motion:reduce){.heartbeat-pixel{animation:none}.request-loading{transition:none}.request-loading button{display:none}}
+
+/* Scene 01–02 layout: keep the particle layer transparent once the intro ends. */
+.request-journey{z-index:110}
+.request-journey.is-ready{z-index:2}
+.request-journey canvas{z-index:3}
+.request-loading{z-index:2}
+.heartbeat-pixel{z-index:4}
+.request-loading button{z-index:5}
+.journey-noise{z-index:1;transition:opacity .7s ease}
+.request-journey.is-ready .journey-noise{opacity:0}
+.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:100svh;width:min(1440px,calc(100% - 96px));margin-inline:auto;padding:145px clamp(24px,8vw,120px) 32px;overflow:hidden}
+.hero-copy{position:relative;z-index:3;width:100%;max-width:1300px;margin:0 auto 6vh}
+.hero-visual{position:absolute;inset:0;z-index:1;display:block;pointer-events:none}
+.orbit-caption{position:absolute;right:clamp(22px,5vw,70px);top:46%;color:#7d9aa3;font:8px 'DM Mono',monospace;letter-spacing:.16em}
+.hero-bottom{position:relative;z-index:3}
+.hero-grid,.hero-noise{pointer-events:none}
+@media(max-width:900px){.hero{width:calc(100% - 44px);padding:125px 22px 26px}.hero-copy{margin-bottom:5vh}}
+@media(max-width:600px){.hero{width:calc(100% - 36px);min-height:92svh;padding:112px 0 22px}.hero-copy{margin-bottom:34px}.orbit-caption{right:12px;top:38%;font-size:7px}}
