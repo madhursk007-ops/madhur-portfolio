@@ -112,7 +112,7 @@ function ParticleField({ phase, travel, reduced, count }) {
 
   return (
     <>
-      <instancedMesh ref={particles} args={[null, null, count]}>
+      <instancedMesh ref={particles} args={[undefined, undefined, count]}>
         <sphereGeometry args={[1, 6, 6]} />
         <meshBasicMaterial color="#eafaff" />
       </instancedMesh>
