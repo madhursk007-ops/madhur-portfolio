@@ -218,6 +218,9 @@ export default function RequestJourney() {
       ) : (
         <div className="journey-fallback"><span /></div>
       )}
+      <div className="journey-hud journey-hud-top"><span>MK / DIGITAL SPACE</span><span><i /> SYSTEM ONLINE</span></div>
+      <div className="journey-hud journey-hud-bottom"><span>01 — ENGINEERING</span><span>ROTATE / EXPLORE</span></div>
+      <span className="journey-index">BACKEND / SYSTEMS</span>
       <div className="request-loading">
         <span className="heartbeat-pixel" />
         <button type="button" onClick={skip} aria-label="Skip loading animation">SKIP ANIMATION</button>
