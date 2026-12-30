@@ -33,6 +33,7 @@ jobs:
           name: cinematic-arrival-phone-preview
           path: |
             /tmp/cinematic-arrival-phone.png
+            /tmp/cinematic-arrival-scroll.mp4
             /tmp/cinematic-arrival-browser-check.json
             /tmp/vite-preview.log
           if-no-files-found: warn
