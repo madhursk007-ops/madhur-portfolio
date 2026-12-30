@@ -14,8 +14,8 @@ await page.waitForFunction(() => window.__arrivalModelsLoaded === true, { timeou
 await page.waitForTimeout(1200);
 await page.screenshot({ path: '/tmp/cinematic-arrival-phone.png', fullPage: false });
 const liftSamples = [];
-for (let i = 1; i <= 5; i++) { await page.evaluate((n) => window.scrollTo({ top: (document.querySelector('.arrival').offsetHeight - innerHeight) * n / 5, behavior: 'smooth' }), i); await page.waitForTimeout(1100); liftSamples.push(await page.evaluate(() => window.__arrivalLiftProgress || 0)); }
-for (let i = 4; i >= 0; i--) { await page.evaluate((n) => window.scrollTo({ top: (document.querySelector('.arrival').offsetHeight - innerHeight) * n / 5, behavior: 'smooth' }), i); await page.waitForTimeout(1100); }
+for (let i = 1; i <= 5; i++) { await page.evaluate((n) => window.scrollTo({ top: (document.querySelector('.arrival').offsetHeight - innerHeight) * n / 5, behavior: 'instant' }), i); await page.waitForTimeout(1800); liftSamples.push(await page.evaluate(() => window.__arrivalLiftProgress || 0)); }
+for (let i = 4; i >= 0; i--) { await page.evaluate((n) => window.scrollTo({ top: (document.querySelector('.arrival').offsetHeight - innerHeight) * n / 5, behavior: 'instant' }), i); await page.waitForTimeout(1800); }
 await page.waitForFunction(() => (window.__arrivalLiftProgress || 0) < 0.12, { timeout: 10000 });
 await page.waitForTimeout(400);
 const finalLiftProgress = await page.evaluate(() => window.__arrivalLiftProgress || 0);
@@ -50,6 +50,7 @@ if (videoInfo.size < 10000) throw new Error('Mobile screen recording is unexpect
 if (!state.canvasPresent || !state.canvasSize?.width || !state.canvasSize?.height) throw new Error('3D canvas did not mount: ' + JSON.stringify(state));
 if (!state.webgl) throw new Error('WebGL unavailable in Chromium: ' + JSON.stringify(state));
 if (!state.modelsLoaded || state.modelCount !== 3) throw new Error('All three CC0 GLB building models did not load: ' + JSON.stringify(state));
+if (state.liftSamples[state.liftSamples.length - 1] < 0.92) throw new Error('Lift did not reach full height: ' + JSON.stringify(state.liftSamples));
 if (state.liftSamples.some((value, index, values) => index > 0 && value < values[index - 1] - 0.03)) throw new Error('Lift did not rise monotonically with scroll: ' + JSON.stringify(state.liftSamples));
 if (state.finalLiftProgress >= state.liftSamples[state.liftSamples.length - 1] - 0.08) throw new Error('Lift did not descend when scrolling back up: ' + JSON.stringify(state));
 if (errors.length) throw new Error('Browser errors detected: ' + errors.join('\\n'));
