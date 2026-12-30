@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+
 import './CinematicArrival.css';
 
 export default function CinematicArrival() {
@@ -17,7 +17,7 @@ export default function CinematicArrival() {
     const root = section.current;
     if (!host || !root) return undefined;
 
-    let renderer, scene, camera, raf, resizeObserver, pmremGenerator;
+    let renderer, scene, camera, raf, resizeObserver, envTexture;
     let disposed = false;
     let beam, beamLight, shipGroup, cloudField;
     let scrollTarget = 0, liftProgress = 0;
@@ -47,8 +47,9 @@ export default function CinematicArrival() {
       renderer.toneMappingExposure = 1.42;
       renderer.setClearColor(0x000000, 0);
       host.appendChild(renderer.domElement);
-      pmremGenerator = new THREE.PMREMGenerator(renderer);
-      scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+      const envWidth=128,envHeight=64,envData=new Uint8Array(envWidth*envHeight*3);
+      for(let y=0;y<envHeight;y++){const horizon=1-Math.abs(y/envHeight-.5)*2;for(let x=0;x<envWidth;x++){const i=(y*envWidth+x)*3;envData[i]=Math.round(30+horizon*90);envData[i+1]=Math.round(18+horizon*58);envData[i+2]=Math.round(22+horizon*34)}}
+      envTexture=new THREE.DataTexture(envData,envWidth,envHeight,THREE.RGBFormat);envTexture.mapping=THREE.EquirectangularReflectionMapping;envTexture.colorSpace=THREE.SRGBColorSpace;envTexture.needsUpdate=true;scene.environment=envTexture;
 
       scene.add(new THREE.HemisphereLight(0xffd2a1, 0x241008, 1.65));
       const amber = new THREE.PointLight(0xff8b36, 145, 82, 1.45);
@@ -158,7 +159,7 @@ export default function CinematicArrival() {
         const bank=new THREE.Group();
         const puff=new THREE.Mesh(cloudGeometry,cloudShader());
         puff.material.uniforms.uTint.value.set(i<2?0x986452:0xc18d72);
-        puff.material.uniforms.uOpacity.value=reduced?.2:.34;
+        puff.material.uniforms.uOpacity.value=reduced?.36:.56;
         puff.scale.set(20,3.6,10);
         bank.add(puff);bank.position.set(i%2?2:-2,12+i*7.5,-32-(i%3)*5);bank.userData.baseX=bank.position.x;cloudField.add(bank);cloudLayers.push(bank);
       }
@@ -251,13 +252,13 @@ export default function CinematicArrival() {
           if (Array.isArray(object.material)) object.material.forEach((m) => m.dispose());
           else object.material?.dispose();
         });
-        pmremGenerator?.dispose();
+        envTexture?.dispose();
         renderer?.dispose();
         renderer?.domElement.remove();
       };
     } catch (error) {
       console.error('Arrival 3D scene failed to initialize:', error);
-      pmremGenerator?.dispose();
+      envTexture?.dispose();
       renderer?.dispose();
       renderer?.domElement.remove();
     }
