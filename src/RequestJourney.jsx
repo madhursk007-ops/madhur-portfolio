@@ -143,6 +143,11 @@ function ParticleField({ phase, travel, pointer, reduced, count }) {
 }
 
 function JourneyScene({ phase, travel, pointer, reduced, count }) {
+  useFrame(({ camera }) => {
+    const followX = travel.current.value * 1.6;
+    camera.position.x += (followX - camera.position.x) * 0.045;
+    camera.lookAt(followX, 0, 0);
+  });
   return (
     <>
       <ParticleField phase={phase} travel={travel} pointer={pointer} reduced={reduced} count={count} />
