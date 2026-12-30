@@ -38,3 +38,30 @@
 .journey-hud i{display:inline-block;width:5px;height:5px;margin:0 7px 1px 0;border-radius:50%;background:#47e5a3;box-shadow:0 0 10px #47e5a3}
 .journey-index{position:absolute;z-index:4;right:clamp(20px,5vw,72px);top:50%;color:#8ca4ad;font:8px 'DM Mono',monospace;letter-spacing:.16em;writing-mode:vertical-rl;pointer-events:none}
 @media(max-width:600px){.journey-hud{left:18px;right:18px;font-size:7px;letter-spacing:.1em}.journey-index{right:18px;font-size:7px}}
+
+/* Phone layout: compact hero, one-line navigation control, two-line name. */
+@media(max-width:600px){
+  .nav{height:66px;padding-inline:18px}
+  .nav-status{display:none}
+  .menu-toggle{display:block;margin-left:auto;min-width:42px;min-height:40px;border-color:#28505c;color:#dffaff;background:#071820}
+  .nav nav{display:none;position:absolute;top:65px;left:0;right:0;flex-direction:column;gap:0;padding:10px 22px 18px;background:#06131bf5;border-bottom:1px solid var(--line)}
+  .nav nav.open{display:flex}
+  .nav nav a{padding:13px 0;border-bottom:1px solid #ffffff12;font-size:9px}
+  .hero{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:0;width:100%;min-height:100svh;padding:88px 20px 98px}
+  .hero-copy{order:0;width:100%;max-width:none;margin:0}
+  .hero .eyebrow{display:flex;flex-direction:column;justify-content:flex-start;gap:7px;margin:0;font-size:7px;line-height:1.35}
+  .hero h1{margin:20px 0 18px;font-size:clamp(50px,13.8vw,60px);line-height:.86;letter-spacing:-.1em}
+  .hero h1>span{display:block;max-width:100%;white-space:nowrap}
+  .hero-intro{max-width:100%;margin:0;font-size:clamp(16px,4.4vw,18px);line-height:1.42}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}
+  .button{gap:14px;padding:12px 13px;font-size:8px}
+  .text-link{font-size:8px}
+  .hero-meta{flex-wrap:wrap;gap:12px;margin-top:22px;font-size:7px}
+  .hero-visual{position:absolute;inset:0;z-index:1;order:initial;pointer-events:none}
+  .orbit-caption{top:auto;right:20px;bottom:64px;font-size:7px}
+  .hero-bottom{position:absolute;left:20px;right:20px;bottom:22px;font-size:7px}
+  .journey-hud{left:20px;right:20px;font-size:6px;letter-spacing:.08em}
+  .journey-hud-top{top:18px}
+  .journey-hud-bottom{bottom:48px}
+  .journey-index{right:10px;top:50%;font-size:6px}
+}
