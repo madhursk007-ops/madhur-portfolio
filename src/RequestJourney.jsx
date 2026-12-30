@@ -38,7 +38,7 @@ function makeTextTargets(count) {
 
 function ParticleField({ phase, travel, pointer, reduced, count }) {
   const { size: viewport } = useThree();
-  const xScale = Math.min(1, Math.max(0.42, (viewport.width / viewport.height) / 1.6));
+  const xScale = Math.min(1, Math.max(0.24, (viewport.width / viewport.height) / 1.6));
   const particles = useRef(null);
   const halo = useRef(null);
   const dummy = useMemo(() => new THREE.Object3D(), []);
@@ -149,7 +149,7 @@ function ParticleField({ phase, travel, pointer, reduced, count }) {
         <sphereGeometry args={[1, 16, 16]} />
         <meshBasicMaterial color="#35dfff" transparent opacity={0.2} depthWrite={false} />
       </mesh>
-      <mesh position={[5.72 * xScale, 0.53, -0.3]} rotation={[0.35, 0.55, 0]}>
+      <mesh position={[7.2 * xScale, 0.53, -0.3]} rotation={[0.35, 0.55, 0]}>
         <boxGeometry args={[0.9, 0.9, 0.9]} />
         <meshBasicMaterial color="#37dfff" wireframe transparent opacity={0.34} />
       </mesh>
