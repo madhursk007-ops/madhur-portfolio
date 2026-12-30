@@ -32,11 +32,11 @@ const state = await page.evaluate(() => {
     webgl: (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })(),
     modelsLoaded: window.__arrivalModelsLoaded === true,
     modelCount: window.__arrivalModelCount || 0,
-    liftProgress: window.__arrivalLiftProgress || 0,
-    liftSamples,
-    finalLiftProgress
+    liftProgress: window.__arrivalLiftProgress || 0
   };
 });
+state.liftSamples = liftSamples;
+state.finalLiftProgress = finalLiftProgress;
 await fs.writeFile('/tmp/cinematic-arrival-browser-check.json', JSON.stringify({ state, errors }, null, 2));
 const video = page.video();
 await context.close();
