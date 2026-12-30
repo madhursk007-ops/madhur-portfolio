@@ -37,7 +37,7 @@ function makeTextTargets(count) {
   return Array.from({ length: count }, (_, index) => points[index % points.length]);
 }
 
-function ParticleField({ phase, travel, reduced, count }) {
+function ParticleField({ phase, travel, pointer, reduced, count }) {
   const { size: viewport } = useThree();
   const xScale = Math.min(1, Math.max(0.42, (viewport.width / viewport.height) / 1.6));
   const particles = useRef(null);
@@ -59,6 +59,9 @@ function ParticleField({ phase, travel, reduced, count }) {
     const time = clock.getElapsedTime();
     const p = phase.current.value;
     const journey = travel.current.value;
+    const halfHeight = 12 * Math.tan((45 * Math.PI / 180) / 2);
+    const pointerX = pointer.current.x * halfHeight * (viewport.width / viewport.height);
+    const pointerY = pointer.current.y * halfHeight;
     for (let i = 0; i < count; i++) {
       let x = 0, y = 0, z = 0, size = 0.018;
       if (p < 1) {
@@ -97,6 +100,14 @@ function ParticleField({ phase, travel, reduced, count }) {
         z = targets[i][2];
         size = 0.0001;
       }
+      if (p < 1 && pointer.current.active) {
+        const dx = x - pointerX;
+        const dy = y - pointerY;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        const influence = Math.max(0, 1 - distance / 1.8) * 0.14;
+        x += dx * influence;
+        y += dy * influence;
+      }
       dummy.position.set(x, y, z);
       dummy.scale.setScalar(size);
       dummy.updateMatrix();
@@ -131,10 +142,10 @@ function ParticleField({ phase, travel, reduced, count }) {
   );
 }
 
-function JourneyScene({ phase, travel, reduced, count }) {
+function JourneyScene({ phase, travel, pointer, reduced, count }) {
   return (
     <>
-      <ParticleField phase={phase} travel={travel} reduced={reduced} count={count} />
+      <ParticleField phase={phase} travel={travel} pointer={pointer} reduced={reduced} count={count} />
     </>
   );
 }
@@ -143,6 +154,7 @@ export default function RequestJourney() {
   const root = useRef(null);
   const phase = useRef({ value: 0 });
   const travel = useRef({ value: 0 });
+  const pointer = useRef({ x: 0, y: 0, active: false });
   const introTimeline = useRef(null);
   const [ready, setReady] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -151,6 +163,12 @@ export default function RequestJourney() {
 
   useEffect(() => {
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const trackPointer = event => {
+      pointer.current.x = (event.clientX / window.innerWidth) * 2 - 1;
+      pointer.current.y = 1 - (event.clientY / window.innerHeight) * 2;
+      pointer.current.active = true;
+    };
+    window.addEventListener('pointermove', trackPointer, { passive: true });
     const smallQuery = window.matchMedia('(max-width: 700px)');
     const syncPreferences = () => {
       setReduced(motionQuery.matches);
@@ -177,6 +195,7 @@ export default function RequestJourney() {
       ScrollTrigger.getAll().forEach(trigger => {
         if (trigger.vars.id === 'request-hero-travel') trigger.kill();
       });
+      window.removeEventListener('pointermove', trackPointer);
       motionQuery.removeEventListener?.('change', syncPreferences);
       smallQuery.removeEventListener?.('change', syncPreferences);
     };
@@ -213,7 +232,7 @@ export default function RequestJourney() {
             if (!gl) setWebglFailed(true);
           }}
         >
-          <JourneyScene phase={phase} travel={travel} reduced={reduced} count={count} />
+          <JourneyScene phase={phase} travel={travel} pointer={pointer} reduced={reduced} count={count} />
         </Canvas>
       ) : (
         <div className="journey-fallback"><span /></div>
