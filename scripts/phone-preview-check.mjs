@@ -10,7 +10,8 @@ page.on('console', message => { if (message.type() === 'error') errors.push('con
 page.on('pageerror', error => errors.push('pageerror: ' + error.message));
 page.on('requestfailed', request => errors.push('requestfailed: ' + request.url() + ' — ' + (request.failure()?.errorText || 'unknown')));
 await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle', timeout: 60000 });
-await page.waitForTimeout(4500);
+await page.waitForFunction(() => window.__arrivalModelsLoaded === true, { timeout: 30000 }).catch(() => {});
+await page.waitForTimeout(1200);
 await page.screenshot({ path: '/tmp/cinematic-arrival-phone.png', fullPage: false });
 for (let i = 1; i <= 5; i++) { await page.evaluate((n) => window.scrollTo({ top: (document.querySelector('.arrival').offsetHeight - innerHeight) * n / 5, behavior: 'smooth' }), i); await page.waitForTimeout(1100); }
 await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
@@ -26,7 +27,10 @@ const state = await page.evaluate(() => {
     canvasSize: canvas ? { width: canvas.width, height: canvas.height, clientWidth: canvas.clientWidth, clientHeight: canvas.clientHeight } : null,
     canvasStacking: style?.zIndex || null,
     sectionSize: section ? { width: section.clientWidth, height: section.clientHeight } : null,
-    webgl: (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })()
+    webgl: (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })(),
+    modelsLoaded: window.__arrivalModelsLoaded === true,
+    modelCount: window.__arrivalModelCount || 0,
+    liftProgress: window.__arrivalLiftProgress || 0
   };
 });
 await fs.writeFile('/tmp/cinematic-arrival-browser-check.json', JSON.stringify({ state, errors }, null, 2));
@@ -36,5 +40,6 @@ await browser.close();
 if (video) await fs.copyFile(await video.path(), '/tmp/cinematic-arrival-scroll.mp4');
 if (!state.canvasPresent || !state.canvasSize?.width || !state.canvasSize?.height) throw new Error('3D canvas did not mount: ' + JSON.stringify(state));
 if (!state.webgl) throw new Error('WebGL unavailable in Chromium: ' + JSON.stringify(state));
+if (!state.modelsLoaded || state.modelCount !== 3) throw new Error('All three CC0 GLB building models did not load: ' + JSON.stringify(state));
 if (errors.length) throw new Error('Browser errors detected: ' + errors.join('\\n'));
 console.log(JSON.stringify({ state, errors }, null, 2));
