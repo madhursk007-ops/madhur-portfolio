@@ -203,7 +203,7 @@ export default function RequestJourney() {
   };
 
   return (
-    <div ref={root} className={`request-journey ${ready ? 'is-ready' : 'is-loading'}`} aria-hidden="true">
+    <div ref={root} className={`request-journey ${ready ? 'is-ready' : 'is-loading'}`}>
       {!webglFailed ? (
         <Canvas
           dpr={[1, 1.45]}
