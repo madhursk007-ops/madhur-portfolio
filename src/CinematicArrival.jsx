@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import './CinematicArrival.css';
 
 export default function CinematicArrival() {
@@ -7,6 +8,8 @@ export default function CinematicArrival() {
   const section = useRef(null);
   const name = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [loadProgress, setLoadProgress] = useState(0);
+  const [floorLevel, setFloorLevel] = useState('LEVEL 00');
 
   useEffect(() => {
     const host = mount.current;
@@ -15,8 +18,9 @@ export default function CinematicArrival() {
 
     let renderer, scene, camera, raf, resizeObserver;
     let disposed = false;
-    let beam, beamLight, fogPoints, shipGroup;
-    const ships = [];
+    let beam, beamLight, shipGroup, cloudField;
+    let scrollTarget = 0, liftProgress = 0;
+    const ships = [], cloudLayers = [];
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const pointer = { x: 0, y: 0, tx: 0, ty: 0, pressed: false };
     const clock = new THREE.Clock();
@@ -53,64 +57,31 @@ export default function CinematicArrival() {
       warmFill.position.set(14, 12, 12);
       scene.add(warmFill);
 
-      const ground = new THREE.Mesh(
-        new THREE.PlaneGeometry(150, 150),
-        new THREE.MeshStandardMaterial({ color: 0x100e0b, roughness: 0.96, metalness: 0.18 })
-      );
-      ground.rotation.x = -Math.PI / 2;
-      ground.position.y = -0.12;
-      scene.add(ground);
-
-      // A compact, low-poly skyline: repeated box geometry, varied heights and warm window strips.
-      const buildingMat = new THREE.MeshStandardMaterial({ color: 0x654027, roughness: 0.78, metalness: 0.22, emissive: 0x351507, emissiveIntensity: 0.38 });
-      const darkMat = new THREE.MeshStandardMaterial({ color: 0x382116, roughness: 0.86, metalness: 0.16, emissive: 0x1b0903, emissiveIntensity: 0.3 });
-      const windowMat = new THREE.MeshBasicMaterial({ color: 0xffa45a, transparent: true, opacity: 0.92 });
-      const windowMatrices = [];
-      const skyline = new THREE.Group();
-      scene.add(skyline);
-      for (let side = 0; side < 2; side++) {
-        for (let i = 0; i < 27; i++) {
-          const z = -50 + i * 1.6;
-          const x = (side ? 1 : -1) * (2.5 + (i % 5) * 0.78);
-          const h = 3.5 + ((i * 17) % 11) * 1.12;
-          const w = 1.2 + (i % 3) * 0.42;
-          const d = 1.25 + (i % 4) * 0.3;
-          const block = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), i % 4 ? buildingMat : darkMat);
-          block.position.set(x, h / 2 - 0.05, z);
-          skyline.add(block);
-          const rows = Math.max(2, Math.floor(h / 1.25));
-          const cols = Math.max(1, Math.floor(w / 0.48));
-          for (let row = 0; row < rows; row++) {
-            for (let col = 0; col < cols; col++) {
-              if ((row + col + i) % 4 !== 0) {
-                const wx = x - w / 2 + (col + 0.5) * (w / cols);
-                const wy = 0.62 + row * (h - 1.05) / rows;
-                windowMatrices.push(new THREE.Matrix4().makeTranslation(wx, wy, z + d / 2 + 0.045));
-              }
-            }
-          }
-          if (i % 2 === 0) {
-            const strip = new THREE.Mesh(new THREE.BoxGeometry(0.035, h * 0.72, 0.045), windowMat);
-            strip.position.set(x + (side ? -w / 2 - 0.025 : w / 2 + 0.025), h * 0.48, z + d / 2 + 0.03);
-            skyline.add(strip);
-          }
-          if (i % 6 === 0) {
-            const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.04, 1.7, 5), darkMat);
-            antenna.position.set(x, h + 0.8, z);
-            skyline.add(antenna);
-          }
+      const ground = new THREE.Mesh(new THREE.PlaneGeometry(180,180),new THREE.MeshStandardMaterial({color:0x15100d,roughness:.48,metalness:.34}));
+      ground.rotation.x=-Math.PI/2; ground.position.y=-.12; scene.add(ground);
+      // Real CC0 GLB buildings from Quaternius Downtown City MegaKit.
+      const loader = new GLTFLoader();
+      const modelUrls = [
+        'https://raw.githubusercontent.com/anshaneja5/skyline-run/main/public/assets/models/b_small.glb',
+        'https://raw.githubusercontent.com/anshaneja5/skyline-run/main/public/assets/models/b_medium.glb',
+        'https://raw.githubusercontent.com/anshaneja5/skyline-run/main/public/assets/models/b_large.glb'
+      ];
+      const skyline = new THREE.Group(); scene.add(skyline);
+      Promise.all(modelUrls.map(url => new Promise(resolve => loader.load(url,g=>resolve(g.scene),undefined,e=>{console.warn('GLB failed',url,e);resolve(null)})))).then(models=>{
+        if(disposed)return;
+        const valid=models.filter(Boolean);
+        if(!valid.length){setLoadProgress(100);return;}
+        for(let i=0;i<30;i++){
+          const side=i%2?1:-1, model=valid[i%valid.length].clone(true);
+          model.traverse(o=>{if(!o.isMesh)return;o.castShadow=false;o.receiveShadow=false;const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if(!m)return;if('metalness'in m){m.metalness=Math.max(m.metalness||0,.42);m.roughness=Math.min(m.roughness??.8,.48)}if('emissive'in m){m.emissive=new THREE.Color(0x54230e);m.emissiveIntensity=Math.max(m.emissiveIntensity||0,.35)}m.needsUpdate=true})});
+          const bounds=new THREE.Box3().setFromObject(model),size=new THREE.Vector3();bounds.getSize(size);
+          model.scale.setScalar((8+(i%3)*3)/Math.max(size.y,.001));
+          const scaled=new THREE.Box3().setFromObject(model);
+          model.position.set(side*(7.5+(i%4)*3.2),-scaled.min.y,-12-i*2.2);
+          model.rotation.y=(i%3)*.37+(side>0?Math.PI:0); skyline.add(model);
         }
-      }
-
-      const windowInstances = new THREE.InstancedMesh(
-        new THREE.BoxGeometry(0.13, 0.24, 0.035),
-        new THREE.MeshStandardMaterial({ color: 0xffbf76, emissive: 0xff7b25, emissiveIntensity: 2.2, roughness: 0.4 }),
-        windowMatrices.length
-      );
-      windowMatrices.forEach((matrix, index) => windowInstances.setMatrixAt(index, matrix));
-      windowInstances.instanceMatrix.needsUpdate = true;
-      skyline.add(windowInstances);
-
+        setLoadProgress(100);
+      });
       // A tall spiked tower is the skyline's central silhouette and beam source.
       const tower = new THREE.Mesh(new THREE.BoxGeometry(5.2, 24, 4.6), darkMat);
       tower.position.set(0, 11.9, -42);
@@ -172,25 +143,10 @@ export default function CinematicArrival() {
         scene.add(guide);
       }
 
-      // Fog is a small point cloud, not a texture or backdrop image.
-      const fogGeometry = new THREE.BufferGeometry();
-      const fogCount = 260;
-      const fogPositions = new Float32Array(fogCount * 3);
-      const fogSizes = new Float32Array(fogCount);
-      for (let i = 0; i < fogCount; i++) {
-        fogPositions[i * 3] = (Math.random() - 0.5) * 34;
-        fogPositions[i * 3 + 1] = 0.3 + Math.random() * 8;
-        fogPositions[i * 3 + 2] = -50 + Math.random() * 45;
-        fogSizes[i] = 0.8 + Math.random() * 2.4;
-      }
-      fogGeometry.setAttribute('position', new THREE.BufferAttribute(fogPositions, 3));
-      fogGeometry.setAttribute('aSize', new THREE.BufferAttribute(fogSizes, 1));
-      fogPoints = new THREE.Points(fogGeometry, new THREE.PointsMaterial({
-        color: 0xff9a57, size: 2.1, transparent: true, opacity: 0.24,
-        depthWrite: false, sizeAttenuation: true
-      }));
-      scene.add(fogPoints);
-
+      // Layered soft cloud volumes: shader-based density, not square billboards.
+      cloudField=new THREE.Group();scene.add(cloudField);
+      const cloudShader=()=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uTime:{value:0},uTint:{value:new THREE.Color(0xa97661)},uOpacity:{value:.34}},vertexShader:`varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float uTime;uniform vec3 uTint;uniform float uOpacity;varying vec2 vUv;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.)),f.x),f.y);}void main(){vec2 p=vUv*5.+vec2(uTime*.018,uTime*.006);float d=n(p)*.55+n(p*2.1)*.3+n(p*4.2)*.15;float edge=1.-smoothstep(.12,.52,length((vUv-.5)*vec2(1.,1.35)));float a=smoothstep(.37,.74,d)*edge*uOpacity;if(a<.012)discard;gl_FragColor=vec4(uTint*(.72+d*.48),a);}`});
+      for(let i=0;i<5;i++){const bank=new THREE.Group();for(let k=0;k<7;k++){const puff=new THREE.Mesh(new THREE.SphereGeometry(1,18,12),cloudShader());puff.material.uniforms.uTint.value.set(i<2?0x986452:0xc18d72);puff.scale.set(5+(k%3)*2,1.5+(k%2)*.8,3.5+(k%4));puff.position.set((k-3)*3.2,Math.sin(k*2.1)*.5,(k%2)*2.5);bank.add(puff)}bank.position.set(i%2?2:-2,12+i*6.5,-32-(i%3)*5);bank.userData.baseX=bank.position.x;cloudField.add(bank);cloudLayers.push(bank)}
       // Three simple silhouettes read as flying craft without expensive models.
       shipGroup = new THREE.Group();
       scene.add(shipGroup);
@@ -238,27 +194,20 @@ export default function CinematicArrival() {
       resizeObserver = new ResizeObserver(resize);
       resizeObserver.observe(host);
 
-      const updateScroll = () => {
-        const rect = root.getBoundingClientRect();
-        const progress = THREE.MathUtils.clamp(-rect.top / Math.max(root.offsetHeight - innerHeight, 1), 0, 1);
-        camera.position.z = 28 - progress * 9.5;
-        camera.position.y = 5.4 + progress * 2.2;
-        camera.lookAt(0, 7.5 + progress * 1.2, -18 - progress * 8);
-      };
-      window.addEventListener('scroll', updateScroll, { passive: true });
-      updateScroll();
+      const updateScroll=()=>{const rect=root.getBoundingClientRect();scrollTarget=THREE.MathUtils.clamp(-rect.top/Math.max(root.offsetHeight-innerHeight,1),0,1)};
+      window.addEventListener('scroll',updateScroll,{passive:true});updateScroll();
 
       const animate = () => {
         if (disposed) return;
         raf = requestAnimationFrame(animate);
         const t = clock.getElapsedTime();
-        pointer.x += (pointer.tx - pointer.x) * 0.045;
-        pointer.y += (pointer.ty - pointer.y) * 0.045;
-        camera.rotation.z = pointer.x * 0.055;
-        camera.rotation.x += ((-pointer.y * 0.035) - camera.rotation.x) * 0.025;
-        if (beam) beam.material.opacity = reduced ? 0.095 : 0.085 + (Math.sin(t * 1.25) + 1) * 0.018;
-        if (beamLight) beamLight.intensity = reduced ? 14 : 14 + (Math.sin(t * 1.25) + 1) * 3.2;
-        if (fogPoints && !reduced) fogPoints.position.x = Math.sin(t * 0.055) * 1.25;
+        pointer.x+=(pointer.tx-pointer.x)*.045;pointer.y+=(pointer.ty-pointer.y)*.045;
+        liftProgress+=(scrollTarget-liftProgress)*(reduced?.14:.055);const lift=liftProgress*liftProgress*(3-2*liftProgress);
+        camera.position.set(pointer.x*.35,5.4+lift*27.5,28-lift*13.5);camera.lookAt(0,7.5+lift*27.8,-18-lift*24);camera.rotation.z=pointer.x*.035;
+        setFloorLevel('LEVEL '+String(Math.round(lift*8)).padStart(2,'0'));
+        if(beam)beam.material.opacity=reduced?.095:.085+(Math.sin(t*1.25)+1)*.018;
+        if(beamLight)beamLight.intensity=reduced?14:14+(Math.sin(t*1.25)+1)*3.2;
+        if(cloudField&&!reduced){cloudField.position.x=Math.sin(t*.035)*1.5;cloudLayers.forEach((bank,i)=>{bank.position.x=bank.userData.baseX+Math.sin(t*.08+i)*1.4;bank.children.forEach(p=>p.material.uniforms.uTime.value=t)})}
         ships.forEach((ship) => {
           const u = ship.userData;
           ship.position.x = reduced ? u.baseX : ((u.baseX + t * u.speed + 8) % 16) - 8;
@@ -299,7 +248,10 @@ export default function CinematicArrival() {
 
   return (
     <section id="home" className="arrival" ref={section}>
+      <div className="arrival-stage">
       <div className="arrival-world" ref={mount} aria-hidden="true" />
+      <div className="arrival-elevator-frame" aria-hidden="true"><span className="elevator-rail elevator-rail-left"/><span className="elevator-rail elevator-rail-right"/><span className="elevator-crossbar elevator-crossbar-top"/><span className="elevator-crossbar elevator-crossbar-bottom"/><span className="elevator-floor">{floorLevel}</span><span className="elevator-glass-shine"/></div>
+      <div className="arrival-loading" role="status" aria-live="polite"><span>LOADING CITY</span><span>{loadProgress}%</span><i><b style={{width:`${loadProgress}%`}}/></i></div>
       <div className="arrival-vignette" aria-hidden="true" />
       <div className="arrival-topline"><span>MK / DIGITAL SPACE</span><span className="arrival-live"><i /> SYSTEM ONLINE</span></div>
       <button className="arrival-menu-toggle" type="button" aria-label="Open menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>☰</button>
@@ -326,6 +278,7 @@ export default function CinematicArrival() {
       </div>
       <div className="arrival-bottom"><span>SCROLL TO ENTER THE CITY</span><span>SCROLL / DISCOVER / CONNECT ↓</span></div>
       <button className="arrival-skip" type="button" onClick={() => document.querySelector('#about')?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' })}>SKIP INTRO <span>↘</span></button>
+      </div>
     </section>
   );
 }
