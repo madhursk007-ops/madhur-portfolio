@@ -7,7 +7,7 @@ on:
 jobs:
   phone-preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,16 +17,22 @@ jobs:
         run: npm install
       - name: Build portfolio
         run: npm run build
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
-      - name: Capture 390px phone preview
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run 390px Android-sized browser check and screenshot
         run: |
           npm run preview -- --host 127.0.0.1 > /tmp/vite-preview.log 2>&1 &
           echo $! > /tmp/vite-preview.pid
-          npx playwright screenshot --device="Pixel 7" --viewport-size="390,844" --wait-for-timeout=5000 http://127.0.0.1:4173 /tmp/cinematic-arrival-phone.png
-      - name: Upload phone preview
+          node scripts/phone-preview-check.mjs
+      - name: Upload screenshot and browser diagnostics
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: cinematic-arrival-phone-preview
-          path: /tmp/cinematic-arrival-phone.png
-          if-no-files-found: error
+          path: |
+            /tmp/cinematic-arrival-phone.png
+            /tmp/cinematic-arrival-browser-check.json
+            /tmp/vite-preview.log
+          if-no-files-found: warn
