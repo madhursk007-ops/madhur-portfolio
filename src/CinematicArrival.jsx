@@ -167,9 +167,9 @@ export default function CinematicArrival() {
         for (let puffIndex = 0; puffIndex < 5; puffIndex++) {
           const puff = new THREE.Mesh(cloudGeometry, cloudShader());
           puff.material.uniforms.uTint.value.set(tint);
-          puff.material.uniforms.uOpacity.value = reduced ? .28 : .5;
-          puff.scale.set(11 + (puffIndex % 3) * 4, 2.8 + (puffIndex % 2) * 1.7, 7 + (puffIndex % 2) * 3);
-          puff.position.set((puffIndex - 2) * 8.2, Math.sin(puffIndex * 2.1) * 1.3, (puffIndex % 2 ? 1 : -1) * 4);
+          puff.material.uniforms.uOpacity.value = reduced ? .16 : .28;
+          puff.scale.set(8 + (puffIndex % 3) * 2.5, 1.8 + (puffIndex % 2) * .8, 4.5 + (puffIndex % 2) * 1.8);
+          puff.position.set((puffIndex - 2) * 6.8, Math.sin(puffIndex * 2.1) * 1.3, (puffIndex % 2 ? 1 : -1) * 4);
           bank.add(puff);
         }
         bank.position.set(i % 2 ? 2 : -3, height, -4 - (i % 3) * 8);
