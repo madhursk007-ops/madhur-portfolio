@@ -43,6 +43,8 @@ function ParticleField({ phase, travel, reduced, count }) {
   const particles = useRef(null);
   const halo = useRef(null);
   const dummy = useMemo(() => new THREE.Object3D(), []);
+  const particleGeometry = useMemo(() => new THREE.SphereGeometry(1, 6, 6), []);
+  const particleMaterial = useMemo(() => new THREE.MeshBasicMaterial({ color: '#eafaff' }), []);
   const targets = useMemo(() => makeTextTargets(count), [count]);
   const burst = useMemo(() => Array.from({ length: count }, () => {
     const angle = Math.random() * Math.PI * 2;
@@ -112,10 +114,7 @@ function ParticleField({ phase, travel, reduced, count }) {
 
   return (
     <>
-      <instancedMesh ref={particles} args={[undefined, undefined, count]}>
-        <sphereGeometry args={[1, 6, 6]} />
-        <meshBasicMaterial color="#eafaff" />
-      </instancedMesh>
+      <instancedMesh ref={particles} args={[particleGeometry, particleMaterial, count]} />
       <mesh ref={halo}>
         <sphereGeometry args={[1, 16, 16]} />
         <meshBasicMaterial color="#35dfff" transparent opacity={0.2} depthWrite={false} />
@@ -124,7 +123,7 @@ function ParticleField({ phase, travel, reduced, count }) {
         <boxGeometry args={[0.9, 0.9, 0.9]} />
         <meshBasicMaterial color="#37dfff" wireframe transparent opacity={0.34} />
       </mesh>
-      <mesh position={[5.72, 0.53, -0.3]}>
+      <mesh position={[5.72 * xScale, 0.53, -0.3]}>
         <torusGeometry args={[0.78, 0.009, 6, 72]} />
         <meshBasicMaterial color="#37dfff" transparent opacity={0.55} />
       </mesh>
