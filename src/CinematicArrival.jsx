@@ -19,9 +19,9 @@ export default function CinematicArrival() {
 
     let renderer, scene, camera, raf, resizeObserver, envTexture;
     let disposed = false;
-    let beam, beamLight, shipGroup, cloudField;
+    let beam, beamLight, cloudField;
     let scrollTarget = 0, liftProgress = 0;
-    const ships = [], cloudLayers = [];
+    const cloudLayers = [];
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isMobile = window.matchMedia('(max-width: 760px)').matches;
     const pointer = { x: 0, y: 0, tx: 0, ty: 0, pressed: false };
@@ -30,7 +30,7 @@ export default function CinematicArrival() {
     try {
       scene = new THREE.Scene();
       scene.background = null;
-      scene.fog = new THREE.FogExp2(0x7a3218, 0.014);
+      scene.fog = new THREE.FogExp2(0x26313b, 0.0105);
       camera = new THREE.PerspectiveCamera(48, 1, 0.1, 180);
       camera.position.set(0, 5.4, 28);
       camera.lookAt(0, 7.5, -18);
@@ -51,18 +51,18 @@ export default function CinematicArrival() {
       for(let y=0;y<envHeight;y++){const horizon=1-Math.abs(y/envHeight-.5)*2;for(let x=0;x<envWidth;x++){const i=(y*envWidth+x)*3;envData[i]=Math.round(30+horizon*90);envData[i+1]=Math.round(18+horizon*58);envData[i+2]=Math.round(22+horizon*34)}}
       envTexture=new THREE.DataTexture(envData,envWidth,envHeight,THREE.RGBFormat);envTexture.mapping=THREE.EquirectangularReflectionMapping;envTexture.colorSpace=THREE.SRGBColorSpace;envTexture.needsUpdate=true;scene.environment=envTexture;
 
-      scene.add(new THREE.HemisphereLight(0xffd2a1, 0x241008, 1.65));
-      const amber = new THREE.PointLight(0xff8b36, 145, 82, 1.45);
+      scene.add(new THREE.HemisphereLight(0xa9bacb, 0x11161c, 1.15));
+      const amber = new THREE.PointLight(0xffa34d, 72, 70, 1.45);
       amber.position.set(0, 20, -12);
       scene.add(amber);
-      const rimLight = new THREE.DirectionalLight(0xffb15c, 3.1);
+      const rimLight = new THREE.DirectionalLight(0x91a5b8, 1.8);
       rimLight.position.set(-18, 24, 18);
       scene.add(rimLight);
-      const warmFill = new THREE.DirectionalLight(0xffd1a0, 1.6);
+      const warmFill = new THREE.DirectionalLight(0x8296a8, 0.85);
       warmFill.position.set(14, 12, 12);
       scene.add(warmFill);
 
-      const ground = new THREE.Mesh(new THREE.PlaneGeometry(180,180),new THREE.MeshStandardMaterial({color:0x15100d,roughness:.48,metalness:.34}));
+      const ground = new THREE.Mesh(new THREE.PlaneGeometry(180,180),new THREE.MeshStandardMaterial({color:0x171c22,roughness:.48,metalness:.34}));
       ground.rotation.x=-Math.PI/2; ground.position.y=-.12; scene.add(ground);
       // Real CC0 GLB buildings from Quaternius Downtown City MegaKit.
       const manager = new THREE.LoadingManager();
@@ -86,7 +86,7 @@ export default function CinematicArrival() {
         window.__arrivalModelsLoaded=true;window.__arrivalModelCount=valid.length;
         for(let i=0;i<(isMobile?18:30);i++){
           const side=i%2?1:-1, model=valid[i%valid.length].clone(true);
-          model.traverse(o=>{if(!o.isMesh)return;o.castShadow=false;o.receiveShadow=false;const upgradeMaterial=(m)=>{if(!m||!m.isMeshStandardMaterial||m.isMeshPhysicalMaterial)return m;const materialName=(m.name||o.name||'').toLowerCase();const Material=isMobile?THREE.MeshStandardMaterial:THREE.MeshPhysicalMaterial;const physical=new Material({color:m.color?.clone()||new THREE.Color(0xffffff),map:m.map||null,alphaMap:m.alphaMap||null,aoMap:m.aoMap||null,aoMapIntensity:m.aoMapIntensity??1,emissive:m.emissive?.clone()||new THREE.Color(0),emissiveMap:m.emissiveMap||null,roughness:m.roughness??.8,roughnessMap:m.roughnessMap||null,metalness:m.metalness??0,metalnessMap:m.metalnessMap||null,normalMap:m.normalMap||null,normalScale:m.normalScale?.clone(),transparent:m.transparent??false,opacity:m.opacity??1,side:m.side,vertexColors:m.vertexColors,wireframe:m.wireframe});if(!isMobile){physical.clearcoat=.72;physical.clearcoatRoughness=.18}physical.envMapIntensity=isMobile?1:1.25;physical.metalness=Math.max(m.metalness||0,.38);physical.roughness=Math.min(m.roughness??.8,.42);if(materialName.includes('glass')||materialName.includes('window')){physical.roughness=.16;physical.emissive=new THREE.Color(0xff8b38);physical.emissiveIntensity=.7;if(isMobile){physical.transparent=true;physical.opacity=.92}else{physical.transmission=.22;physical.ior=1.46;physical.thickness=.12}}return physical};o.material=Array.isArray(o.material)?o.material.map(upgradeMaterial):upgradeMaterial(o.material);if(!Array.isArray(o.material)&&o.material&&'metalness'in o.material){o.material.metalness=Math.max(o.material.metalness||0,.38);o.material.roughness=Math.min(o.material.roughness??.8,.42);o.material.envMapIntensity=1.2}if(Array.isArray(o.material))o.material.forEach(m=>{if(m)m.needsUpdate=true});else if(o.material)o.material.needsUpdate=true});
+          model.traverse(o=>{if(!o.isMesh)return;o.castShadow=false;o.receiveShadow=false;const upgradeMaterial=(m)=>{if(!m||!m.isMeshStandardMaterial||m.isMeshPhysicalMaterial)return m;const materialName=(m.name||o.name||'').toLowerCase();const Material=isMobile?THREE.MeshStandardMaterial:THREE.MeshPhysicalMaterial;const physical=new Material({color:m.color?.clone().multiplyScalar(.34)||new THREE.Color(0x303840),map:m.map||null,alphaMap:m.alphaMap||null,aoMap:m.aoMap||null,aoMapIntensity:m.aoMapIntensity??1,emissive:m.emissive?.clone()||new THREE.Color(0),emissiveMap:m.emissiveMap||null,roughness:m.roughness??.8,roughnessMap:m.roughnessMap||null,metalness:m.metalness??0,metalnessMap:m.metalnessMap||null,normalMap:m.normalMap||null,normalScale:m.normalScale?.clone(),transparent:m.transparent??false,opacity:m.opacity??1,side:m.side,vertexColors:m.vertexColors,wireframe:m.wireframe});if(!isMobile){physical.clearcoat=.72;physical.clearcoatRoughness=.18}physical.envMapIntensity=isMobile?1:1.25;physical.metalness=Math.max(m.metalness||0,.28);physical.roughness=Math.max(m.roughness??.8,.58);if(materialName.includes('glass')||materialName.includes('window')){physical.color.set(0x7a6857);physical.roughness=.2;physical.emissive=new THREE.Color(0xffa13b);physical.emissiveIntensity=1.35;if(isMobile){physical.transparent=true;physical.opacity=.92}else{physical.transmission=.22;physical.ior=1.46;physical.thickness=.12}}return physical};o.material=Array.isArray(o.material)?o.material.map(upgradeMaterial):upgradeMaterial(o.material);if(!Array.isArray(o.material)&&o.material&&'metalness'in o.material){o.material.metalness=Math.max(o.material.metalness||0,.38);o.material.roughness=Math.min(o.material.roughness??.8,.42);o.material.envMapIntensity=1.2}if(Array.isArray(o.material))o.material.forEach(m=>{if(m)m.needsUpdate=true});else if(o.material)o.material.needsUpdate=true});
           const bounds=new THREE.Box3().setFromObject(model),size=new THREE.Vector3();bounds.getSize(size);
           model.scale.setScalar((8+(i%3)*3)/Math.max(size.y,.001));
           const scaled=new THREE.Box3().setFromObject(model);
@@ -151,42 +151,33 @@ export default function CinematicArrival() {
         scene.add(guide);
       }
 
-      // Layered soft cloud volumes: shader-based density, not square billboards.
-      cloudField=new THREE.Group();scene.add(cloudField);
-      const cloudShader=()=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uTime:{value:0},uTint:{value:new THREE.Color(0xa97661)},uOpacity:{value:.34}},vertexShader:`varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float uTime;uniform vec3 uTint;uniform float uOpacity;varying vec2 vUv;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.)),f.x),f.y);}void main(){vec2 p=vUv*5.+vec2(uTime*.018,uTime*.006);float d=n(p)*.55+n(p*2.1)*.3+n(p*4.2)*.15;float edge=1.-smoothstep(.12,.52,length((vUv-.5)*vec2(1.,1.35)));float a=smoothstep(.37,.74,d)*edge*uOpacity;if(a<.012)discard;gl_FragColor=vec4(uTint*(.72+d*.48),a);}`});
-      const cloudGeometry=new THREE.SphereGeometry(1,24,16);
-      for(let i=0;i<(isMobile?3:5);i++){
-        const bank=new THREE.Group();
-        const puff=new THREE.Mesh(cloudGeometry,cloudShader());
-        puff.material.uniforms.uTint.value.set(i<2?0xb17a63:0xd3a38a);
-        puff.material.uniforms.uOpacity.value=reduced?.48:.68;
-        puff.scale.set(20,3.6,10);
-        bank.add(puff);bank.position.set(i%2?2:-2,10+i*7.5,10-(i%3)*12);bank.userData.baseX=bank.position.x;cloudField.add(bank);cloudLayers.push(bank);
-      }
-      // Three simple silhouettes read as flying craft without expensive models.
-      shipGroup = new THREE.Group();
-      scene.add(shipGroup);
-      const shipMat = new THREE.MeshStandardMaterial({ color: 0x3a2518, emissive: 0x5a250b, emissiveIntensity: 0.7, metalness: 0.65, roughness: 0.34 });
-      const glowMat = new THREE.MeshBasicMaterial({ color: 0xffd29b });
-      for (let i = 0; i < 4; i++) {
-        const ship = new THREE.Group();
-        const body = new THREE.Mesh(new THREE.ConeGeometry(0.48, 2.8, 5), shipMat);
-        body.rotation.z = -Math.PI / 2;
-        ship.add(body);
-        const wing = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.1, 2.8), shipMat);
-        ship.add(wing);
-        const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), glowMat);
-        lamp.position.x = 1.15;
-        ship.add(lamp);
-        const portLamp = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), glowMat);
-        portLamp.position.x = -1.05;
-        ship.add(portLamp);
-        ship.scale.setScalar(1.45);
-        ship.position.set(-7 + i * 4.65, 18 + (i % 2) * 2.4, -11 - i * 1.5);
-        ship.userData = { baseX: ship.position.x, baseY: ship.position.y, phase: i * 1.7, speed: 1.6 + i * 0.22 };
-        shipGroup.add(ship);
-        ships.push(ship);
-      }
+      // Volumetric-looking cloud banks: stacked irregular lobes at multiple lift heights.
+      cloudField = new THREE.Group(); scene.add(cloudField);
+      const cloudShader = () => new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, side: THREE.DoubleSide,
+        uniforms: { uTime: { value: 0 }, uTint: { value: new THREE.Color(0x8998a8) }, uOpacity: { value: 0.42 } },
+        vertexShader: `varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+        fragmentShader: `uniform float uTime;uniform vec3 uTint;uniform float uOpacity;varying vec2 vUv;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.)),f.x),f.y);}void main(){vec2 p=vUv*6.+vec2(uTime*.012,uTime*.004);float d=n(p)*.55+n(p*2.1)*.3+n(p*4.2)*.15;float edge=1.-smoothstep(.18,.66,length((vUv-.5)*vec2(1.,1.2)));float a=smoothstep(.28,.72,d)*edge*uOpacity;if(a<.012)discard;gl_FragColor=vec4(uTint*(.78+d*.34),a);}`
+      });
+      const cloudGeometry = new THREE.SphereGeometry(1, 28, 18);
+      const cloudHeights = [7, 15, 23, 31, 39, 46];
+      cloudHeights.slice(0, isMobile ? 4 : 6).forEach((height, i) => {
+        const bank = new THREE.Group();
+        const tint = i % 2 ? 0x8293a5 : 0xa0adbb;
+        for (let puffIndex = 0; puffIndex < 5; puffIndex++) {
+          const puff = new THREE.Mesh(cloudGeometry, cloudShader());
+          puff.material.uniforms.uTint.value.set(tint);
+          puff.material.uniforms.uOpacity.value = reduced ? .28 : .5;
+          puff.scale.set(11 + (puffIndex % 3) * 4, 2.8 + (puffIndex % 2) * 1.7, 7 + (puffIndex % 2) * 3);
+          puff.position.set((puffIndex - 2) * 8.2, Math.sin(puffIndex * 2.1) * 1.3, (puffIndex % 2 ? 1 : -1) * 4);
+          bank.add(puff);
+        }
+        bank.position.set(i % 2 ? 2 : -3, height, -4 - (i % 3) * 8);
+        bank.userData.baseX = bank.position.x;
+        cloudField.add(bank);
+        cloudLayers.push(bank);
+      });
+
 
       const onPointer = (event) => {
         const rect = host.getBoundingClientRect();
@@ -219,11 +210,11 @@ export default function CinematicArrival() {
         const t = clock.getElapsedTime();
         pointer.x+=(pointer.tx-pointer.x)*.045;pointer.y+=(pointer.ty-pointer.y)*.045;
         liftProgress+=(scrollTarget-liftProgress)*(reduced?.14:.055);const lift=liftProgress*liftProgress*(3-2*liftProgress);root.style.setProperty('--lift-progress',lift.toFixed(3));window.__arrivalLiftProgress=lift;
-        camera.position.set(pointer.x*.35,5.4+lift*27.5,28-lift*1.5);camera.lookAt(0,7.5+lift*27.8,-18-lift*2.5);camera.rotation.z=pointer.x*.035;
-        setFloorLevel('LEVEL '+String(Math.round(lift*8)).padStart(2,'0'));
+        camera.position.set(pointer.x*.2,3.8+lift*48,27-lift*5);camera.lookAt(0,5.8+lift*46,-20-lift*7);camera.rotation.z=pointer.x*.035;
+        setFloorLevel('LEVEL '+String(Math.round(lift*12)).padStart(2,'0'));
         if(beam)beam.material.opacity=reduced?.095:.085+(Math.sin(t*1.25)+1)*.018;
         if(beamLight)beamLight.intensity=reduced?14:14+(Math.sin(t*1.25)+1)*3.2;
-        if(cloudField&&!reduced){cloudField.position.x=Math.sin(t*.035)*1.5;cloudLayers.forEach((bank,i)=>{bank.position.x=bank.userData.baseX+Math.sin(t*.08+i)*1.4;bank.children.forEach(p=>p.material.uniforms.uTime.value=t)})}
+        if(cloudField){cloudLayers.forEach((bank,i)=>{bank.position.x=bank.userData.baseX+(!reduced?Math.sin(t*.045+i)*1.8:0);bank.children.forEach(p=>p.material.uniforms.uTime.value=reduced?0:t)})}
         ships.forEach((ship) => {
           const u = ship.userData;
           ship.position.x = reduced ? u.baseX : ((u.baseX + t * u.speed + 8) % 16) - 8;
@@ -269,7 +260,7 @@ export default function CinematicArrival() {
     <section id="home" className="arrival" ref={section}>
       <div className="arrival-stage">
       <div className="arrival-world" ref={mount} aria-hidden="true" />
-      <div className="arrival-elevator-frame" aria-hidden="true"><span className="elevator-rail elevator-rail-left"/><span className="elevator-rail elevator-rail-right"/><span className="elevator-crossbar elevator-crossbar-top"/><span className="elevator-crossbar elevator-crossbar-bottom"/><span className="elevator-floor">{floorLevel}</span><span className="elevator-glass-shine"/></div>
+      <div className="arrival-elevator-frame" aria-hidden="true"><span className="elevator-rail elevator-rail-left"/><span className="elevator-rail elevator-rail-right"/><span className="elevator-floor">{floorLevel}</span><span className="elevator-glass-shine"/></div>
       {loadProgress < 100 && <div className="arrival-loading" role="status" aria-live="polite"><span>LOADING CITY</span><span>{loadProgress}%</span><i><b style={{width:`${loadProgress}%`}}/></i></div>}
       <div className="arrival-vignette" aria-hidden="true" />
       <div className="arrival-topline"><span>MK / DIGITAL SPACE</span><span className="arrival-live"><i /> SYSTEM ONLINE</span></div>
