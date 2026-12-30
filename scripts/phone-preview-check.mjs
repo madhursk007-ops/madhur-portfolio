@@ -7,7 +7,7 @@ const context = await browser.newContext({ viewport: { width: 390, height: 844 }
 const page = await context.newPage();
 const errors = [];
 page.on('console', message => { if (message.type() === 'error') errors.push('console: ' + message.text()); });
-page.on('pageerror', error => errors.push('pageerror: ' + error.message));
+page.on('pageerror', error => errors.push('pageerror: ' + (error.stack || error.message)));
 page.on('requestfailed', request => errors.push('requestfailed: ' + request.url() + ' — ' + (request.failure()?.errorText || 'unknown')));
 await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle', timeout: 60000 });
 await page.waitForFunction(() => window.__arrivalModelsLoaded === true, { timeout: 30000 }).catch(() => {});
