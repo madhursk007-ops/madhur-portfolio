@@ -34,7 +34,7 @@ function makeTextTargets(count) {
       }
     }
   }
-  return Array.from({ length: count }, (_, index) => points[index % points.length]);
+  return Array.from({ length: count }, (_, index) => points[Math.floor(index * points.length / count)]);
 }
 
 function ParticleField({ phase, travel, pointer, reduced, count }) {
@@ -83,6 +83,26 @@ function ParticleField({ phase, travel, pointer, reduced, count }) {
           z = burst[i][2] * (1 - eased) + targets[i][2] * eased;
           size = 0.012 + eased * 0.006;
         }
+      } else if (p < 1.36) {
+        // Let a short trail peel away from the assembled name instead of
+        // replacing the whole word with a dot in a single frame.
+        const t = Math.min(1, Math.max(0, (p - 1) / 0.36));
+        const eased = t * t * (3 - 2 * t);
+        if (i < 22) {
+          const startX = 2.45 * xScale;
+          const startY = -0.12;
+          const startZ = i === 0 ? 0.12 : -0.02 * i;
+          const startSize = i === 0 ? 0.095 : 0.045 * (1 - i / 23);
+          x = targets[i][0] + (startX - targets[i][0]) * eased;
+          y = targets[i][1] + (startY - targets[i][1]) * eased;
+          z = targets[i][2] + (startZ - targets[i][2]) * eased;
+          size = 0.018 + (startSize - 0.018) * eased;
+        } else {
+          x = targets[i][0];
+          y = targets[i][1];
+          z = targets[i][2];
+          size = 0.018 * (1 - eased);
+        }
       } else if (i < 22) {
         const t = journey;
         const dotX = (2.45 + t * 3.25) * xScale;
@@ -92,7 +112,7 @@ function ParticleField({ phase, travel, pointer, reduced, count }) {
         x = (2.45 + tailT * 3.25) * xScale;
         y = -0.12 + Math.sin(tailT * Math.PI) * 0.65;
         z = i === 0 ? 0.12 : -0.02 * i;
-        size = i === 0 ? 0.095 + Math.min(0.035, Math.abs(Math.sin(time * 7)) * 0.018) : 0.045 * (1 - i / 23);
+        size = i === 0 ? 0.095 + (reduced ? 0 : Math.min(0.035, Math.abs(Math.sin(time * 7)) * 0.018)) : 0.045 * (1 - i / 23);
         if (i === 0) { x = dotX; y = dotY; }
       } else {
         x = targets[i][0];
@@ -100,7 +120,7 @@ function ParticleField({ phase, travel, pointer, reduced, count }) {
         z = targets[i][2];
         size = 0.0001;
       }
-      if (p < 1 && pointer.current.active) {
+      if (pointer.current.active) {
         const dx = x - pointerX;
         const dy = y - pointerY;
         const distance = Math.sqrt(dx * dx + dy * dy);
@@ -192,7 +212,8 @@ export default function RequestJourney() {
       })
         .to(phase.current, { value: 0.16, duration: 0.8, ease: 'sine.inOut' })
         .to(phase.current, { value: 0.56, duration: 0.9, ease: 'power2.out' })
-        .to(phase.current, { value: 1, duration: 1.25, ease: 'power3.inOut' });
+        .to(phase.current, { value: 1, duration: 1.25, ease: 'power3.inOut' })
+        .to(phase.current, { value: 1.36, duration: 0.8, ease: 'power2.inOut' });
     }
 
     return () => {
