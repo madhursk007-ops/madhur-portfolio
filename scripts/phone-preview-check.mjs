@@ -33,6 +33,7 @@ const state = await page.evaluate(() => {
     webgl: (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })(),
     modelsLoaded: window.__arrivalModelsLoaded === true,
     modelCount: window.__arrivalModelCount || 0,
+    initError: window.__arrivalInitError || null,
     liftProgress: window.__arrivalLiftProgress || 0
   };
 });
