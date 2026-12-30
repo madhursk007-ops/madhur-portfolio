@@ -14,8 +14,8 @@ await page.waitForFunction(() => window.__arrivalModelsLoaded === true, { timeou
 await page.waitForTimeout(1200);
 await page.screenshot({ path: '/tmp/cinematic-arrival-phone.png', fullPage: false });
 const liftSamples = [];
-for (let i = 1; i <= 5; i++) { await page.evaluate((n) => window.scrollTo({ top: (document.querySelector('.arrival').offsetHeight - innerHeight) * n / 5, behavior: 'smooth' }), i); await page.waitForTimeout(2600); liftSamples.push(await page.evaluate(() => window.__arrivalLiftProgress || 0)); }
-for (let i = 4; i >= 0; i--) { await page.evaluate((n) => window.scrollTo({ top: (document.querySelector('.arrival').offsetHeight - innerHeight) * n / 5, behavior: 'smooth' }), i); await page.waitForTimeout(2600); }
+for (let i = 1; i <= 5; i++) { await page.evaluate((n) => window.scrollTo({ top: (document.querySelector('.arrival').offsetHeight - innerHeight) * n / 5, behavior: 'smooth' }), i); await page.waitForTimeout(4500); liftSamples.push(await page.evaluate(() => window.__arrivalLiftProgress || 0)); }
+for (let i = 4; i >= 0; i--) { await page.evaluate((n) => window.scrollTo({ top: (document.querySelector('.arrival').offsetHeight - innerHeight) * n / 5, behavior: 'smooth' }), i); await page.waitForTimeout(4500); }
 await page.waitForFunction(() => (window.__arrivalLiftProgress || 0) < 0.12, { timeout: 10000 });
 await page.waitForTimeout(400);
 const finalLiftProgress = await page.evaluate(() => window.__arrivalLiftProgress || 0);
