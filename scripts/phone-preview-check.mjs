@@ -15,8 +15,9 @@ await page.waitForTimeout(1200);
 await page.screenshot({ path: '/tmp/cinematic-arrival-phone.png', fullPage: false });
 const liftSamples = [];
 for (let i = 1; i <= 5; i++) { await page.evaluate((n) => window.scrollTo({ top: (document.querySelector('.arrival').offsetHeight - innerHeight) * n / 5, behavior: 'smooth' }), i); await page.waitForTimeout(1100); liftSamples.push(await page.evaluate(() => window.__arrivalLiftProgress || 0)); }
-await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-await page.waitForTimeout(1800);
+await page.evaluate(() => window.scrollTo(0, 0));
+await page.waitForFunction(() => (window.__arrivalLiftProgress || 0) < 0.12, { timeout: 10000 });
+await page.waitForTimeout(400);
 const finalLiftProgress = await page.evaluate(() => window.__arrivalLiftProgress || 0);
 const state = await page.evaluate(() => {
   const canvas = document.querySelector('.arrival-world canvas');
