@@ -1,0 +1,15 @@
+.request-journey{position:fixed;inset:0;z-index:110;overflow:hidden;pointer-events:none;background:#05080d;transition:z-index 0s linear 0s}
+.request-journey canvas{position:absolute!important;inset:0;width:100%!important;height:100%!important;display:block}
+.request-journey.is-loading{z-index:110;pointer-events:auto}
+.request-journey.is-ready{z-index:2;pointer-events:none;background:transparent}
+.request-loading{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#0b1720 0%,#05080d 65%);transition:opacity .75s ease,visibility .75s ease}
+.request-journey.is-ready .request-loading{opacity:0;visibility:hidden;pointer-events:none}
+.heartbeat-pixel{position:absolute;width:3px;height:3px;border-radius:50%;background:#f4fdff;box-shadow:0 0 9px 3px #46dfff,0 0 28px 9px #18a9d455;animation:heartbeat 1.05s ease-in-out infinite}
+.request-loading button{position:absolute;right:clamp(18px,4vw,54px);bottom:clamp(22px,5vh,48px);padding:11px 14px;border:1px solid #ffffff45;background:#07111acc;color:#d9faff;font:9px 'DM Mono',monospace;letter-spacing:.14em;cursor:pointer;pointer-events:auto}
+.request-loading button:focus-visible{outline:2px solid #42dfff;outline-offset:4px}
+.journey-noise{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.16;background-image:radial-gradient(#d8faff 0.55px,transparent .55px);background-size:5px 5px;mask-image:linear-gradient(transparent,#000 50%,transparent)}
+.journey-fallback{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 65% 50%,#0b2731,#05080d 58%)}
+.journey-fallback span{width:12px;height:12px;border-radius:50%;background:#f4fdff;box-shadow:0 0 12px 5px #42dfff,0 0 65px 20px #15bde044}
+@keyframes heartbeat{0%,100%{transform:scale(.75);opacity:.72}45%{transform:scale(1.8);opacity:1}}
+@media(max-width:700px){.request-loading button{font-size:8px;padding:10px 12px}.journey-noise{opacity:.1}}
+@media(prefers-reduced-motion:reduce){.heartbeat-pixel{animation:none}.request-loading{transition:none}.request-loading button{display:none}}
