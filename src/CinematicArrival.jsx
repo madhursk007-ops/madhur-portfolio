@@ -79,6 +79,7 @@ export default function CinematicArrival() {
         const centralBounds=new THREE.Box3().setFromObject(central),centralSize=new THREE.Vector3();centralBounds.getSize(centralSize);
         central.scale.setScalar(25/Math.max(centralSize.y,.001));
         const centralScaled=new THREE.Box3().setFromObject(central);central.position.set(0,-centralScaled.min.y,-42);skyline.add(central);
+        window.__arrivalModelsLoaded=true;window.__arrivalModelCount=valid.length;
         for(let i=0;i<(isMobile?18:30);i++){
           const side=i%2?1:-1, model=valid[i%valid.length].clone(true);
           model.traverse(o=>{if(!o.isMesh)return;o.castShadow=false;o.receiveShadow=false;const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if(!m)return;if('metalness'in m){m.metalness=Math.max(m.metalness||0,.42);m.roughness=Math.min(m.roughness??.8,.48)}if('emissive'in m){m.emissive=new THREE.Color(0x54230e);m.emissiveIntensity=Math.max(m.emissiveIntensity||0,.35)}m.needsUpdate=true})});
@@ -212,7 +213,7 @@ export default function CinematicArrival() {
         raf = requestAnimationFrame(animate);
         const t = clock.getElapsedTime();
         pointer.x+=(pointer.tx-pointer.x)*.045;pointer.y+=(pointer.ty-pointer.y)*.045;
-        liftProgress+=(scrollTarget-liftProgress)*(reduced?.14:.055);const lift=liftProgress*liftProgress*(3-2*liftProgress);root.style.setProperty('--lift-progress',lift.toFixed(3));
+        liftProgress+=(scrollTarget-liftProgress)*(reduced?.14:.055);const lift=liftProgress*liftProgress*(3-2*liftProgress);root.style.setProperty('--lift-progress',lift.toFixed(3));window.__arrivalLiftProgress=lift;
         camera.position.set(pointer.x*.35,5.4+lift*27.5,28-lift*13.5);camera.lookAt(0,7.5+lift*27.8,-18-lift*24);camera.rotation.z=pointer.x*.035;
         setFloorLevel('LEVEL '+String(Math.round(lift*8)).padStart(2,'0'));
         if(beam)beam.material.opacity=reduced?.095:.085+(Math.sin(t*1.25)+1)*.018;
