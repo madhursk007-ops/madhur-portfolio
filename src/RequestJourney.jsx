@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -38,6 +38,8 @@ function makeTextTargets(count) {
 }
 
 function ParticleField({ phase, travel, reduced, count }) {
+  const { size: viewport } = useThree();
+  const xScale = Math.min(1, Math.max(0.42, (viewport.width / viewport.height) / 1.6));
   const particles = useRef(null);
   const halo = useRef(null);
   const dummy = useMemo(() => new THREE.Object3D(), []);
@@ -64,25 +66,25 @@ function ParticleField({ phase, travel, reduced, count }) {
         } else if (p < 0.56) {
           const t = Math.min(1, (p - 0.16) / 0.4);
           const eased = t * t * (3 - 2 * t);
-          x = burst[i][0] * eased;
+          x = burst[i][0] * eased * xScale;
           y = burst[i][1] * eased;
           z = burst[i][2] * eased;
           size = 0.012 + Math.sin(t * Math.PI) * 0.018;
         } else {
           const t = Math.min(1, (p - 0.56) / 0.44);
           const eased = t * t * (3 - 2 * t);
-          x = burst[i][0] * (1 - eased) + targets[i][0] * eased;
+          x = (burst[i][0] * (1 - eased) + targets[i][0] * eased) * xScale;
           y = burst[i][1] * (1 - eased) + targets[i][1] * eased;
           z = burst[i][2] * (1 - eased) + targets[i][2] * eased;
           size = 0.012 + eased * 0.006;
         }
       } else if (i < 22) {
         const t = journey;
-        const dotX = 2.45 + t * 3.25;
+        const dotX = (2.45 + t * 3.25) * xScale;
         const dotY = -0.12 + Math.sin(t * Math.PI) * 0.65;
         const lag = i === 0 ? 0 : i * 0.035;
         const tailT = Math.max(0, t - lag);
-        x = 2.45 + tailT * 3.25;
+        x = (2.45 + tailT * 3.25) * xScale;
         y = -0.12 + Math.sin(tailT * Math.PI) * 0.65;
         z = i === 0 ? 0.12 : -0.02 * i;
         size = i === 0 ? 0.095 + Math.min(0.035, Math.abs(Math.sin(time * 7)) * 0.018) : 0.045 * (1 - i / 23);
@@ -101,7 +103,7 @@ function ParticleField({ phase, travel, reduced, count }) {
     particles.current.instanceMatrix.needsUpdate = true;
     if (halo.current) {
       const t = journey;
-      halo.current.position.set(2.45 + t * 3.25, -0.12 + Math.sin(t * Math.PI) * 0.65, 0);
+      halo.current.position.set((2.45 + t * 3.25) * xScale, -0.12 + Math.sin(t * Math.PI) * 0.65, 0);
       const visible = p >= 1 ? 1 : 0;
       const pulse = reduced ? 1 : 1 + Math.sin(time * 4.2) * 0.07;
       halo.current.scale.setScalar(visible * 0.31 * pulse);
@@ -118,7 +120,7 @@ function ParticleField({ phase, travel, reduced, count }) {
         <sphereGeometry args={[1, 16, 16]} />
         <meshBasicMaterial color="#35dfff" transparent opacity={0.2} depthWrite={false} />
       </mesh>
-      <mesh position={[5.72, 0.53, -0.3]} rotation={[0.35, 0.55, 0]}>
+      <mesh position={[5.72 * xScale, 0.53, -0.3]} rotation={[0.35, 0.55, 0]}>
         <boxGeometry args={[0.9, 0.9, 0.9]} />
         <meshBasicMaterial color="#37dfff" wireframe transparent opacity={0.34} />
       </mesh>
