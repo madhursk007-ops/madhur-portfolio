@@ -60,7 +60,9 @@ export default function CinematicArrival() {
       const ground = new THREE.Mesh(new THREE.PlaneGeometry(180,180),new THREE.MeshStandardMaterial({color:0x15100d,roughness:.48,metalness:.34}));
       ground.rotation.x=-Math.PI/2; ground.position.y=-.12; scene.add(ground);
       // Real CC0 GLB buildings from Quaternius Downtown City MegaKit.
-      const loader = new GLTFLoader();
+      const manager = new THREE.LoadingManager();
+      manager.onProgress = (_url, loaded, total) => setLoadProgress(Math.round(loaded / Math.max(total,1) * 100));
+      const loader = new GLTFLoader(manager);
       const modelUrls = [
         'https://raw.githubusercontent.com/anshaneja5/skyline-run/main/public/assets/models/b_small.glb',
         'https://raw.githubusercontent.com/anshaneja5/skyline-run/main/public/assets/models/b_medium.glb',
@@ -71,6 +73,11 @@ export default function CinematicArrival() {
         if(disposed)return;
         const valid=models.filter(Boolean);
         if(!valid.length){setLoadProgress(100);return;}
+        const central=valid[2].clone(true);
+        central.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false}});
+        const centralBounds=new THREE.Box3().setFromObject(central),centralSize=new THREE.Vector3();centralBounds.getSize(centralSize);
+        central.scale.setScalar(25/Math.max(centralSize.y,.001));
+        const centralScaled=new THREE.Box3().setFromObject(central);central.position.set(0,-centralScaled.min.y,-42);skyline.add(central);
         for(let i=0;i<30;i++){
           const side=i%2?1:-1, model=valid[i%valid.length].clone(true);
           model.traverse(o=>{if(!o.isMesh)return;o.castShadow=false;o.receiveShadow=false;const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if(!m)return;if('metalness'in m){m.metalness=Math.max(m.metalness||0,.42);m.roughness=Math.min(m.roughness??.8,.48)}if('emissive'in m){m.emissive=new THREE.Color(0x54230e);m.emissiveIntensity=Math.max(m.emissiveIntensity||0,.35)}m.needsUpdate=true})});
@@ -83,12 +90,6 @@ export default function CinematicArrival() {
         setLoadProgress(100);
       });
       // A tall spiked tower is the skyline's central silhouette and beam source.
-      const tower = new THREE.Mesh(new THREE.BoxGeometry(5.2, 24, 4.6), darkMat);
-      tower.position.set(0, 11.9, -42);
-      scene.add(tower);
-      const crown = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 2.5, 3.8, 5), buildingMat);
-      crown.position.set(0, 25.4, -42);
-      scene.add(crown);
       const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.32, 9, 8), new THREE.MeshStandardMaterial({ color: 0xffa64c, emissive: 0xff6a1a, emissiveIntensity: 2.1, metalness: 0.55 }));
       spire.position.set(0, 31.5, -42);
       scene.add(spire);
@@ -202,7 +203,7 @@ export default function CinematicArrival() {
         raf = requestAnimationFrame(animate);
         const t = clock.getElapsedTime();
         pointer.x+=(pointer.tx-pointer.x)*.045;pointer.y+=(pointer.ty-pointer.y)*.045;
-        liftProgress+=(scrollTarget-liftProgress)*(reduced?.14:.055);const lift=liftProgress*liftProgress*(3-2*liftProgress);
+        liftProgress+=(scrollTarget-liftProgress)*(reduced?.14:.055);const lift=liftProgress*liftProgress*(3-2*liftProgress);root.style.setProperty('--lift-progress',lift.toFixed(3));
         camera.position.set(pointer.x*.35,5.4+lift*27.5,28-lift*13.5);camera.lookAt(0,7.5+lift*27.8,-18-lift*24);camera.rotation.z=pointer.x*.035;
         setFloorLevel('LEVEL '+String(Math.round(lift*8)).padStart(2,'0'));
         if(beam)beam.material.opacity=reduced?.095:.085+(Math.sin(t*1.25)+1)*.018;
@@ -251,7 +252,7 @@ export default function CinematicArrival() {
       <div className="arrival-stage">
       <div className="arrival-world" ref={mount} aria-hidden="true" />
       <div className="arrival-elevator-frame" aria-hidden="true"><span className="elevator-rail elevator-rail-left"/><span className="elevator-rail elevator-rail-right"/><span className="elevator-crossbar elevator-crossbar-top"/><span className="elevator-crossbar elevator-crossbar-bottom"/><span className="elevator-floor">{floorLevel}</span><span className="elevator-glass-shine"/></div>
-      <div className="arrival-loading" role="status" aria-live="polite"><span>LOADING CITY</span><span>{loadProgress}%</span><i><b style={{width:`${loadProgress}%`}}/></i></div>
+      {loadProgress < 100 && <div className="arrival-loading" role="status" aria-live="polite"><span>LOADING CITY</span><span>{loadProgress}%</span><i><b style={{width:`${loadProgress}%`}}/></i></div>}
       <div className="arrival-vignette" aria-hidden="true" />
       <div className="arrival-topline"><span>MK / DIGITAL SPACE</span><span className="arrival-live"><i /> SYSTEM ONLINE</span></div>
       <button className="arrival-menu-toggle" type="button" aria-label="Open menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>☰</button>
