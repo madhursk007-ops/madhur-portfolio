@@ -26,7 +26,7 @@ export default function CinematicArrival() {
       scene.fog = new THREE.FogExp2(0x100d09, 0.027);
       camera = new THREE.PerspectiveCamera(48, 1, 0.1, 180);
       camera.position.set(0, 5.4, 28);
-      camera.lookAt(0, 4, 0);
+      camera.lookAt(0, 7.5, -18);
 
       renderer = new THREE.WebGLRenderer({
         alpha: false,
@@ -64,7 +64,7 @@ export default function CinematicArrival() {
       scene.add(skyline);
       for (let side = 0; side < 2; side++) {
         for (let i = 0; i < 27; i++) {
-          const z = -30 + i * 2.05;
+          const z = -50 + i * 1.6;
           const x = (side ? 1 : -1) * (7.8 + (i % 5) * 1.45);
           const h = 3.5 + ((i * 17) % 11) * 1.12;
           const w = 1.2 + (i % 3) * 0.42;
@@ -87,17 +87,17 @@ export default function CinematicArrival() {
 
       // Central distant tower anchors the beam and creates the first focal point.
       const tower = new THREE.Mesh(new THREE.BoxGeometry(4.1, 19, 3.8), darkMat);
-      tower.position.set(0, 9.4, -26);
+      tower.position.set(0, 9.4, -38);
       scene.add(tower);
       const crown = new THREE.Mesh(new THREE.BoxGeometry(2.1, 2.2, 2.1), buildingMat);
-      crown.position.set(0, 19.7, -26);
+      crown.position.set(0, 19.7, -38);
       scene.add(crown);
 
       beam = new THREE.Mesh(
         new THREE.CylinderGeometry(0.16, 3.1, 23, 24, 1, true),
         new THREE.MeshBasicMaterial({ color: 0xffb45d, transparent: true, opacity: 0.105, side: THREE.DoubleSide, depthWrite: false })
       );
-      beam.position.set(0, 12.8, -26);
+      beam.position.set(0, 12.8, -38);
       scene.add(beam);
       const beamCore = new THREE.Mesh(
         new THREE.CylinderGeometry(0.045, 0.42, 22.8, 12, 1, true),
@@ -106,7 +106,7 @@ export default function CinematicArrival() {
       beamCore.position.copy(beam.position);
       scene.add(beamCore);
       beamLight = new THREE.PointLight(0xffa34d, 18, 38, 2);
-      beamLight.position.set(0, 13, -24);
+      beamLight.position.set(0, 13, -36);
       scene.add(beamLight);
 
       // Fog is a small point cloud, not a texture or backdrop image.
@@ -117,7 +117,7 @@ export default function CinematicArrival() {
       for (let i = 0; i < fogCount; i++) {
         fogPositions[i * 3] = (Math.random() - 0.5) * 34;
         fogPositions[i * 3 + 1] = 0.3 + Math.random() * 8;
-        fogPositions[i * 3 + 2] = -34 + Math.random() * 45;
+        fogPositions[i * 3 + 2] = -50 + Math.random() * 45;
         fogSizes[i] = 0.8 + Math.random() * 2.4;
       }
       fogGeometry.setAttribute('position', new THREE.BufferAttribute(fogPositions, 3));
@@ -143,7 +143,7 @@ export default function CinematicArrival() {
         const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 5), glowMat);
         lamp.position.x = 0.76;
         ship.add(lamp);
-        ship.position.set((i % 2 ? 1 : -1) * (4 + i * 1.6), 7 + (i % 3) * 2.2, -12 - i * 7);
+        ship.position.set((i % 2 ? 1 : -1) * (4 + i * 1.6), 7 + (i % 3) * 2.2, -22 - i * 7);
         ship.userData = { baseX: ship.position.x, baseY: ship.position.y, phase: i * 1.7, speed: 0.34 + i * 0.055 };
         shipGroup.add(ship);
         ships.push(ship);
@@ -176,7 +176,7 @@ export default function CinematicArrival() {
         const progress = THREE.MathUtils.clamp(-rect.top / Math.max(root.offsetHeight - innerHeight, 1), 0, 1);
         camera.position.z = 28 - progress * 9.5;
         camera.position.y = 5.4 + progress * 2.2;
-        camera.lookAt(0, 4.2 + progress * 1.7, -4 - progress * 8);
+        camera.lookAt(0, 7.5 + progress * 1.2, -18 - progress * 8);
       };
       window.addEventListener('scroll', updateScroll, { passive: true });
       updateScroll();
