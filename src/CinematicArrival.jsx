@@ -158,10 +158,10 @@ export default function CinematicArrival() {
       for(let i=0;i<(isMobile?3:5);i++){
         const bank=new THREE.Group();
         const puff=new THREE.Mesh(cloudGeometry,cloudShader());
-        puff.material.uniforms.uTint.value.set(i<2?0x986452:0xc18d72);
-        puff.material.uniforms.uOpacity.value=reduced?.36:.56;
+        puff.material.uniforms.uTint.value.set(i<2?0xb17a63:0xd3a38a);
+        puff.material.uniforms.uOpacity.value=reduced?.48:.68;
         puff.scale.set(20,3.6,10);
-        bank.add(puff);bank.position.set(i%2?2:-2,12+i*7.5,-32-(i%3)*5);bank.userData.baseX=bank.position.x;cloudField.add(bank);cloudLayers.push(bank);
+        bank.add(puff);bank.position.set(i%2?2:-2,10+i*7.5,10-(i%3)*12);bank.userData.baseX=bank.position.x;cloudField.add(bank);cloudLayers.push(bank);
       }
       // Three simple silhouettes read as flying craft without expensive models.
       shipGroup = new THREE.Group();
@@ -219,7 +219,7 @@ export default function CinematicArrival() {
         const t = clock.getElapsedTime();
         pointer.x+=(pointer.tx-pointer.x)*.045;pointer.y+=(pointer.ty-pointer.y)*.045;
         liftProgress+=(scrollTarget-liftProgress)*(reduced?.14:.055);const lift=liftProgress*liftProgress*(3-2*liftProgress);root.style.setProperty('--lift-progress',lift.toFixed(3));window.__arrivalLiftProgress=lift;
-        camera.position.set(pointer.x*.35,5.4+lift*27.5,28-lift*13.5);camera.lookAt(0,7.5+lift*27.8,-18-lift*24);camera.rotation.z=pointer.x*.035;
+        camera.position.set(pointer.x*.35,5.4+lift*27.5,28-lift*1.5);camera.lookAt(0,7.5+lift*27.8,-18-lift*2.5);camera.rotation.z=pointer.x*.035;
         setFloorLevel('LEVEL '+String(Math.round(lift*8)).padStart(2,'0'));
         if(beam)beam.material.opacity=reduced?.095:.085+(Math.sin(t*1.25)+1)*.018;
         if(beamLight)beamLight.intensity=reduced?14:14+(Math.sin(t*1.25)+1)*3.2;
