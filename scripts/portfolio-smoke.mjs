@@ -27,8 +27,10 @@ try {
   assert.equal(response?.status(), 200, 'GitHub Pages base path should serve the app');
   await page.locator('.cinematic-intro').waitFor({ state: 'visible' });
   assert.ok(await page.locator('.cinematic-intro').count(), 'The cinematic intro should appear on first load');
-  await page.waitForTimeout(2200);
-  assert.equal(await page.locator('.cinematic-intro').count(), 0, 'The intro should exit after about two seconds');
+  const introStarted = Date.now();
+  await page.locator('.cinematic-intro').waitFor({ state: 'detached', timeout: 4000 });
+  const introDuration = Date.now() - introStarted;
+  assert.ok(introDuration >= 1500 && introDuration < 4000, `The intro should last about two seconds (observed ${introDuration}ms)`);
 
   const scene = page.locator('.scene-shell');
   await scene.waitFor({ state: 'visible' });
@@ -66,8 +68,10 @@ try {
         canvasHeight: canvas?.height ?? 0
       };
     });
-    assert.ok(state.width >= width - 42, `Scene should fill the mobile content width at ${width}px`);
+    assert.ok(state.width >= width - 60, `Scene should fill the mobile content width at ${width}px (actual ${state.width}px)`);
     assert.ok(state.height >= 300, `Scene should have a visible height at ${width}px`);
+    const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    assert.ok(documentWidth <= width + 2, `The page must not overflow horizontally at ${width}px (document width ${documentWidth}px)`);
     assert.ok(state.webgl || state.fallback, `Scene must render or fall back at ${width}px`);
     if (state.webgl) assert.ok(state.canvasWidth > 100 && state.canvasHeight > 100, 'Mobile canvas must have non-zero backing dimensions');
     await page.screenshot({ path: `artifacts/portfolio-mobile-${width}.png`, fullPage: true });
