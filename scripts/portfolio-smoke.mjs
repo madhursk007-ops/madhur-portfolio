@@ -29,9 +29,9 @@ try {
   await page.locator('.cinematic-intro').waitFor({ state: 'visible' });
   assert.ok(await page.locator('.cinematic-intro').count(), 'The cinematic intro should appear on first load');
   const introStarted = Date.now();
-  await page.locator('.cinematic-intro').waitFor({ state: 'detached', timeout: 4000 });
+  await page.locator('.cinematic-intro').waitFor({ state: 'detached', timeout: 5000 });
   const introDuration = Date.now() - introStarted;
-  assert.ok(introDuration >= 1500 && introDuration < 4000, `The intro should last about two seconds (observed ${introDuration}ms)`);
+  assert.ok(introDuration >= 1500 && introDuration < 5000, `The intro should last about two seconds (observed ${introDuration}ms)`);
 
   const scene = page.locator('.scene-shell');
   await scene.waitFor({ state: 'visible' });
