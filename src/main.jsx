@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import * as THREE from 'three';
 import './editorial.css';
+import './style.css';
 
 const projects = [
   {n:'01',type:'FULL-STACK WEB APPLICATION',tag:'MOVIE DISCOVERY',name:'MADHURPLAY',desc:'A movie discovery platform with search, genre browsing, details, trailers, authentication and personal watchlists. React/Vite frontend with a FastAPI backend.',stack:'REACT · VITE · PYTHON · FASTAPI · TMDB',live:'https://madhurplay-live.onrender.com',source:'https://github.com/madhursk007-ops/MADHURPLAY'},
@@ -20,61 +21,250 @@ const projects = [
 
 function Scene3D(){
   const mount=useRef(null);
+  const shell=useRef(null);
+
   useEffect(()=>{
     const host=mount.current;
-    if(!host)return;
-    let renderer,frame,observer;
-    let scene,camera,core,wire,ringA,ringB,stars,starGeo;
-    let disposed=false;
+    const frameShell=shell.current;
+    if(!host||!frameShell)return undefined;
+
+    const reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false;
+    const isSmallScreen=window.matchMedia?.('(max-width: 760px)').matches??false;
+    let renderer=null,scene=null,camera=null,observer=null,resizeObserver=null,frame=0;
+    let disposed=false,visible=!document.hidden,scrollProgress=0,lastRender=0;
+    let resizeHandler=null,scrollHandler=null,pointerMoveHandler=null,pointerLeaveHandler=null,visibilityHandler=null;
+    const pointer={x:0,y:0,targetX:0,targetY:0,hover:0,targetHover:0};
+
+    const disposeScene=()=>{
+      if(scene)scene.traverse(object=>{
+        object.geometry?.dispose?.();
+        if(object.material){
+          const materials=Array.isArray(object.material)?object.material:[object.material];
+          materials.forEach(material=>material.dispose?.());
+        }
+      });
+      if(renderer){
+        renderer.domElement.removeEventListener('webglcontextlost',onContextLost);
+        renderer.dispose();
+        renderer.domElement.remove();
+        renderer=null;
+      }
+    };
+    const showFallback=()=>{
+      if(disposed)return;
+      cancelAnimationFrame(frame);
+      frame=0;
+      frameShell.classList.remove('is-webgl');
+      frameShell.classList.add('has-fallback');
+      disposeScene();
+    };
+    const onContextLost=event=>{
+      event.preventDefault();
+      showFallback();
+    };
+
     try{
-      scene=new THREE.Scene();
-      camera=new THREE.PerspectiveCamera(38,1,.1,100);
-      camera.position.set(0,0,9);
-      renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));
-      renderer.setSize(host.clientWidth,host.clientHeight);
+      renderer=new THREE.WebGLRenderer({
+        alpha:true,
+        antialias:!isSmallScreen,
+        powerPreference:'low-power',
+        failIfMajorPerformanceCaveat:false
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,isSmallScreen?1.2:1.5));
       renderer.outputColorSpace=THREE.SRGBColorSpace;
       renderer.toneMapping=THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure=1.15;
-      host.appendChild(renderer.domElement);
-      scene.add(new THREE.AmbientLight(0xffffff,.75));
-      const key=new THREE.PointLight(0xd7ff54,34,18);key.position.set(3,3,4);scene.add(key);
-      const rim=new THREE.PointLight(0x7b8cff,22,16);rim.position.set(-4,-2,2);scene.add(rim);
-      const geometry=new THREE.IcosahedronGeometry(1.45,5);
-      const material=new THREE.MeshPhysicalMaterial({color:0xcaff45,metalness:.62,roughness:.19,transmission:.12,thickness:1.4,clearcoat:1,clearcoatRoughness:.12,flatShading:false});
-      core=new THREE.Mesh(geometry,material);scene.add(core);
-      wire=new THREE.Mesh(new THREE.IcosahedronGeometry(1.58,2),new THREE.MeshBasicMaterial({color:0xe5ff9b,wireframe:true,transparent:true,opacity:.22}));scene.add(wire);
-      ringA=new THREE.Mesh(new THREE.TorusGeometry(2.25,.009,8,220),new THREE.MeshBasicMaterial({color:0xcaff45,transparent:true,opacity:.8}));ringA.rotation.set(1.15,.25,.1);scene.add(ringA);
-      ringB=new THREE.Mesh(new THREE.TorusGeometry(2.7,.006,8,220),new THREE.MeshBasicMaterial({color:0x8798ff,transparent:true,opacity:.62}));ringB.rotation.set(.65,-.8,.45);scene.add(ringB);
-      const count=900;starGeo=new THREE.BufferGeometry();const positions=new Float32Array(count*3);
-      for(let i=0;i<count;i++){const radius=2.8+Math.random()*5.5;const theta=Math.random()*Math.PI*2;const phi=Math.acos(2*Math.random()-1);positions[i*3]=radius*Math.sin(phi)*Math.cos(theta);positions[i*3+1]=radius*Math.sin(phi)*Math.sin(theta);positions[i*3+2]=radius*Math.cos(phi);}
-      starGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
-      stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xdde8cf,size:.018,transparent:true,opacity:.72,sizeAttenuation:true}));scene.add(stars);
-      const resize=()=>{if(!renderer||disposed)return;const w=Math.max(host.clientWidth,1),h=Math.max(host.clientHeight,1);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);};
-      observer=new ResizeObserver(resize);observer.observe(host);resize();
-      const pointer={x:0,y:0,tx:0,ty:0};
-      const move=e=>{const rect=host.getBoundingClientRect();pointer.tx=((e.clientX-rect.left)/rect.width-.5)*.8;pointer.ty=((e.clientY-rect.top)/rect.height-.5)*.55;};
-      host.addEventListener('pointermove',move,{passive:true});
-      const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const clock=new THREE.Clock();
-      const render=()=>{
-        if(disposed)return;
-        frame=requestAnimationFrame(render);
-        const t=clock.getElapsedTime();
-        pointer.x+=(pointer.tx-pointer.x)*.035;pointer.y+=(pointer.ty-pointer.y)*.035;
-        core.rotation.y=t*.12+pointer.x*.35;core.rotation.x=Math.sin(t*.18)*.12+pointer.y*.25;
-        wire.rotation.copy(core.rotation);wire.rotation.y-=t*.035;
-        ringA.rotation.z=t*(reduced?0:.11);ringB.rotation.x=.65+Math.sin(t*.2)*.08;ringB.rotation.z=-.8-t*(reduced?0:.08);
-        stars.rotation.y=t*(reduced?0:.009);stars.rotation.x=Math.sin(t*.08)*.04;
-        camera.position.x=pointer.x*.5;camera.position.y=-pointer.y*.4;camera.lookAt(0,0,0);
-        if(!reduced){core.position.y=Math.sin(t*.55)*.09;wire.position.y=core.position.y;}
-        renderer.render(scene,camera);
+      renderer.toneMappingExposure=1.1;
+      renderer.setClearColor(0x000000,0);
+      renderer.domElement.setAttribute('aria-hidden','true');
+      renderer.domElement.addEventListener('webglcontextlost',onContextLost,false);
+      host.replaceChildren(renderer.domElement);
+
+      scene=new THREE.Scene();
+      camera=new THREE.PerspectiveCamera(38,1,.1,100);
+      camera.position.set(0,0,9.2);
+
+      scene.add(new THREE.AmbientLight(0xffffff,.9));
+      const keyLight=new THREE.PointLight(0xd7ff54,28,20);
+      keyLight.position.set(3,3,4);
+      scene.add(keyLight);
+      const rimLight=new THREE.PointLight(0x7b8cff,18,18);
+      rimLight.position.set(-4,-2,2);
+      scene.add(rimLight);
+
+      const objectGroup=new THREE.Group();
+      scene.add(objectGroup);
+      const coreGeometry=new THREE.IcosahedronGeometry(1.42,4);
+      const coreMaterial=new THREE.MeshStandardMaterial({
+        color:0xcaff45,metalness:.58,roughness:.24,emissive:0x18220a,emissiveIntensity:.28
+      });
+      const core=new THREE.Mesh(coreGeometry,coreMaterial);
+      objectGroup.add(core);
+
+      const wireGeometry=new THREE.IcosahedronGeometry(1.56,2);
+      const wireMaterial=new THREE.MeshBasicMaterial({
+        color:0xe5ff9b,wireframe:true,transparent:true,opacity:.2
+      });
+      const wire=new THREE.Mesh(wireGeometry,wireMaterial);
+      objectGroup.add(wire);
+
+      const ringA=new THREE.Mesh(
+        new THREE.TorusGeometry(2.18,.012,8,160),
+        new THREE.MeshBasicMaterial({color:0xcaff45,transparent:true,opacity:.72})
+      );
+      ringA.rotation.set(1.15,.25,.1);
+      objectGroup.add(ringA);
+      const ringB=new THREE.Mesh(
+        new THREE.TorusGeometry(2.58,.008,8,160),
+        new THREE.MeshBasicMaterial({color:0x8798ff,transparent:true,opacity:.55})
+      );
+      ringB.rotation.set(.65,-.8,.45);
+      objectGroup.add(ringB);
+
+      const count=isSmallScreen?260:620;
+      const starGeometry=new THREE.BufferGeometry();
+      const positions=new Float32Array(count*3);
+      for(let i=0;i<count;i++){
+        const radius=2.8+Math.random()*5;
+        const theta=Math.random()*Math.PI*2;
+        const phi=Math.acos(2*Math.random()-1);
+        positions[i*3]=radius*Math.sin(phi)*Math.cos(theta);
+        positions[i*3+1]=radius*Math.sin(phi)*Math.sin(theta);
+        positions[i*3+2]=radius*Math.cos(phi);
+      }
+      starGeometry.setAttribute('position',new THREE.BufferAttribute(positions,3));
+      const stars=new THREE.Points(
+        starGeometry,
+        new THREE.PointsMaterial({color:0xdde8cf,size:isSmallScreen ? .025 : .018,transparent:true,opacity:.7})
+      );
+      scene.add(stars);
+
+      const resize=resizeHandler=()=>{
+        if(disposed||!renderer)return;
+        const width=Math.max(host.clientWidth,1);
+        const height=Math.max(host.clientHeight,1);
+        camera.aspect=width/height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(width,height,false);
+        if(reducedMotion&&visible)draw(performance.now());
       };
-      render();
-      return()=>{disposed=true;cancelAnimationFrame(frame);observer?.disconnect();host.removeEventListener('pointermove',move);geometry.dispose();material.dispose();renderer?.dispose();renderer?.domElement.remove();wire?.geometry.dispose();wire?.material.dispose();ringA?.geometry.dispose();ringA?.material.dispose();ringB?.geometry.dispose();ringB?.material.dispose();starGeo?.dispose();stars?.material.dispose();};
-    }catch(error){console.warn('3D scene unavailable; using CSS fallback.',error);if(renderer){renderer.dispose();renderer.domElement.remove();}}
+      if('ResizeObserver' in window){
+        resizeObserver=new ResizeObserver(resize);
+        resizeObserver.observe(frameShell);
+      }else{
+        window.addEventListener('resize',resize,{passive:true});
+      }
+      const updateScroll=scrollHandler=()=>{
+        if(reducedMotion)return;
+        const rect=frameShell.getBoundingClientRect();
+        scrollProgress=Math.max(0,Math.min(1,-rect.top/Math.max(rect.height,1)));
+      };
+      const onPointerMove=pointerMoveHandler=event=>{
+        if(reducedMotion)return;
+        const rect=frameShell.getBoundingClientRect();
+        if(!rect.width||!rect.height)return;
+        pointer.targetX=((event.clientX-rect.left)/rect.width-.5)*.7;
+        pointer.targetY=((event.clientY-rect.top)/rect.height-.5)*.5;
+        pointer.targetHover=1;
+      };
+      const onPointerLeave=pointerLeaveHandler=()=>{
+        pointer.targetX=0;
+        pointer.targetY=0;
+        pointer.targetHover=0;
+      };
+      const onVisibility=visibilityHandler=()=>{
+        visible=!document.hidden;
+        if(!visible){cancelAnimationFrame(frame);frame=0;}
+        else start();
+      };
+
+      const draw=timestamp=>{
+        if(disposed||!renderer||!visible)return;
+        if(isSmallScreen&&!reducedMotion&&timestamp-lastRender<32){
+          frame=requestAnimationFrame(draw);
+          return;
+        }
+        lastRender=timestamp;
+        const time=timestamp*.001;
+        if(!reducedMotion){
+          pointer.x+=(pointer.targetX-pointer.x)*.055;
+          pointer.y+=(pointer.targetY-pointer.y)*.055;
+          pointer.hover+=(pointer.targetHover-pointer.hover)*.08;
+          objectGroup.rotation.y=time*.12+pointer.x*.35+scrollProgress*.42;
+          objectGroup.rotation.x=Math.sin(time*.18)*.08+pointer.y*.24+scrollProgress*.2;
+          objectGroup.position.y=Math.sin(time*.55)*.07-scrollProgress*.32;
+          const scale=1+pointer.hover*.025-scrollProgress*.12;
+          objectGroup.scale.setScalar(scale);
+          ringA.rotation.z=1.15+time*.09+scrollProgress*.3;
+          ringB.rotation.z=-.8-time*.065-scrollProgress*.2;
+          stars.rotation.y=time*.008;
+        }
+        camera.position.x=pointer.x*.42;
+        camera.position.y=-pointer.y*.3;
+        camera.lookAt(0,0,0);
+        renderer.render(scene,camera);
+        frameShell.classList.add('is-webgl');
+        frameShell.classList.remove('has-fallback');
+        if(!reducedMotion)frame=requestAnimationFrame(draw);
+      };
+      const start=()=>{
+        if(disposed||!visible||frame)return;
+        draw(performance.now());
+      };
+      resize();
+
+      frameShell.classList.remove('has-fallback');
+      frameShell.addEventListener('pointermove',onPointerMove,{passive:true});
+      frameShell.addEventListener('pointerleave',onPointerLeave,{passive:true});
+      window.addEventListener('scroll',updateScroll,{passive:true});
+      document.addEventListener('visibilitychange',onVisibility);
+      if('IntersectionObserver' in window){
+        observer=new IntersectionObserver(([entry])=>{
+          visible=entry.isIntersecting&&!document.hidden;
+          if(!visible){cancelAnimationFrame(frame);frame=0;}
+          else start();
+        },{threshold:.01,rootMargin:'80px'});
+        observer.observe(frameShell);
+      }
+      updateScroll();
+      start();
+
+      return ()=>{
+        disposed=true;
+        cancelAnimationFrame(frame);
+        observer?.disconnect();
+        resizeObserver?.disconnect();
+        if(!resizeObserver)window.removeEventListener('resize',resizeHandler);
+        frameShell.removeEventListener('pointermove',pointerMoveHandler);
+        frameShell.removeEventListener('pointerleave',pointerLeaveHandler);
+        window.removeEventListener('scroll',scrollHandler);
+        document.removeEventListener('visibilitychange',visibilityHandler);
+        frameShell.classList.remove('is-webgl');
+        disposeScene();
+      };
+    }catch(error){
+      console.warn('Three.js hero initialization failed; showing the CSS fallback.',error);
+      showFallback();
+      return ()=>{
+        disposed=true;
+        observer?.disconnect();
+        resizeObserver?.disconnect();
+        window.removeEventListener('resize',resizeHandler);
+        window.removeEventListener('scroll',scrollHandler);
+        document.removeEventListener('visibilitychange',visibilityHandler);
+        frameShell.removeEventListener('pointermove',pointerMoveHandler);
+        frameShell.removeEventListener('pointerleave',pointerLeaveHandler);
+        disposeScene();
+      };
+    }
   },[]);
-  return <div className="scene-shell"><div className="scene-fallback" aria-hidden="true"><div className="fallback-orb"/></div><div className="scene-canvas" ref={mount} aria-hidden="true"/><div className="scene-hud hud-top"><span>MK / DIGITAL SPACE</span><span><i/> SYSTEM ONLINE</span></div><div className="scene-hud hud-bottom"><span>01 — ENGINEERING</span><span>ROTATE / EXPLORE</span></div><span className="scene-index">BACKEND / SYSTEMS</span></div>;
+
+  return <div className="scene-shell" ref={shell}>
+    <div className="scene-fallback" aria-hidden="true"><div className="fallback-orb"/></div>
+    <div className="scene-canvas" ref={mount} aria-hidden="true"/>
+    <div className="scene-hud hud-top"><span>MK / DIGITAL SPACE</span><span><i/> SYSTEM ONLINE</span></div>
+    <div className="scene-hud hud-bottom"><span>01 — ENGINEERING</span><span>ROTATE / EXPLORE</span></div>
+    <span className="scene-index">BACKEND / SYSTEMS</span>
+  </div>;
 }
 
 function Navbar(){
@@ -92,5 +282,26 @@ function Skills(){return <section className="section skills-section"><div classN
 function Projects(){const[filter,setFilter]=useState('ALL');const filters=['ALL','APPLICATIONS','BACKEND','TOOLS'];const filtered=projects.filter(p=>filter==='ALL'||(filter==='APPLICATIONS'?/FULL-STACK|MARKETPLACE|PRODUCTIVITY/.test(p.type):filter==='BACKEND'?/BACKEND|API|MACHINE LEARNING/.test(p.type):/TOOLING|OPERATIONS|JAVA|SERVICE MANAGEMENT|FLEET|ENTERPRISE/.test(p.type)));return <section id="work" className="section work-section"><div className="container"><SectionHead number="03" label="SELECTED WORK" title="Made to " accent="be useful." copy="A selection of applications, APIs and engineering experiments built around practical problems."/><div className="work-toolbar"><div className="filters" role="group" aria-label="Filter projects">{filters.map(f=><button key={f} className={filter===f?'active':''} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f}</button>)}</div><span>{String(filtered.length).padStart(2,'0')} / 12 PROJECTS</span></div><div className="project-list">{filtered.map((p)=><article className="project-card" key={p.n}><div className="project-number"><span>{p.n}</span><i>{p.type}</i></div><div className="project-main"><div className="project-meta">{p.tag}<span>SELECTED BUILD</span></div><h3>{p.name}</h3><p>{p.desc}</p><div className="project-bottom"><span>{p.stack}</span><div className="project-links">{p.live&&<a href={p.live} target={p.live.startsWith('http')?'_blank':undefined} rel={p.live.startsWith('http')?'noreferrer':undefined}>LIVE / DETAILS ↗</a>}{p.source&&<a href={p.source} target="_blank" rel="noreferrer">SOURCE ↗</a>}</div></div></div><div className="project-arrow">↗</div></article>)}</div></div></section>}
 function Experience(){const rows=[['JUN — AUG 2023 / 2 MONTHS','Full-Stack Development Intern','UILATECH LLP','Responsive web interfaces, frontend/backend integration, database integration, API development, debugging and testing.'],['JAN — APR 2024 / 4 MONTHS','Internship Trainee — Cybersecurity','WINSUN GLOBAL TECH','Network security fundamentals, vulnerability assessment, security monitoring and risk analysis.'],['2024 — JUL 2027','B.E. Information Science & Engineering','Bapuji Institute of Engineering and Technology, Davangere','Expected graduation: July 2027.']];return <section id="experience" className="section experience-section"><div className="container"><SectionHead number="04" label="THE ROAD SO FAR" title="Experience & " accent="education." copy="Learning through internships, coursework and building things hands-on."/><div className="timeline">{rows.map(([date,title,place,desc],i)=><article key={title}><span className="timeline-no">0{i+1}</span><div className="timeline-date">{date}</div><div className="timeline-content"><h3>{title}</h3><p>{place}</p><small>{desc}</small></div><span className="timeline-mark">↗</span></article>)}</div></div></section>}
 function Contact(){return <section id="contact" className="contact-section"><div className="container"><div className="contact-top"><span>05 / YOUR TURN</span><span>LET'S MAKE SOMETHING USEFUL</span></div><div className="contact-layout"><div><h2>Have a good<br/>problem?<br/><em>Let's build.</em></h2><p>Open to paid software engineering internships and entry-level roles. Based in Karnataka, India; available for onsite or hybrid opportunities and open to relocation. International roles require appropriate work authorisation.</p></div><div className="contact-card"><span>START A CONVERSATION</span><a className="contact-email" href="mailto:madhursk007@gmail.com">madhursk007@gmail.com ↗</a><div className="contact-socials"><a href="https://www.linkedin.com/in/madhur-khadabadi-81b9a63a8/" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="https://github.com/madhursk007-ops" target="_blank" rel="noreferrer">GITHUB ↗</a><a href={import.meta.env.BASE_URL+'CV.html'} target="_blank" rel="noreferrer">RESUME ↗</a></div><div className="contact-availability"><i/> CURRENTLY OPEN TO OPPORTUNITIES</div></div></div><div className="contact-end"><span>MK. / MADHUR KHADABADI</span><a href="#home">BACK TO TOP ↑</a><span>DESIGNED & BUILT WITH INTENT</span></div></div></section>}
-function App(){return <><Progress/><Navbar/><main><Hero/><Ticker/><About/><Skills/><Projects/><Experience/><Contact/></main></>}
+function App(){
+  const [introDone,setIntroDone]=useState(()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false);
+  useEffect(()=>{
+    if(introDone)return undefined;
+    const timer=window.setTimeout(()=>setIntroDone(true),2150);
+    return ()=>window.clearTimeout(timer);
+  },[introDone]);
+  const finishIntro=event=>{
+    if(event.target===event.currentTarget)setIntroDone(true);
+  };
+  return <>
+    <div className={introDone?'site-frame intro-ready':'site-frame intro-pending'}>
+      <Progress/><Navbar/>
+      <main><Hero/><Ticker/><About/><Skills/><Projects/><Experience/><Contact/></main>
+    </div>
+    {!introDone&&<div className="cinematic-intro" role="status" aria-label="Loading Madhur's portfolio" onAnimationEnd={finishIntro}>
+      <div className="intro-logo" aria-hidden="true">MK<span>.</span></div>
+      <p>ENGINEERING / DIGITAL EXPERIENCE</p>
+      <span className="intro-loading">INITIALIZING</span>
+    </div>}
+  </>;
+}
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
