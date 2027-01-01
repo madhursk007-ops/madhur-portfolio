@@ -284,6 +284,11 @@ function Experience(){const rows=[['JUN — AUG 2023 / 2 MONTHS','Full-Stack Dev
 function Contact(){return <section id="contact" className="contact-section"><div className="container"><div className="contact-top"><span>05 / YOUR TURN</span><span>LET'S MAKE SOMETHING USEFUL</span></div><div className="contact-layout"><div><h2>Have a good<br/>problem?<br/><em>Let's build.</em></h2><p>Open to paid software engineering internships and entry-level roles. Based in Karnataka, India; available for onsite or hybrid opportunities and open to relocation. International roles require appropriate work authorisation.</p></div><div className="contact-card"><span>START A CONVERSATION</span><a className="contact-email" href="mailto:madhursk007@gmail.com">madhursk007@gmail.com ↗</a><div className="contact-socials"><a href="https://www.linkedin.com/in/madhur-khadabadi-81b9a63a8/" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="https://github.com/madhursk007-ops" target="_blank" rel="noreferrer">GITHUB ↗</a><a href={import.meta.env.BASE_URL+'CV.html'} target="_blank" rel="noreferrer">RESUME ↗</a></div><div className="contact-availability"><i/> CURRENTLY OPEN TO OPPORTUNITIES</div></div></div><div className="contact-end"><span>MK. / MADHUR KHADABADI</span><a href="#home">BACK TO TOP ↑</a><span>DESIGNED & BUILT WITH INTENT</span></div></div></section>}
 function App(){
   const [introDone,setIntroDone]=useState(()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false);
+  useEffect(()=>{
+    if(introDone)return undefined;
+    const timer=window.setTimeout(()=>setIntroDone(true),2150);
+    return ()=>window.clearTimeout(timer);
+  },[introDone]);
   const finishIntro=event=>{
     if(event.target===event.currentTarget)setIntroDone(true);
   };
