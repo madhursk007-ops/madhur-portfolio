@@ -133,7 +133,7 @@ function Scene3D(){
       starGeometry.setAttribute('position',new THREE.BufferAttribute(positions,3));
       const stars=new THREE.Points(
         starGeometry,
-        new THREE.PointsMaterial({color:0xdde8cf,size:isSmallScreen?.025:.018,transparent:true,opacity:.7})
+        new THREE.PointsMaterial({color:0xdde8cf,size:isSmallScreen ? .025 : .018,transparent:true,opacity:.7})
       );
       scene.add(stars);
 
@@ -152,8 +152,6 @@ function Scene3D(){
       }else{
         window.addEventListener('resize',resize,{passive:true});
       }
-      resize();
-
       const updateScroll=()=>{
         if(reducedMotion)return;
         const rect=frameShell.getBoundingClientRect();
@@ -211,18 +209,21 @@ function Scene3D(){
         if(disposed||!visible||frame)return;
         draw(performance.now());
       };
+      resize();
 
       frameShell.classList.remove('has-fallback');
       frameShell.addEventListener('pointermove',onPointerMove,{passive:true});
       frameShell.addEventListener('pointerleave',onPointerLeave,{passive:true});
       window.addEventListener('scroll',updateScroll,{passive:true});
       document.addEventListener('visibilitychange',onVisibility);
-      observer=new IntersectionObserver(([entry])=>{
-        visible=entry.isIntersecting&&!document.hidden;
-        if(!visible){cancelAnimationFrame(frame);frame=0;}
-        else start();
-      },{threshold:.01,rootMargin:'80px'});
-      observer.observe(frameShell);
+      if('IntersectionObserver' in window){
+        observer=new IntersectionObserver(([entry])=>{
+          visible=entry.isIntersecting&&!document.hidden;
+          if(!visible){cancelAnimationFrame(frame);frame=0;}
+          else start();
+        },{threshold:.01,rootMargin:'80px'});
+        observer.observe(frameShell);
+      }
       updateScroll();
       start();
 
