@@ -54,6 +54,27 @@ try {
   }
   await page.screenshot({ path: 'artifacts/portfolio-desktop-1440.png' });
 
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.waitForTimeout(250);
+  const tabletState = await scene.evaluate(element => {
+    const rect = element.getBoundingClientRect();
+    const canvas = element.querySelector('canvas');
+    return {
+      width: rect.width,
+      height: rect.height,
+      webgl: element.classList.contains('is-webgl'),
+      fallback: element.classList.contains('has-fallback'),
+      canvasWidth: canvas?.width ?? 0,
+      canvasHeight: canvas?.height ?? 0,
+      documentWidth: document.documentElement.scrollWidth
+    };
+  });
+  assert.ok(tabletState.width > 250 && tabletState.height > 350, 'Tablet scene must have usable dimensions');
+  assert.ok(tabletState.webgl || tabletState.fallback, 'Tablet scene must render or show its fallback');
+  assert.ok(tabletState.documentWidth <= 768, 'Tablet layout must not create horizontal page overflow');
+  if (tabletState.webgl) assert.ok(tabletState.canvasWidth > 100 && tabletState.canvasHeight > 100, 'Tablet canvas must have non-zero backing dimensions');
+  await page.screenshot({ path: 'artifacts/portfolio-tablet-768.png' });
+
   for (const width of [390, 360]) {
     await page.setViewportSize({ width, height: 844 });
     await page.waitForTimeout(250);
