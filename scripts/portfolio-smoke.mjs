@@ -52,7 +52,7 @@ try {
   if (desktopState.webgl) {
     assert.ok(desktopState.canvasWidth > 100 && desktopState.canvasHeight > 100, 'WebGL canvas must have non-zero backing dimensions');
   }
-  await page.screenshot({ path: 'artifacts/portfolio-desktop-1440.png', fullPage: true });
+  await page.screenshot({ path: 'artifacts/portfolio-desktop-1440.png' });
 
   for (const width of [390, 360]) {
     await page.setViewportSize({ width, height: 844 });
@@ -111,6 +111,8 @@ try {
   assert.equal(await reducedPage.locator('.cinematic-intro').count(), 0, 'Reduced motion must not display the intro overlay');
   await reducedContext.close();
 
+  const sectionCounts = await Promise.all(['home', 'about', 'work', 'experience', 'contact'].map(id => page.locator(`#${id}`).count()));
+  assert.deepEqual(sectionCounts, [1, 1, 1, 1, 1], 'Each existing portfolio section must appear exactly once');
   const missingAnchors = await page.locator('a[href^="#"]').evaluateAll(links =>
     links.map(link => link.getAttribute('href')).filter(href => href && href !== '#' && !document.querySelector(href))
   );
