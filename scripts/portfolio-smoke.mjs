@@ -23,8 +23,9 @@ try {
     }
   });
 
-  const response = await page.goto(baseUrl, { waitUntil: 'networkidle' });
+  const response = await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
   assert.equal(response?.status(), 200, 'GitHub Pages base path should serve the app');
+  await page.locator('.cinematic-intro').waitFor({ state: 'visible' });
   assert.ok(await page.locator('.cinematic-intro').count(), 'The cinematic intro should appear on first load');
   await page.waitForTimeout(2200);
   assert.equal(await page.locator('.cinematic-intro').count(), 0, 'The intro should exit after about two seconds');
@@ -81,7 +82,8 @@ try {
     };
   });
   const fallbackPage = await fallbackContext.newPage();
-  await fallbackPage.goto(baseUrl, { waitUntil: 'networkidle' });
+  await fallbackPage.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+  await fallbackPage.locator('.scene-shell').waitFor({ state: 'visible' });
   await fallbackPage.waitForTimeout(400);
   const fallbackState = await fallbackPage.locator('.scene-shell').evaluate(element => ({
     active: element.classList.contains('has-fallback'),
@@ -98,7 +100,8 @@ try {
     reducedMotion: 'reduce'
   });
   const reducedPage = await reducedContext.newPage();
-  await reducedPage.goto(baseUrl, { waitUntil: 'networkidle' });
+  await reducedPage.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+  await reducedPage.locator('.site-frame').waitFor({ state: 'visible' });
   assert.ok((await reducedPage.locator('.site-frame').getAttribute('class')).includes('intro-ready'), 'Reduced motion must skip the intro immediately');
   assert.equal(await reducedPage.locator('.cinematic-intro').count(), 0, 'Reduced motion must not display the intro overlay');
   await reducedContext.close();
