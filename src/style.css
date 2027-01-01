@@ -103,3 +103,23 @@
  .hero-copy,.hero-visual,.hero-noise,.section:after,.contact-section:before{transform:none}
  .skill-card.cinematic-in:after{display:none}
 }
+
+
+/* Pinned project chapter: the active project stays in view as the list advances. */
+.project-showcase-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(245px,.62fr);gap:clamp(18px,3vw,42px);align-items:start}
+.project-showcase-rail{position:sticky;top:104px;display:flex;min-width:0;min-height:min(68svh,650px);flex-direction:column;justify-content:space-between;padding:clamp(22px,2.5vw,36px);border:1px solid #caff4530;background:radial-gradient(ellipse at 80% 20%,#caff4512,transparent 52%),linear-gradient(150deg,#11160e,#090b08 72%);overflow:hidden}
+.project-showcase-rail:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background:linear-gradient(135deg,transparent 40%,#caff4510 50%,transparent 60%);transform:translateX(calc(var(--scroll-progress,0)*10%))}
+.showcase-rail-top,.showcase-rail-bottom{position:relative;z-index:1;display:grid;gap:14px;color:#858e7c;font:8px var(--mono);letter-spacing:.12em}
+.showcase-rail-top{grid-template-columns:1fr 7px;align-items:center}
+.showcase-rail-top i{width:6px;height:6px;border-radius:50%;background:var(--acid);box-shadow:0 0 14px var(--acid)}
+.showcase-rail-center{position:relative;z-index:1;display:grid;gap:13px}
+.showcase-index{color:#caff45;font-size:clamp(76px,10vw,142px);font-weight:900;line-height:.78;letter-spacing:-.11em}
+.showcase-overline{margin-top:12px;color:#899181;font:8px var(--mono);letter-spacing:.12em}
+.showcase-rail-center h3{margin:0;color:#f0f2e9;font-size:clamp(26px,3vw,42px);line-height:.98;letter-spacing:-.07em;overflow-wrap:anywhere;animation:showcase-title-in .55s cubic-bezier(.2,.8,.2,1) both}
+.showcase-rail-center p{margin:0;color:var(--acid);font:9px var(--mono);letter-spacing:.12em}
+.showcase-rail-bottom>span:first-child{color:#aab19f;line-height:1.8}
+.showcase-progress{height:2px;background:#ffffff20;overflow:hidden}
+.showcase-progress i{display:block;height:100%;background:var(--acid);box-shadow:0 0 12px #caff4590;transition:width .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes showcase-title-in{from{opacity:0;transform:translateY(14px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media(max-width:900px){.project-showcase-layout{grid-template-columns:1fr}.project-showcase-rail{display:none}}
+@media(prefers-reduced-motion:reduce){.showcase-rail-center h3{animation:none}.showcase-progress i{transition:none}}
