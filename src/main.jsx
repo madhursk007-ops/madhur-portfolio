@@ -290,6 +290,7 @@ function useCinematicScroll(){
     targets.forEach((node,index)=>{
       node.classList.add('cinematic-pending');
       node.style.setProperty('--reveal-order',String(index%4));
+      node.style.setProperty('--reveal-delay',`${(index%4)*65}ms`);
     });
     const revealObserver=new IntersectionObserver(entries=>{
       entries.forEach(entry=>{
@@ -310,6 +311,14 @@ function useCinematicScroll(){
         const rect=section.getBoundingClientRect();
         const progress=Math.max(0,Math.min(1,(vh-rect.top)/(vh+rect.height)));
         section.style.setProperty('--scroll-progress',progress.toFixed(3));
+        section.style.setProperty('--hero-shift',`${-28*progress}px`);
+        section.style.setProperty('--visual-shift',`${-42*progress}px`);
+        section.style.setProperty('--noise-shift',`${24*progress}px`);
+        section.style.setProperty('--hero-scale',String(1-.025*progress));
+        section.style.setProperty('--visual-scale',String(1-.045*progress));
+        section.style.setProperty('--ambient-opacity',String(.22*progress));
+        section.style.setProperty('--ambient-shift',`${35*(1-progress)}px`);
+        section.style.setProperty('--contact-shift',`${65*(1-progress)}px`);
       });
     };
     const onScroll=()=>{
