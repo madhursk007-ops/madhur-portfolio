@@ -50,7 +50,7 @@
 @keyframes hero-reveal{to{opacity:1;transform:translateY(0)}}
 @keyframes hero-visual-in{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:1050px){.scene-shell{min-height:410px;height:58vh}}
-@media(max-width:760px){.scene-shell{height:420px;min-height:0;transform:none}}
+@media(max-width:760px){.hero{width:100%;margin-inline:0}.scene-shell{height:420px;min-height:0;transform:none}}
 @media(max-width:420px){.scene-shell{height:350px}}
 @media(prefers-reduced-motion:reduce){
   .cinematic-intro{display:none!important}
