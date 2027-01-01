@@ -75,7 +75,7 @@ try {
     assert.ok(documentWidth <= width + 2, `The page must not overflow horizontally at ${width}px (document width ${documentWidth}px)`);
     assert.ok(state.webgl || state.fallback, `Scene must render or fall back at ${width}px`);
     if (state.webgl) assert.ok(state.canvasWidth > 100 && state.canvasHeight > 100, 'Mobile canvas must have non-zero backing dimensions');
-    await page.screenshot({ path: `artifacts/portfolio-mobile-${width}.png`, fullPage: true });
+    await page.screenshot({ path: `artifacts/portfolio-mobile-${width}.png` });
   }
 
   const fallbackContext = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference' });
