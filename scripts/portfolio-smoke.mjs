@@ -68,7 +68,7 @@ try {
         canvasHeight: canvas?.height ?? 0
       };
     });
-    assert.ok(state.width >= width - 60, `Scene should fill the mobile content width at ${width}px (actual ${state.width}px)`);
+    assert.ok(state.width >= width - 48, `Scene should fill the mobile content width at ${width}px (actual ${state.width}px)`);
     assert.ok(state.height >= 300, `Scene should have a visible height at ${width}px`);
     const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
     assert.ok(documentWidth <= width + 2, `The page must not overflow horizontally at ${width}px (document width ${documentWidth}px)`);
