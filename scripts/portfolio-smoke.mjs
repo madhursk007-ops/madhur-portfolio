@@ -11,7 +11,7 @@ const errors = [];
 await mkdir('artifacts', { recursive: true });
 
 try {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'no-preference' });
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => {
     if (message.type() === 'error') errors.push(message.text());
@@ -25,6 +25,7 @@ try {
 
   const response = await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
   assert.equal(response?.status(), 200, 'GitHub Pages base path should serve the app');
+  assert.equal(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches), false, 'Normal browser context should allow motion');
   await page.locator('.cinematic-intro').waitFor({ state: 'visible' });
   assert.ok(await page.locator('.cinematic-intro').count(), 'The cinematic intro should appear on first load');
   const introStarted = Date.now();
@@ -77,7 +78,7 @@ try {
     await page.screenshot({ path: `artifacts/portfolio-mobile-${width}.png`, fullPage: true });
   }
 
-  const fallbackContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const fallbackContext = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference' });
   await fallbackContext.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function(type, ...args) {
