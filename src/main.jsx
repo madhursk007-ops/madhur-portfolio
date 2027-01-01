@@ -32,6 +32,7 @@ function Scene3D(){
     const isSmallScreen=window.matchMedia?.('(max-width: 760px)').matches??false;
     let renderer=null,scene=null,camera=null,observer=null,resizeObserver=null,frame=0;
     let disposed=false,visible=!document.hidden,scrollProgress=0,lastRender=0;
+    let resizeHandler=null,scrollHandler=null,pointerMoveHandler=null,pointerLeaveHandler=null,visibilityHandler=null;
     const pointer={x:0,y:0,targetX:0,targetY:0,hover:0,targetHover:0};
 
     const disposeScene=()=>{
@@ -137,7 +138,7 @@ function Scene3D(){
       );
       scene.add(stars);
 
-      const resize=()=>{
+      const resize=resizeHandler=()=>{
         if(disposed||!renderer)return;
         const width=Math.max(host.clientWidth,1);
         const height=Math.max(host.clientHeight,1);
@@ -152,12 +153,12 @@ function Scene3D(){
       }else{
         window.addEventListener('resize',resize,{passive:true});
       }
-      const updateScroll=()=>{
+      const updateScroll=scrollHandler=()=>{
         if(reducedMotion)return;
         const rect=frameShell.getBoundingClientRect();
         scrollProgress=Math.max(0,Math.min(1,-rect.top/Math.max(rect.height,1)));
       };
-      const onPointerMove=event=>{
+      const onPointerMove=pointerMoveHandler=event=>{
         if(reducedMotion)return;
         const rect=frameShell.getBoundingClientRect();
         if(!rect.width||!rect.height)return;
@@ -165,12 +166,12 @@ function Scene3D(){
         pointer.targetY=((event.clientY-rect.top)/rect.height-.5)*.5;
         pointer.targetHover=1;
       };
-      const onPointerLeave=()=>{
+      const onPointerLeave=pointerLeaveHandler=()=>{
         pointer.targetX=0;
         pointer.targetY=0;
         pointer.targetHover=0;
       };
-      const onVisibility=()=>{
+      const onVisibility=visibilityHandler=()=>{
         visible=!document.hidden;
         if(!visible){cancelAnimationFrame(frame);frame=0;}
         else start();
@@ -232,11 +233,11 @@ function Scene3D(){
         cancelAnimationFrame(frame);
         observer?.disconnect();
         resizeObserver?.disconnect();
-        if(!resizeObserver)window.removeEventListener('resize',resize);
-        frameShell.removeEventListener('pointermove',onPointerMove);
-        frameShell.removeEventListener('pointerleave',onPointerLeave);
-        window.removeEventListener('scroll',updateScroll);
-        document.removeEventListener('visibilitychange',onVisibility);
+        if(!resizeObserver)window.removeEventListener('resize',resizeHandler);
+        frameShell.removeEventListener('pointermove',pointerMoveHandler);
+        frameShell.removeEventListener('pointerleave',pointerLeaveHandler);
+        window.removeEventListener('scroll',scrollHandler);
+        document.removeEventListener('visibilitychange',visibilityHandler);
         frameShell.classList.remove('is-webgl');
         disposeScene();
       };
@@ -247,7 +248,11 @@ function Scene3D(){
         disposed=true;
         observer?.disconnect();
         resizeObserver?.disconnect();
-        window.removeEventListener('scroll',()=>{});
+        window.removeEventListener('resize',resizeHandler);
+        window.removeEventListener('scroll',scrollHandler);
+        document.removeEventListener('visibilitychange',visibilityHandler);
+        frameShell.removeEventListener('pointermove',pointerMoveHandler);
+        frameShell.removeEventListener('pointerleave',pointerLeaveHandler);
         disposeScene();
       };
     }
